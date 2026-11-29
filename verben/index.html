@@ -32,9 +32,11 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
 
 #app{max-width:560px;margin:0 auto;padding:1.5rem 1rem 3rem;position:relative;z-index:1;}
 
-.header{text-align:center;margin-bottom:1rem;}
+.header{text-align:center;margin-bottom:1rem;position:relative;}
 .header h1{font-family:'Fredoka One',cursive;font-size:2.4rem;color:var(--ink-mid);text-shadow:3px 3px 0 #c7d2fe;line-height:1;margin-bottom:.2rem;}
 .header .tagline{font-size:.88rem;color:#6366f1;font-weight:700;}
+.home-link{position:absolute;top:0;left:0;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;color:#6366f1;background:#fff;border:2px solid #e0e7ff;border-radius:10px;padding:5px 10px;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08);}
+.home-link:hover{background:#eef2ff;border-color:#818cf8;}
 
 .card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem;margin-bottom:.9rem;}
 .card-label{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#818cf8;margin-bottom:.55rem;}
@@ -46,16 +48,28 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
 .mode-btn:hover:not(.active):not(:disabled){border-color:#818cf8;background:#eef2ff;}
 .mode-btn:disabled{opacity:.4;cursor:not-allowed;}
 
-/* stacks */
-.stack-btn{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;margin-bottom:8px;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:800;border:2.5px solid #e0e7ff;border-radius:12px;background:#f8faff;color:#6366f1;cursor:pointer;transition:all .12s;}
-.stack-btn:last-child{margin-bottom:0;}
-.stack-btn.active{background:#6366f1;border-color:#4338ca;color:#fff;box-shadow:0 3px 0 #4338ca;}
-.stack-btn:hover:not(.active):not(:disabled){border-color:#818cf8;background:#eef2ff;}
-.stack-btn:disabled{opacity:.4;cursor:not-allowed;}
-.stack-count{font-family:'Fredoka One',cursive;font-size:1.05rem;background:rgba(255,255,255,.7);color:var(--ink-mid);border-radius:99px;padding:1px 12px;}
-.stack-btn.active .stack-count{background:#fff;}
-.stack-btn.wrong-stack:not(.active){border-color:#fca5a5;background:#fff5f5;color:#b91c1c;}
-.stack-btn.wrong-stack:not(.active) .stack-count{background:#fee2e2;color:#b91c1c;}
+/* 3 stacks */
+.stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.stk{position:relative;border:2.5px solid;border-radius:12px;padding:12px 4px 10px;text-align:center;font-family:'Nunito',sans-serif;background:none;transition:all .12s;}
+.stk .n{display:block;font-family:'Fredoka One',cursive;font-size:1.9rem;line-height:1;}
+.stk .l{display:block;font-size:.66rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;margin-top:5px;}
+.stk.known{border-color:#86efac;background:#f0fdf4;color:var(--green-dark);}
+.stk.wrong{border-color:#fca5a5;background:#fff5f5;color:var(--red-dark);}
+.stk.open{border-color:#c7d2fe;background:#eef2ff;color:var(--ink-mid);}
+button.stk{cursor:pointer;}
+button.stk:hover:not(:disabled):not(.sel){transform:translateY(-2px);}
+button.stk:disabled{opacity:.4;cursor:not-allowed;}
+.stk.sel{transform:translateY(-2px);box-shadow:0 4px 0 rgba(0,0,0,.18);}
+.stk.sel.wrong{border-color:var(--red-dark);}
+.stk.sel.open{border-color:#4338ca;}
+.stk.sel::after{content:'✓';position:absolute;top:-7px;right:-7px;background:#6366f1;color:#fff;font-size:.62rem;width:17px;height:17px;border-radius:50%;line-height:17px;text-align:center;}
+.stack-hint{font-size:.75rem;font-weight:700;color:#94a3b8;text-align:center;margin-top:.6rem;min-height:1em;}
+.stack-hint.recycle{color:#d97706;}
+.stack-bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:#e0e7ff;margin-top:.8rem;box-shadow:inset 0 2px 3px rgba(0,0,0,.07);}
+.stack-bar div{height:100%;transition:width .4s;}
+.sb-known{background:#22c55e;}
+.sb-wrong{background:#ef4444;}
+.sb-open{background:#c7d2fe;}
 .reset-link{display:block;margin:.6rem auto 0;background:none;border:none;color:#94a3b8;font-family:'Nunito',sans-serif;font-size:.75rem;font-weight:800;cursor:pointer;text-decoration:underline;}
 
 .start-btn{width:100%;padding:16px;font-family:'Fredoka One',cursive;font-size:1.4rem;border:none;border-radius:var(--radius);background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;cursor:pointer;box-shadow:0 5px 0 #15803d;transition:all .12s;}
@@ -85,13 +99,13 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
 .flip-card{position:relative;height:230px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.2,.2,1);}
 .flip-card.flipped{transform:rotateY(180deg);}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius);box-shadow:var(--shadow-lg);background:var(--card-bg);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.2rem;text-align:center;}
-.face::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#818cf8,#c084fc,#f9a8d4);}
+.face::before,.q-card::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#818cf8,#c084fc,#f9a8d4);}
 .face.back{transform:rotateY(180deg);}
 .face.back::before{background:linear-gradient(90deg,#22c55e,#38bdf8,#818cf8);}
-.face .f-label{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#818cf8;margin-bottom:.6rem;}
-.face .f-main{font-family:'Fredoka One',cursive;font-size:2.8rem;color:var(--ink);line-height:1.1;word-break:break-word;}
+.f-label{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#818cf8;margin-bottom:.6rem;}
+.f-main{font-family:'Fredoka One',cursive;font-size:2.8rem;color:var(--ink);line-height:1.1;word-break:break-word;}
 .face.back .f-main{color:var(--green-dark);font-size:2.3rem;}
-.face .f-sub{margin-top:.8rem;font-size:.85rem;font-weight:800;color:#94a3b8;}
+.f-sub{margin-top:.8rem;font-size:.85rem;font-weight:800;color:#94a3b8;}
 .tap-hint{position:absolute;bottom:12px;left:0;right:0;font-size:.75rem;font-weight:800;color:#a5b4fc;}
 
 .judge-row{display:flex;gap:10px;}
@@ -103,6 +117,24 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
 .j-ok:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 0 #15803d;}
 .judge-btn:active:not(:disabled){transform:translateY(2px) !important;}
 .kbd-hint{text-align:center;font-size:.72rem;color:#94a3b8;font-weight:700;margin-top:.7rem;}
+
+/* write mode */
+.q-card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:1.75rem 1.2rem 1.4rem;text-align:center;margin-bottom:.9rem;position:relative;overflow:hidden;}
+.w-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:1.1rem;}
+.w-pron{font-family:'Fredoka One',cursive;font-size:1.6rem;color:#818cf8;flex-shrink:0;}
+#w-input{font-family:'Fredoka One',cursive;font-size:1.5rem;flex:1;min-width:0;max-width:300px;text-align:center;padding:10px 12px;border:3px solid #c7d2fe;border-radius:var(--radius-sm);background:#f8faff;color:var(--ink);outline:none;box-shadow:0 4px 0 #c7d2fe;transition:border-color .15s;}
+#w-input:focus{border-color:#818cf8;box-shadow:0 4px 0 #818cf8;}
+#w-input.correct{border-color:var(--green-dark);background:var(--green-light);box-shadow:0 4px 0 #16a34a;color:var(--green-dark);}
+#w-input.wrong{border-color:var(--red-dark);background:var(--red-light);box-shadow:0 4px 0 #b91c1c;color:var(--red-dark);}
+.q-actions{display:flex;gap:10px;justify-content:center;margin-top:16px;}
+.pruef-btn,.weiter-btn{padding:12px 32px;font-family:'Fredoka One',cursive;font-size:1.15rem;border:none;border-radius:var(--radius-sm);color:#fff;cursor:pointer;transition:all .12s;min-width:150px;}
+.pruef-btn{background:#6366f1;box-shadow:0 4px 0 #4338ca;}
+.weiter-btn{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 4px 0 #15803d;}
+.pruef-btn:hover,.weiter-btn:hover{transform:translateY(-2px);}
+.pruef-btn:active,.weiter-btn:active{transform:translateY(2px);}
+.feedback{font-family:'Fredoka One',cursive;font-size:1.1rem;min-height:1.7rem;margin-top:.8rem;text-align:center;}
+.feedback.ok{color:var(--green-dark);}
+.feedback.err{color:var(--red-dark);}
 
 /* result */
 .result-screen{text-align:center;}
@@ -119,10 +151,13 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
 .info-box{border-radius:var(--radius-sm);padding:.5rem .9rem;font-size:.82rem;font-weight:800;text-align:center;margin-bottom:.55rem;}
 .info-green{background:var(--green-light);border:2px solid #86efac;color:var(--green-dark);}
 .info-blue{background:#dbeafe;border:2px solid #93c5fd;color:#1d4ed8;}
+.info-yellow{background:var(--yellow-light);border:2px solid var(--yellow);color:var(--yellow-dark);}
+.res-stacks{margin:.9rem 0 .4rem;text-align:left;}
 .wrong-list{text-align:left;margin-top:.8rem;}
 .wrong-list .wl-title{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#b91c1c;margin-bottom:.4rem;}
 .wl-item{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:8px;background:#fff5f5;border:1.5px solid #fecaca;font-size:.88rem;font-weight:800;margin-bottom:5px;}
-.wl-item span:last-child{color:var(--green-dark);text-align:right;}
+.wl-item .typed{display:block;font-size:.72rem;color:#b91c1c;text-decoration:line-through;font-weight:700;}
+.wl-item .sol{color:var(--green-dark);text-align:right;}
 .btn-row{display:flex;gap:10px;margin-top:.9rem;flex-wrap:wrap;}
 .action-btn{flex:1;min-width:130px;padding:13px 8px;font-family:'Fredoka One',cursive;font-size:.95rem;border:none;border-radius:var(--radius-sm);cursor:pointer;transition:all .12s;}
 .ab-primary{background:linear-gradient(135deg,#6366f1,#4338ca);color:#fff;box-shadow:0 4px 0 #3730a3;}
@@ -134,9 +169,6 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
 .confetti{position:fixed;pointer-events:none;animation:confettiFall linear forwards;}
 @keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
 .hidden{display:none !important;}
-.home-link{position:absolute;top:0;left:0;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;color:#6366f1;background:#fff;border:2px solid #e0e7ff;border-radius:10px;padding:5px 10px;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08);}
-.home-link:hover{background:#eef2ff;border-color:#818cf8;}
-.header{position:relative;}
 </style>
 </head>
 <body>
@@ -158,17 +190,26 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
     </div>
 
     <div class="card">
-      <div class="card-label">📦 Stapel</div>
-      <button class="stack-btn active" id="stack-all" onclick="selectStack('all')">
-        <span>🃏 Alle Karten</span><span class="stack-count" id="cnt-all">0</span>
-      </button>
-      <button class="stack-btn wrong-stack" id="stack-wrong" onclick="selectStack('wrong')">
-        <span>❌ Falsche Karten</span><span class="stack-count" id="cnt-wrong">0</span>
-      </button>
-      <button class="reset-link" id="reset-wrong" onclick="clearWrong()">Falsche Karten leeren</button>
+      <div class="card-label">✍️ Wie üben?</div>
+      <div class="mode-row">
+        <button class="mode-btn active" id="inp-card"  onclick="selectInput('card')">🃏 Karteikarte</button>
+        <button class="mode-btn"        id="inp-write" onclick="selectInput('write')">⌨️ Schreiben</button>
+      </div>
     </div>
 
-    <div class="card" id="len-card">
+    <div class="card">
+      <div class="card-label">📦 Deine 3 Stapel</div>
+      <div class="stack-grid">
+        <div class="stk known"><span class="n" id="n-known">0</span><span class="l">✅ Gewusst</span></div>
+        <button class="stk wrong" id="stk-wrong" onclick="selectStack('wrong')"><span class="n" id="n-wrong">0</span><span class="l">❌ Nicht gewusst</span></button>
+        <button class="stk open"  id="stk-open"  onclick="selectStack('open')"><span class="n" id="n-open">0</span><span class="l">🆕 Noch offen</span></button>
+      </div>
+      <div id="stack-bar-wrap"></div>
+      <div class="stack-hint" id="stack-hint"></div>
+      <button class="reset-link" id="reset-progress" onclick="resetProgress()">Fortschritt zurücksetzen</button>
+    </div>
+
+    <div class="card">
       <div class="card-label">🔢 Anzahl Karten pro Runde</div>
       <div class="mode-row" id="len-row"></div>
     </div>
@@ -195,27 +236,47 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
       <div class="pt-chip streak"><div class="pt-label">🔥 Serie</div><div class="pt-val" id="cur-streak">0</div></div>
     </div>
 
-    <div class="flip-scene" id="flip-scene" onclick="flip()">
-      <div class="flip-card" id="flip-card">
-        <div class="face front">
-          <div class="f-label" id="front-label">Grundform</div>
-          <div class="f-main" id="front-text"></div>
-          <div class="f-sub" id="front-sub"></div>
-          <div class="tap-hint">👆 Tippen zum Umdrehen</div>
-        </div>
-        <div class="face back">
-          <div class="f-label" id="back-label">Präteritum</div>
-          <div class="f-main" id="back-text"></div>
-          <div class="f-sub" id="back-sub"></div>
+    <!-- Karteikarten-Modus -->
+    <div id="card-area">
+      <div class="flip-scene" id="flip-scene" onclick="flip()">
+        <div class="flip-card" id="flip-card">
+          <div class="face front">
+            <div class="f-label">Grundform</div>
+            <div class="f-main" id="front-text"></div>
+            <div class="f-sub" id="front-sub"></div>
+            <div class="tap-hint">👆 Tippen zum Umdrehen</div>
+          </div>
+          <div class="face back">
+            <div class="f-label" id="back-label">Präteritum</div>
+            <div class="f-main" id="back-text"></div>
+            <div class="f-sub" id="back-sub"></div>
+          </div>
         </div>
       </div>
+      <div class="judge-row">
+        <button class="judge-btn j-bad" id="btn-bad" onclick="judge(false)" disabled>❌ Nicht gewusst</button>
+        <button class="judge-btn j-ok"  id="btn-ok"  onclick="judge(true)"  disabled>✅ Gewusst</button>
+      </div>
+      <div class="kbd-hint">Tastatur: Leertaste = umdrehen · ← nicht gewusst · → gewusst</div>
     </div>
 
-    <div class="judge-row">
-      <button class="judge-btn j-bad" id="btn-bad" onclick="judge(false)" disabled>❌ Nicht gewusst</button>
-      <button class="judge-btn j-ok"  id="btn-ok"  onclick="judge(true)"  disabled>✅ Gewusst</button>
+    <!-- Schreib-Modus -->
+    <div id="write-area" class="hidden">
+      <div class="q-card">
+        <div class="f-label">Grundform</div>
+        <div class="f-main" id="w-grund"></div>
+        <div class="f-sub" id="w-sub"></div>
+        <div class="w-row">
+          <span class="w-pron" id="w-pron">ich</span>
+          <input type="text" id="w-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="…">
+        </div>
+        <div class="q-actions">
+          <button class="pruef-btn" id="pruef-btn" onclick="checkWrite()">✓ Prüfen</button>
+          <button class="weiter-btn hidden" id="weiter-btn" onclick="nextCard()">Weiter →</button>
+        </div>
+        <div class="feedback" id="w-fb"></div>
+      </div>
     </div>
-    <div class="kbd-hint">Tastatur: Leertaste = umdrehen · ← nicht gewusst · → gewusst</div>
   </div>
 
   <!-- ══ RESULT ══ -->
@@ -228,6 +289,10 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
         <div class="res-chip rc-good"><div class="rc-label">✅ Gewusst</div><div class="rc-val" id="r-ok">0</div></div>
         <div class="res-chip rc-bad"><div class="rc-label">❌ Falsch</div><div class="rc-val" id="r-bad">0</div></div>
         <div class="res-chip rc-streak"><div class="rc-label">🔥 Beste Serie</div><div class="rc-val" id="r-streak">0</div></div>
+      </div>
+      <div class="card res-stacks">
+        <div class="card-label">📦 Deine 3 Stapel</div>
+        <div id="r-stacks"></div>
       </div>
       <div class="wrong-list hidden" id="r-wrong"></div>
       <div class="btn-row" id="r-btns"></div>
@@ -245,20 +310,43 @@ const FORMS = [
   {id:'du',    idx:3, label:'du-Form',    icon:'👉'}
 ];
 const LENGTHS = [10, 20, 0]; // 0 = alle
-const LS_PREFIX = 'dv_wrong_';
+const N = VERBEN.length;
+const LS_STATE = 'dv_state_';   // {k:[gewusst], w:[nicht gewusst]}; alles andere = noch offen
+const LS_OLD   = 'dv_wrong_';   // älteres Format (nur falsche Karten) – wird übernommen
 
 // ─── State ────────────────────────────────────────────
-let S = { form:'praet', stack:'all', len:20, deck:[], i:0, ok:0, bad:0, streak:0, best:0, wrong:[], flipped:false, locked:false, playing:false, fromWrongStack:false };
+let S = { form:'praet', input:'card', stack:'open', len:20,
+  deck:[], i:0, ok:0, bad:0, streak:0, best:0, wrong:[], typed:{},
+  flipped:false, answered:false, playing:false, recycled:false };
 
-// ─── Storage (robust gegen gesperrten localStorage) ───
-function loadWrong(form){
-  try{ const a=JSON.parse(localStorage.getItem(LS_PREFIX+form)||'[]'); return Array.isArray(a)?a.filter(n=>Number.isInteger(n)&&n>=0&&n<VERBEN.length):[]; }
-  catch(e){ return memWrong[form]||[]; }
+// ─── Stapel-Speicher (robust gegen gesperrten localStorage) ───
+const memState = {};
+function cloneState(st){ return {known:new Set(st.known), wrong:new Set(st.wrong)}; }
+function loadState(form){
+  let k=[], w=[];
+  try{
+    const raw=localStorage.getItem(LS_STATE+form);
+    if(raw){ const o=JSON.parse(raw); k=o.k||[]; w=o.w||[]; }
+    else { const old=localStorage.getItem(LS_OLD+form); if(old) w=JSON.parse(old); }
+  }catch(e){ if(memState[form]) return cloneState(memState[form]); }
+  const ok=n=>Number.isInteger(n)&&n>=0&&n<N;
+  const known=new Set((Array.isArray(k)?k:[]).filter(ok));
+  const wrong=new Set((Array.isArray(w)?w:[]).filter(ok));
+  wrong.forEach(id=>known.delete(id));
+  return {known,wrong};
 }
-const memWrong = {};
-function saveWrong(form, arr){
-  memWrong[form]=arr;
-  try{ localStorage.setItem(LS_PREFIX+form, JSON.stringify(arr)); }catch(e){}
+function saveState(form, st){
+  memState[form]=cloneState(st);
+  try{ localStorage.setItem(LS_STATE+form, JSON.stringify({k:[...st.known], w:[...st.wrong]})); }catch(e){}
+}
+function openIds(st){
+  const a=[]; for(let i=0;i<N;i++) if(!st.known.has(i)&&!st.wrong.has(i)) a.push(i); return a;
+}
+function setCard(id, correct){
+  const st=loadState(S.form);
+  if(correct){ st.wrong.delete(id); st.known.add(id); }
+  else { st.known.delete(id); st.wrong.add(id); }
+  saveState(S.form, st);
 }
 
 // ─── Helpers ──────────────────────────────────────────
@@ -266,6 +354,19 @@ const $ = id => document.getElementById(id);
 const formDef = () => FORMS.find(f=>f.id===S.form);
 function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function showScreen(n){ ['start','game','result'].forEach(s=>$('screen-'+s).classList.toggle('hidden',s!==n)); }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function barHTML(st){
+  const k=st.known.size, w=st.wrong.size, o=N-k-w, p=n=>(n/N*100).toFixed(2);
+  return `<div class="stack-bar"><div class="sb-known" style="width:${p(k)}%"></div><div class="sb-wrong" style="width:${p(w)}%"></div><div class="sb-open" style="width:${p(o)}%"></div></div>`;
+}
+function stackTilesHTML(st){
+  const k=st.known.size, w=st.wrong.size, o=N-k-w;
+  return `<div class="stack-grid">
+    <div class="stk known"><span class="n">${k}</span><span class="l">✅ Gewusst</span></div>
+    <div class="stk wrong"><span class="n">${w}</span><span class="l">❌ Nicht gewusst</span></div>
+    <div class="stk open"><span class="n">${o}</span><span class="l">🆕 Noch offen</span></div>
+  </div>`+barHTML(st);
+}
 
 // ─── Init ─────────────────────────────────────────────
 window.onload = () => {
@@ -280,16 +381,19 @@ window.onload = () => {
   LENGTHS.forEach(n=>{
     const b=document.createElement('button');
     b.className='mode-btn'+(n===S.len?' active':''); b.id='len-'+n;
-    b.textContent = n===0 ? 'Alle ('+VERBEN.length+')' : n;
+    b.textContent = n===0 ? 'Alle' : n;
     b.onclick=()=>selectLen(n);
     lr.appendChild(b);
   });
-  refreshStart();
+  $('w-input').addEventListener('keydown', e=>{
+    if(e.key==='Enter'){ e.preventDefault(); if(S.answered) nextCard(); else checkWrite(); }
+  });
   document.addEventListener('keydown', onKey);
+  refreshStart();
 };
 
 function onKey(e){
-  if(!S.playing) return;
+  if(!S.playing || S.input!=='card') return;
   if(e.key===' '||e.key==='Enter'){ e.preventDefault(); if(!S.flipped) flip(); }
   else if(e.key==='ArrowLeft' && S.flipped){ judge(false); }
   else if(e.key==='ArrowRight' && S.flipped){ judge(true); }
@@ -301,76 +405,174 @@ function selectForm(id){
   FORMS.forEach(f=>$('form-'+f.id).classList.toggle('active',f.id===id));
   refreshStart();
 }
+function selectInput(m){
+  S.input=m;
+  $('inp-card').classList.toggle('active',m==='card');
+  $('inp-write').classList.toggle('active',m==='write');
+}
 function selectStack(s){ S.stack=s; refreshStart(); }
 function selectLen(n){ S.len=n; LENGTHS.forEach(x=>$('len-'+x).classList.toggle('active',x===n)); refreshStart(); }
-function clearWrong(){
-  if(!loadWrong(S.form).length) return;
-  if(!confirm('Alle falschen Karten ('+formDef().label+') wirklich leeren?')) return;
-  saveWrong(S.form,[]); S.stack='all'; refreshStart();
+function resetProgress(){
+  if(!confirm('Fortschritt für „'+formDef().label+'“ wirklich zurücksetzen? Alle Karten sind danach wieder offen.')) return;
+  saveState(S.form,{known:new Set(),wrong:new Set()}); S.stack='open'; refreshStart();
 }
 function refreshStart(){
-  const wrong=loadWrong(S.form);
-  $('cnt-all').textContent=VERBEN.length;
-  $('cnt-wrong').textContent=wrong.length;
-  if(S.stack==='wrong' && wrong.length===0) S.stack='all';
-  $('stack-wrong').disabled = wrong.length===0;
-  $('stack-all').classList.toggle('active',S.stack==='all');
-  $('stack-wrong').classList.toggle('active',S.stack==='wrong');
-  $('reset-wrong').classList.toggle('hidden', wrong.length===0);
-  $('len-card').classList.toggle('hidden', S.stack==='wrong');
-  const n = S.stack==='wrong' ? wrong.length : (S.len===0||S.len>VERBEN.length ? VERBEN.length : S.len);
-  $('start-btn').textContent = `🚀 Los geht's! (${n} Karten)`;
+  const st=loadState(S.form);
+  const k=st.known.size, w=st.wrong.size, o=N-k-w;
+  $('n-known').textContent=k; $('n-wrong').textContent=w; $('n-open').textContent=o;
+  $('stack-bar-wrap').innerHTML=barHTML(st);
+
+  const openPlayable = o>0 || k>0;           // leerer Stapel: gewusste kommen zurück
+  $('stk-open').disabled = !openPlayable;
+  $('stk-wrong').disabled = w===0;
+  if(S.stack==='wrong' && w===0) S.stack='open';
+  if(S.stack==='open' && !openPlayable && w>0) S.stack='wrong';
+  $('stk-open').classList.toggle('sel',S.stack==='open');
+  $('stk-wrong').classList.toggle('sel',S.stack==='wrong');
+
+  const hint=$('stack-hint');
+  hint.className='stack-hint';
+  if(S.stack==='open' && o===0 && k>0){
+    hint.textContent='🔄 Alle Karten waren einmal dran – beim Start kommen die gewussten Karten zurück in „Noch offen“.';
+    hint.classList.add('recycle');
+  } else if(S.stack==='open'){
+    hint.textContent='Geübt wird aus dem Stapel „Noch offen“.';
+  } else {
+    hint.textContent='Geübt wird aus dem Stapel „Nicht gewusst“. Richtig beantwortete Karten wandern zu „Gewusst“.';
+  }
+  $('reset-progress').classList.toggle('hidden', k+w===0);
+
+  const pool = S.stack==='wrong' ? w : (o>0 ? o : k);
+  const n = S.len===0 ? pool : Math.min(S.len,pool);
+  const btn=$('start-btn');
+  btn.disabled = n===0;
+  btn.textContent = n===0 ? 'Keine Karten vorhanden' : `🚀 Los geht's! (${n} Karten)`;
 }
 
 // ─── Round ────────────────────────────────────────────
-function startRound(indices){
-  let ids;
-  if(Array.isArray(indices)){ ids=indices; S.fromWrongStack=true; }
-  else if(S.stack==='wrong'){ ids=loadWrong(S.form); S.fromWrongStack=true; }
+function buildDeck(){
+  const st=loadState(S.form);
+  S.recycled=false;
+  let pool;
+  if(S.stack==='wrong') pool=[...st.wrong];
   else {
-    ids=shuffle(VERBEN.map((_,i)=>i));
-    if(S.len>0) ids=ids.slice(0,S.len);
-    S.fromWrongStack=false;
+    pool=openIds(st);
+    if(pool.length===0 && st.known.size>0){
+      // Alle durchgespielt → gewusste Karten kommen wieder in den Stapel „Noch offen“
+      pool=[...st.known]; st.known.clear(); saveState(S.form,st); S.recycled=true;
+    }
   }
+  pool=shuffle(pool);
+  return S.len>0 ? pool.slice(0,S.len) : pool;
+}
+function startRound(){
+  const ids=buildDeck();
   if(!ids.length) return;
-  S.deck=shuffle(ids); S.i=0; S.ok=0; S.bad=0; S.streak=0; S.best=0; S.wrong=[]; S.playing=true;
+  S.deck=ids; S.i=0; S.ok=0; S.bad=0; S.streak=0; S.best=0; S.wrong=[]; S.typed={}; S.playing=true;
+  $('card-area').classList.toggle('hidden', S.input!=='card');
+  $('write-area').classList.toggle('hidden', S.input!=='write');
   showScreen('game'); renderCard();
 }
 function abortRound(){
-  if(!confirm('Runde abbrechen und zurück zum Start?')) return;
+  if(!confirm('Runde abbrechen und zurück zum Start? (Bereits beantwortete Karten sind gespeichert.)')) return;
   S.playing=false; refreshStart(); showScreen('start');
 }
+
+// Antwort-Teile: "ich habe gegessen" → Pronomen "ich", Rest "habe gegessen"
+function splitForm(full){ const sp=full.indexOf(' '); return {pron:full.slice(0,sp), rest:full.slice(sp+1)}; }
+function norm(s){ return s.toLowerCase().replace(/ß/g,'ss').replace(/\s+/g,' ').trim(); }
+function accepted(full){
+  const {rest}=splitForm(full);
+  const parts=rest.split(' ');
+  const alts=parts[0].split('/').map(a=>norm([a,...parts.slice(1)].join(' ')));
+  alts.push(norm(rest));
+  return [...new Set(alts)];
+}
+
 function renderCard(){
-  const v=VERBEN[S.deck[S.i]], f=formDef();
-  S.flipped=false; S.locked=false;
-  const fc=$('flip-card');
-  // Karte ohne Rückdreh-Animation zurücksetzen, damit die Lösung nicht aufblitzt
-  fc.style.transition='none'; fc.classList.remove('flipped'); void fc.offsetWidth; fc.style.transition='';
-  $('front-label').textContent='Grundform';
-  $('front-text').textContent=v[0];
-  $('front-sub').textContent='→ '+f.label+'?';
-  $('back-label').textContent=f.label;
-  $('back-text').textContent=v[f.idx];
-  $('back-sub').textContent=v[0];
-  $('btn-ok').disabled=true; $('btn-bad').disabled=true;
+  const id=S.deck[S.i], v=VERBEN[id], f=formDef();
+  S.flipped=false; S.answered=false;
   const pct=Math.round(S.i/S.deck.length*100);
   $('prog-text').textContent=`Karte ${S.i+1} von ${S.deck.length}`;
   $('prog-pct').textContent=pct+' %';
   $('prog-fill').style.width=pct+'%';
   $('cur-ok').textContent=S.ok; $('cur-bad').textContent=S.bad; $('cur-streak').textContent=S.streak;
+
+  if(S.input==='card'){
+    const fc=$('flip-card');
+    // ohne Rückdreh-Animation zurücksetzen, damit die Lösung nicht aufblitzt
+    fc.style.transition='none'; fc.classList.remove('flipped'); void fc.offsetWidth; fc.style.transition='';
+    $('front-text').textContent=v[0];
+    $('front-sub').textContent='→ '+f.label+'?';
+    $('back-label').textContent=f.label;
+    $('back-text').textContent=v[f.idx];
+    $('back-sub').textContent=v[0];
+    $('btn-ok').disabled=true; $('btn-bad').disabled=true;
+  } else {
+    const {pron}=splitForm(v[f.idx]);
+    $('w-grund').textContent=v[0];
+    $('w-sub').textContent='→ '+f.label+'?';
+    $('w-pron').textContent=pron;
+    const inp=$('w-input');
+    inp.value=''; inp.className=''; inp.readOnly=false;
+    $('pruef-btn').classList.remove('hidden');
+    $('weiter-btn').classList.add('hidden');
+    $('w-fb').textContent=''; $('w-fb').className='feedback';
+    inp.focus();
+  }
 }
+
+// Karteikarten-Modus
 function flip(){
-  if(S.flipped||S.locked) return;
+  if(S.flipped) return;
   S.flipped=true;
   $('flip-card').classList.add('flipped');
   $('btn-ok').disabled=false; $('btn-bad').disabled=false;
 }
 function judge(correct){
-  if(!S.flipped||S.locked) return;
-  S.locked=true;
+  if(!S.flipped||S.answered) return;
+  S.answered=true;
+  record(correct);
+  nextCard();
+}
+
+// Schreib-Modus
+function checkWrite(){
+  if(S.answered) return;
+  const inp=$('w-input');
+  let val=norm(inp.value);
+  if(!val){ inp.focus(); return; }
+  S.answered=true;
+  const id=S.deck[S.i], full=VERBEN[id][formDef().idx], {pron,rest}=splitForm(full);
+  // Pronomen am Anfang tolerieren, falls es mitgeschrieben wurde
+  if(val.startsWith(norm(pron)+' ')) val=val.slice(pron.length+1).trim();
+  const correct=accepted(full).includes(val);
+  inp.readOnly=true;
+  inp.classList.add(correct?'correct':'wrong');
+  const fb=$('w-fb');
+  if(correct){
+    fb.className='feedback ok';
+    fb.textContent=S.streak+1>=3 ? `⭐ ${S.streak+1} in Folge!` : '✓ Richtig!';
+  } else {
+    fb.className='feedback err';
+    fb.textContent=`✗ Richtig: ${pron} ${rest}`;
+    S.typed[id]=inp.value.trim();
+  }
+  $('pruef-btn').classList.add('hidden');
+  $('weiter-btn').classList.remove('hidden');
+  record(correct);
+}
+
+// gemeinsam
+function record(correct){
   const id=S.deck[S.i];
-  if(correct){ S.ok++; S.streak++; if(S.streak>S.best) S.best=S.streak; if(S.streak>0&&S.streak%5===0) spawnConfetti(18); }
+  if(correct){ S.ok++; S.streak++; if(S.streak>S.best) S.best=S.streak; if(S.streak%5===0) spawnConfetti(18); }
   else { S.bad++; S.streak=0; S.wrong.push(id); }
+  setCard(id, correct);
+  $('cur-ok').textContent=S.ok; $('cur-bad').textContent=S.bad; $('cur-streak').textContent=S.streak;
+}
+function nextCard(){
+  if(S.input==='write' && !S.answered) return;
   S.i++;
   if(S.i>=S.deck.length) finishRound(); else renderCard();
 }
@@ -378,15 +580,7 @@ function judge(correct){
 // ─── Result ───────────────────────────────────────────
 function finishRound(){
   S.playing=false;
-  const f=formDef();
-  let stack=loadWrong(S.form);
-  const playedSet=new Set(S.deck);
-  const wrongSet=new Set(S.wrong);
-  // Falsche Karten in den Stapel; richtig gewusste Karten verlassen den Stapel
-  stack=stack.filter(id=>!playedSet.has(id) || wrongSet.has(id));
-  S.wrong.forEach(id=>{ if(!stack.includes(id)) stack.push(id); });
-  saveWrong(S.form, stack);
-
+  const f=formDef(), st=loadState(S.form);
   const total=S.deck.length, pct=Math.round(S.ok/total*100);
   const [trophy,title] =
     pct===100?['🏆','Perfekt! Alle gewusst!']:
@@ -395,22 +589,18 @@ function finishRound(){
               ['💪','Weiter üben — du schaffst das!'];
   $('r-trophy').textContent=trophy; $('r-title').textContent=title;
   $('r-ok').textContent=S.ok; $('r-bad').textContent=S.bad; $('r-streak').textContent=S.best;
+  $('r-stacks').innerHTML=stackTilesHTML(st);
 
-  const info=$('r-info');
-  if(S.fromWrongStack){
-    info.innerHTML = stack.length===0
-      ? '<div class="info-box info-green">🎉 Der Stapel „Falsche Karten“ ist leer!</div>'
-      : `<div class="info-box info-blue">📦 Noch ${stack.length} Karte${stack.length===1?'':'n'} im Stapel „Falsche Karten“</div>`;
-  } else {
-    info.innerHTML = S.bad>0
-      ? `<div class="info-box info-blue">📦 ${S.bad} Karte${S.bad===1?'':'n'} im Stapel „Falsche Karten“ (${f.label})</div>` : '';
-  }
+  let info='';
+  if(S.recycled) info+='<div class="info-box info-yellow">🔄 Alle Karten waren einmal dran – die gewussten Karten sind wieder im Stapel „Noch offen“.</div>';
+  if(st.wrong.size===0 && st.known.size===N) info+='<div class="info-box info-green">🎉 Du kannst alle '+N+' Verben ('+esc(f.label)+')!</div>';
+  $('r-info').innerHTML=info;
 
   const wl=$('r-wrong');
   if(S.wrong.length){
     wl.classList.remove('hidden');
     wl.innerHTML='<div class="wl-title">❌ Diese Karten waren falsch</div>'+
-      S.wrong.map(id=>`<div class="wl-item"><span>${VERBEN[id][0]}</span><span>${VERBEN[id][f.idx]}</span></div>`).join('');
+      S.wrong.map(id=>`<div class="wl-item"><span>${esc(VERBEN[id][0])}${S.typed[id]?`<span class="typed">${esc(S.typed[id])}</span>`:''}</span><span class="sol">${esc(VERBEN[id][f.idx])}</span></div>`).join('');
   } else { wl.classList.add('hidden'); wl.innerHTML=''; }
 
   const row=$('r-btns'); row.innerHTML='';
@@ -418,10 +608,10 @@ function finishRound(){
   btnNew.className='action-btn ab-primary'; btnNew.textContent='🚀 Neue Runde';
   btnNew.onclick=()=>{ refreshStart(); showScreen('start'); };
   row.appendChild(btnNew);
-  if(stack.length>0){
+  if(st.wrong.size>0){
     const b=document.createElement('button');
-    b.className='action-btn ab-secondary'; b.textContent=`📈 Falsche Karten üben (${stack.length})`;
-    b.onclick=()=>startRound(stack);
+    b.className='action-btn ab-secondary'; b.textContent=`📈 Nicht gewusste üben (${st.wrong.size})`;
+    b.onclick=()=>{ S.stack='wrong'; startRound(); };
     row.appendChild(b);
   }
   showScreen('result');
