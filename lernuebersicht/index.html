@@ -76,6 +76,17 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
 .legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:.8rem;font-size:.75rem;font-weight:800;color:#64748b;}
 .legend span{display:flex;align-items:center;gap:5px;}
 
+.bk-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.6rem;}
+.bk-btn{flex:1;min-width:140px;padding:11px 8px;font-family:'Fredoka One',cursive;font-size:.95rem;border:none;border-radius:var(--radius-sm);cursor:pointer;transition:all .12s;}
+.bk-btn.make{background:linear-gradient(135deg,#6366f1,#4338ca);color:#fff;box-shadow:0 4px 0 #3730a3;}
+.bk-btn.rest{background:#dcfce7;color:#15803d;border:2px solid #86efac;box-shadow:0 3px 0 #86efac;}
+.bk-btn:active{transform:translateY(2px);}
+#bk-text{width:100%;height:92px;resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:16px;padding:8px 10px;border:2.5px solid #e0e7ff;border-radius:var(--radius-sm);background:#f8faff;color:var(--ink);outline:none;word-break:break-all;}
+#bk-text:focus{border-color:#818cf8;}
+.bk-msg{font-size:.8rem;font-weight:800;margin-top:.5rem;min-height:1.2em;}
+.bk-msg.ok{color:var(--green-dark);}
+.bk-msg.err{color:var(--red-dark);}
+.bk-help{font-size:.78rem;font-weight:700;color:#64748b;line-height:1.45;margin-bottom:.7rem;}
 .note{font-size:.74rem;font-weight:700;color:#94a3b8;text-align:center;line-height:1.4;margin-top:.5rem;}
 .reset-link{display:block;margin:.8rem auto 0;background:none;border:none;color:#94a3b8;font-family:'Nunito',sans-serif;font-size:.75rem;font-weight:800;cursor:pointer;text-decoration:underline;}
 .hidden{display:none !important;}
@@ -101,6 +112,18 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
     <div class="card-label">📅 Letzte 7 Tage <span style="text-transform:none;letter-spacing:0;font-weight:700;color:#94a3b8">(Balken antippen)</span></div>
     <div class="week" id="week"></div>
     <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">💾 Sicherung</div>
+    <div class="bk-help">Alles Gelernte (Stapel der Verben, Lernprotokoll, Highscores) liegt nur auf diesem Gerät. Mit der Sicherung kannst du es als Text speichern und später oder auf einem anderen Gerät wieder einspielen.</div>
+    <div class="bk-row">
+      <button class="bk-btn make" onclick="makeBackup()">💾 Sicherung erstellen</button>
+      <button class="bk-btn rest" onclick="restoreBackup()">♻️ Wiederherstellen</button>
+    </div>
+    <textarea id="bk-text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Hier erscheint die Sicherung. Zum Wiederherstellen: Sicherungstext hier einfügen."></textarea>
+    <div class="bk-msg" id="bk-msg"></div>
+    <div class="bk-help" style="margin:.4rem 0 0">So geht's: <b>Erstellen</b> drücken, der Text wird kopiert (sonst markieren und kopieren) → in <b>Notizen</b> einfügen und aufbewahren. <b>Wiederherstellen</b>: Text aus Notizen hier einfügen und den Knopf drücken.</div>
   </div>
 
   <div class="note">Die Daten werden nur in diesem Browser auf diesem Gerät gespeichert. Übt dein Kind auf einem anderen Gerät, erscheint das hier nicht.</div>
@@ -197,6 +220,25 @@ function renderWeek(log){
       <span class="wval">${tot||''}</span><div class="wbar" style="height:${h}px">${segs}</div><span class="wlabel">${esc(lbl)}</span></button>`;
   }).join('');
   $('legend').innerHTML=allMods.map((m,i)=>`<span><span class="dot" style="background:${modInfo(m,i).color}"></span>${esc(modInfo(m,i).name)}</span>`).join('');
+}
+
+function bkMsg(t,cls){ const m=$('bk-msg'); m.textContent=t; m.className='bk-msg '+(cls||''); }
+function makeBackup(){
+  const ta=$('bk-text'); ta.value=LernLog.exportAll();
+  ta.focus(); ta.select(); try{ ta.setSelectionRange(0,ta.value.length); }catch(e){}
+  const done=()=>bkMsg('✅ Sicherung erstellt und kopiert. Jetzt in Notizen einfügen und aufbewahren.','ok');
+  const manual=()=>bkMsg('✅ Sicherung erstellt. Text ist markiert: lange drücken → Kopieren, dann in Notizen einfügen.','ok');
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done,manual); else manual();
+}
+function restoreBackup(){
+  const code=$('bk-text').value;
+  const info=LernLog.inspect(code);
+  if(info.error){ bkMsg(info.error,'err'); return; }
+  const when=info.saved?new Date(info.saved).toLocaleString('de-CH',{dateStyle:'medium',timeStyle:'short'}):'unbekannt';
+  if(!confirm(`Sicherung vom ${when} (${info.count} Einträge) einspielen?\n\nDer aktuelle Stand auf diesem Gerät wird dadurch ersetzt.`)) return;
+  const r=LernLog.importAll(code);
+  if(r.error){ bkMsg(r.error,'err'); return; }
+  bkMsg(`✅ Wiederhergestellt (${r.count} Einträge).`,'ok'); selected=LernLog.dayKey(); render();
 }
 
 function pick(k){ selected=k; render(); }
