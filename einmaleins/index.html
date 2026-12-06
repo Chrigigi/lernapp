@@ -367,6 +367,7 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
   </div>
 </div>
 
+<script src="../shared/lernlog.js"></script>
 <script>
 // ─── Config ───────────────────────────────────────────
 const TOTAL    = 20;
@@ -674,6 +675,7 @@ function advanceInput(){
 
 // ─── Scoring ──────────────────────────────────────────
 function doCorrect(elapsed){
+  LernLog.answer('einmaleins', OP_LABEL[G.questions[G.qIdx].op], true);
   if(elapsed<G.bestTime)G.bestTime=elapsed;
   if(G.isRetry) G.retryOk++;
   else G.mainOk++;
@@ -694,6 +696,7 @@ function doCorrect(elapsed){
 }
 
 function doWrong(q){
+  LernLog.answer('einmaleins', OP_LABEL[q.op], false);
   // In retry round: don't add back to wrongList
   if(!G.isRetry)G.wrongList.push({op:q.op,x:q.x,y:q.y,result:q.result});
   G.streak=0;
@@ -725,6 +728,7 @@ function showResult(){
 
   const gradeNow  = calcGrade(effectiveOk, effectiveTotal);
   const gradeMain = G.isRetry ? calcGrade(G.mainOk, G.mainTotal) : null;
+  LernLog.round('einmaleins', OP_LABEL[G.op], G.isRetry ? G.retryOk : G.mainOk, G.totalQ, gradeNow);
 
   // ok/err for display
   const displayOk  = G.isRetry ? G.retryOk  : G.mainOk;

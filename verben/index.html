@@ -306,6 +306,7 @@ button.stk:disabled{opacity:.4;cursor:not-allowed;}
   </div>
 </div>
 
+<script src="../shared/lernlog.js"></script>
 <script src="verben.js"></script>
 <script>
 // ─── Config ───────────────────────────────────────────
@@ -575,6 +576,7 @@ function record(correct){
   if(correct){ S.ok++; S.streak++; if(S.streak>S.best) S.best=S.streak; if(S.streak%5===0) spawnConfetti(18); }
   else { S.bad++; S.streak=0; S.wrong.push(id); }
   setCard(id, correct);
+  LernLog.answer('verben', formDef().label, correct);
   $('cur-ok').textContent=S.ok; $('cur-bad').textContent=S.bad; $('cur-streak').textContent=S.streak;
 }
 function nextCard(){
@@ -607,6 +609,7 @@ function finishRound(){
   $('r-ok').textContent=S.ok; $('r-bad').textContent=S.bad; $('r-streak').textContent=S.best;
   $('r-stacks').innerHTML=stackTilesHTML(st);
   const grade=calcGrade(S.ok,total);
+  LernLog.round('verben', f.label, S.ok, total, grade);
   $('r-grade').innerHTML=`<span class="grade-badge ${gradeCSS(grade)}">${gradeLabel(grade)}</span>`;
 
   let info='';

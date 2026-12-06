@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📊 Lernübersicht</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-dark:#15803d;--red-dark:#b91c1c;--yellow-dark:#d97706;
+  --ink:#1e1b4b;--ink-mid:#4338ca;--card-bg:#fff;--page-bg:#f0f9ff;
+  --shadow:0 4px 0 rgba(0,0,0,.12);--radius:18px;--radius-sm:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--page-bg);
+  background-image:radial-gradient(circle at 15% 20%,#fde68a44 0%,transparent 40%),
+    radial-gradient(circle at 85% 80%,#c7d2fe44 0%,transparent 40%),
+    radial-gradient(circle at 50% 50%,#bbf7d044 0%,transparent 60%);
+  min-height:100vh;color:var(--ink);}
+#app{max-width:560px;margin:0 auto;padding:1.5rem 1rem 3rem;position:relative;}
+.header{text-align:center;margin-bottom:1rem;position:relative;}
+.header h1{font-family:'Fredoka One',cursive;font-size:2.2rem;color:var(--ink-mid);text-shadow:3px 3px 0 #c7d2fe;line-height:1;margin-bottom:.2rem;}
+.header .tagline{font-size:.88rem;color:#6366f1;font-weight:700;}
+.home-link{position:absolute;top:0;left:0;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;color:#6366f1;background:#fff;border:2px solid #e0e7ff;border-radius:10px;padding:5px 10px;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08);}
+.home-link:hover{background:#eef2ff;border-color:#818cf8;}
+.card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem;margin-bottom:.9rem;}
+.card-label{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#818cf8;margin-bottom:.6rem;}
+
+.day-title{font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--ink-mid);text-align:center;margin-bottom:.8rem;}
+.day-title small{display:block;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;color:#94a3b8;}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.stat{background:#f8faff;border:2px solid #e0e7ff;border-radius:var(--radius-sm);padding:10px 6px;text-align:center;}
+.stat .s-label{font-size:.63rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;margin-bottom:2px;}
+.stat .s-val{font-family:'Fredoka One',cursive;font-size:1.8rem;line-height:1.1;color:#6366f1;}
+.stat.good .s-val{color:var(--green-dark);}
+.stat.grade .s-val{color:var(--yellow-dark);}
+.empty{text-align:center;color:#94a3b8;font-weight:800;padding:.6rem 0;}
+.empty .big{font-size:2.4rem;display:block;margin-bottom:.3rem;}
+
+/* modules */
+.mod{margin-bottom:.9rem;}
+.mod:last-child{margin-bottom:0;}
+.mod-head{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;margin-bottom:.4rem;}
+.mod-head .mname{display:flex;align-items:center;gap:7px;font-size:1rem;}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;}
+.mod-head .msum{font-size:.78rem;color:#6366f1;}
+.sub-row{margin-bottom:.5rem;}
+.sub-top{display:flex;justify-content:space-between;font-size:.82rem;font-weight:800;margin-bottom:3px;}
+.sub-top span:last-child{color:#64748b;font-weight:700;}
+.meter{height:10px;border-radius:99px;background:#fee2e2;overflow:hidden;}
+.meter div{height:100%;background:#22c55e;border-radius:99px;}
+
+/* rounds */
+.round{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:#f8faff;border:1.5px solid #e0e7ff;margin-bottom:6px;font-size:.85rem;font-weight:800;}
+.round:last-child{margin-bottom:0;}
+.round .r-time{color:#94a3b8;font-size:.75rem;width:42px;flex-shrink:0;}
+.round .r-what{flex:1;min-width:0;}
+.round .r-what small{display:block;font-size:.72rem;color:#94a3b8;font-weight:700;}
+.round .r-score{color:#64748b;font-size:.78rem;}
+.gbadge{font-family:'Fredoka One',cursive;font-size:.95rem;padding:2px 10px;border-radius:99px;border:2px solid;flex-shrink:0;}
+.g6{background:#dcfce7;border-color:#16a34a;color:#15803d;}
+.g5{background:#dbeafe;border-color:#2563eb;color:#1d4ed8;}
+.g4{background:#fef3c7;border-color:#d97706;color:#92400e;}
+.g3{background:#fee2e2;border-color:#dc2626;color:#991b1b;}
+
+/* week chart */
+.week{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;height:150px;}
+.wcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;background:none;border:none;cursor:pointer;font-family:'Nunito',sans-serif;padding:0;min-width:0;}
+.wcol .wval{font-size:.7rem;font-weight:900;color:#64748b;margin-bottom:3px;min-height:1em;}
+.wcol .wbar{width:100%;max-width:34px;display:flex;flex-direction:column-reverse;border-radius:8px 8px 4px 4px;overflow:hidden;background:#eef2ff;transition:height .3s;}
+.wcol .wbar div{width:100%;}
+.wcol .wlabel{font-size:.7rem;font-weight:900;color:#94a3b8;margin-top:5px;text-transform:uppercase;}
+.wcol.sel .wlabel{color:#4338ca;}
+.wcol.sel .wbar{box-shadow:0 0 0 3px #818cf8;}
+.wcol:hover .wbar{filter:brightness(.95);}
+.legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:.8rem;font-size:.75rem;font-weight:800;color:#64748b;}
+.legend span{display:flex;align-items:center;gap:5px;}
+
+.note{font-size:.74rem;font-weight:700;color:#94a3b8;text-align:center;line-height:1.4;margin-top:.5rem;}
+.reset-link{display:block;margin:.8rem auto 0;background:none;border:none;color:#94a3b8;font-family:'Nunito',sans-serif;font-size:.75rem;font-weight:800;cursor:pointer;text-decoration:underline;}
+.hidden{display:none !important;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="header">
+    <a class="home-link" href="../">🏠 Start</a>
+    <h1>Lernübersicht</h1>
+    <div class="tagline">Was wurde geübt?</div>
+  </div>
+
+  <div class="card">
+    <div class="day-title" id="day-title"></div>
+    <div id="day-stats"></div>
+  </div>
+
+  <div class="card" id="card-mods"><div class="card-label">📦 Nach Modul</div><div id="mods"></div></div>
+  <div class="card" id="card-rounds"><div class="card-label">🏁 Runden</div><div id="rounds"></div></div>
+
+  <div class="card">
+    <div class="card-label">📅 Letzte 7 Tage <span style="text-transform:none;letter-spacing:0;font-weight:700;color:#94a3b8">(Balken antippen)</span></div>
+    <div class="week" id="week"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="note">Die Daten werden nur in diesem Browser auf diesem Gerät gespeichert. Übt dein Kind auf einem anderen Gerät, erscheint das hier nicht.</div>
+  <button class="reset-link" onclick="clearAll()">Lernprotokoll löschen</button>
+</div>
+
+<script src="../shared/lernlog.js"></script>
+<script>
+// Neue Module: hier optional Name und Farbe ergänzen (sonst wird der interne Name grau angezeigt).
+const MODULES = {
+  einmaleins: {name:'✖️ 1×1',                  color:'#6366f1'},
+  verben:     {name:'📚 Unregelmässige Verben', color:'#22c55e'}
+};
+const FALLBACK_COLORS = ['#f59e0b','#ec4899','#0ea5e9','#a855f7'];
+const modInfo = (k,i=0) => MODULES[k] || {name:k, color:FALLBACK_COLORS[i%FALLBACK_COLORS.length]};
+
+let selected = LernLog.dayKey();
+
+const $ = id => document.getElementById(id);
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function parseKey(k){ const [y,m,d]=k.split('-').map(Number); return new Date(y,m-1,d); }
+function gradeCSS(g){ return g>=5.5?'g6':g>=4.5?'g5':g>=3.5?'g4':'g3'; }
+function dayTotals(d){
+  let a=0,ok=0;
+  if(d) Object.values(d.ans||{}).forEach(m=>Object.values(m).forEach(([n,o])=>{a+=n;ok+=o;}));
+  return {a,ok};
+}
+function modTotals(d,mod){
+  let a=0,ok=0; Object.values((d&&d.ans&&d.ans[mod])||{}).forEach(([n,o])=>{a+=n;ok+=o;}); return {a,ok};
+}
+const pct=(ok,a)=>a?Math.round(ok/a*100):0;
+
+function render(){
+  const log=LernLog.load(), d=log.days[selected]||{ans:{},rounds:[]};
+  const today=LernLog.dayKey();
+  const dt=parseKey(selected);
+  const dateStr=dt.toLocaleDateString('de-CH',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
+  $('day-title').innerHTML=(selected===today?'Heute':esc(dt.toLocaleDateString('de-CH',{weekday:'long'})))+`<small>${esc(dateStr)}</small>`;
+
+  const t=dayTotals(d), rounds=d.rounds||[];
+  const grades=rounds.map(r=>r.g).filter(g=>typeof g==='number');
+  const avg=grades.length?(Math.round(grades.reduce((a,b)=>a+b,0)/grades.length*10)/10):null;
+
+  if(t.a===0){
+    $('day-stats').innerHTML=`<div class="empty"><span class="big">😴</span>${selected===today?'Heute wurde noch nichts geübt.':'An diesem Tag wurde nichts geübt.'}</div>`;
+  } else {
+    $('day-stats').innerHTML=`<div class="stat-grid">
+      <div class="stat"><div class="s-label">Aufgaben / Karten</div><div class="s-val">${t.a}</div></div>
+      <div class="stat good"><div class="s-label">Richtig</div><div class="s-val">${t.ok} <span style="font-size:1rem">(${pct(t.ok,t.a)} %)</span></div></div>
+      <div class="stat"><div class="s-label">Runden gespielt</div><div class="s-val">${rounds.length}</div></div>
+      <div class="stat grade"><div class="s-label">Ø Note</div><div class="s-val">${avg===null?'–':avg.toFixed(1)}</div></div>
+    </div>`;
+  }
+
+  // Module
+  const mods=Object.keys(d.ans||{});
+  $('card-mods').classList.toggle('hidden',!mods.length);
+  $('mods').innerHTML=mods.map((m,i)=>{
+    const mt=modTotals(d,m), info=modInfo(m,i);
+    const subs=Object.entries(d.ans[m]).sort((a,b)=>b[1][0]-a[1][0]).map(([s,[n,o]])=>`
+      <div class="sub-row">
+        <div class="sub-top"><span>${esc(s)}</span><span>${n} beantwortet · ${o} richtig (${pct(o,n)} %)</span></div>
+        <div class="meter"><div style="width:${pct(o,n)}%"></div></div>
+      </div>`).join('');
+    return `<div class="mod"><div class="mod-head"><span class="mname"><span class="dot" style="background:${info.color}"></span>${esc(info.name)}</span><span class="msum">${mt.a} total</span></div>${subs}</div>`;
+  }).join('');
+
+  // Runden
+  $('card-rounds').classList.toggle('hidden',!rounds.length);
+  $('rounds').innerHTML=rounds.slice().reverse().map(r=>{
+    const tm=new Date(r.t).toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'});
+    const info=modInfo(r.m);
+    return `<div class="round"><span class="r-time">${esc(tm)}</span>
+      <span class="r-what">${esc(info.name)}<small>${esc(r.s)}</small></span>
+      <span class="r-score">${r.ok}/${r.n}</span>
+      <span class="gbadge ${gradeCSS(r.g)}">${typeof r.g==='number'?r.g.toFixed(1):'–'}</span></div>`;
+  }).join('');
+
+  renderWeek(log);
+}
+
+function renderWeek(log){
+  const days=[]; const now=new Date(); now.setHours(12,0,0,0);
+  for(let i=6;i>=0;i--){ const x=new Date(now); x.setDate(now.getDate()-i); days.push(LernLog.dayKey(x)); }
+  const allMods=[...new Set(days.flatMap(k=>Object.keys((log.days[k]||{}).ans||{})))];
+  const totals=days.map(k=>dayTotals(log.days[k]).a);
+  const max=Math.max(1,...totals);
+  $('week').innerHTML=days.map((k,idx)=>{
+    const d=log.days[k], tot=totals[idx];
+    const h=tot?Math.max(6,Math.round(tot/max*100)):4;
+    const segs=allMods.map((m,i)=>{ const a=modTotals(d,m).a; return a?`<div style="height:${a/tot*100}%;background:${modInfo(m,i).color}"></div>`:''; }).join('');
+    const lbl=parseKey(k).toLocaleDateString('de-CH',{weekday:'short'}).replace('.','');
+    return `<button class="wcol${k===selected?' sel':''}" onclick="pick('${k}')" aria-label="${esc(k)}: ${tot}">
+      <span class="wval">${tot||''}</span><div class="wbar" style="height:${h}px">${segs}</div><span class="wlabel">${esc(lbl)}</span></button>`;
+  }).join('');
+  $('legend').innerHTML=allMods.map((m,i)=>`<span><span class="dot" style="background:${modInfo(m,i).color}"></span>${esc(modInfo(m,i).name)}</span>`).join('');
+}
+
+function pick(k){ selected=k; render(); }
+function clearAll(){
+  if(!confirm('Das gesamte Lernprotokoll wirklich löschen? (Die Lernstapel der Verben bleiben erhalten.)')) return;
+  LernLog.clear(); render();
+}
+render();
+</script>
+</body>
+</html>
