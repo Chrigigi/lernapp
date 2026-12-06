@@ -141,6 +141,11 @@ button.stk:disabled{opacity:.4;cursor:not-allowed;}
 .result-trophy{font-size:4rem;margin-bottom:.3rem;display:block;animation:pop .5s cubic-bezier(.34,1.56,.64,1);}
 @keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
 .result-screen h2{font-family:'Fredoka One',cursive;font-size:2rem;color:var(--ink-mid);margin-bottom:.6rem;}
+.grade-badge{display:inline-block;font-family:'Fredoka One',cursive;font-size:1.1rem;padding:.35rem 1.4rem;border-radius:99px;margin-bottom:.7rem;border:2.5px solid;}
+.g6{background:#dcfce7;border-color:#16a34a;color:#15803d;}
+.g5{background:#dbeafe;border-color:#2563eb;color:#1d4ed8;}
+.g4{background:#fef3c7;border-color:#d97706;color:#92400e;}
+.g3{background:#fee2e2;border-color:#dc2626;color:#991b1b;}
 .res-grid{display:grid;gap:8px;margin:.55rem 0;grid-template-columns:repeat(3,1fr);}
 .res-chip{background:#f8faff;border:2px solid #e0e7ff;border-radius:var(--radius-sm);padding:9px 5px;text-align:center;}
 .res-chip .rc-label{font-size:.63rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;margin-bottom:2px;}
@@ -284,6 +289,7 @@ button.stk:disabled{opacity:.4;cursor:not-allowed;}
     <div class="result-screen">
       <span class="result-trophy" id="r-trophy">🏆</span>
       <h2 id="r-title">Super gemacht!</h2>
+      <div id="r-grade"></div>
       <div id="r-info"></div>
       <div class="res-grid">
         <div class="res-chip rc-good"><div class="rc-label">✅ Gewusst</div><div class="rc-val" id="r-ok">0</div></div>
@@ -578,6 +584,16 @@ function nextCard(){
 }
 
 // ─── Result ───────────────────────────────────────────
+// Schweizer Note (1–6): richtig*5/total + 1, auf eine Dezimalstelle gerundet
+function calcGrade(ok,tot){ return Math.round((ok*5/tot+1)*10)/10; }
+function gradeCSS(g){ return g>=5.5?'g6':g>=4.5?'g5':g>=3.5?'g4':'g3'; }
+function gradeLabel(g){
+  if(g>=5.5) return '🏆 Note '+g.toFixed(1)+' — Ausgezeichnet!';
+  if(g>=4.5) return '🥇 Note '+g.toFixed(1)+' — Sehr gut!';
+  if(g>=3.5) return '🥈 Note '+g.toFixed(1)+' — Genügend';
+  return '💪 Note '+g.toFixed(1)+' — Weiter üben!';
+}
+
 function finishRound(){
   S.playing=false;
   const f=formDef(), st=loadState(S.form);
@@ -590,6 +606,8 @@ function finishRound(){
   $('r-trophy').textContent=trophy; $('r-title').textContent=title;
   $('r-ok').textContent=S.ok; $('r-bad').textContent=S.bad; $('r-streak').textContent=S.best;
   $('r-stacks').innerHTML=stackTilesHTML(st);
+  const grade=calcGrade(S.ok,total);
+  $('r-grade').innerHTML=`<span class="grade-badge ${gradeCSS(grade)}">${gradeLabel(grade)}</span>`;
 
   let info='';
   if(S.recycled) info+='<div class="info-box info-yellow">🔄 Alle Karten waren einmal dran – die gewussten Karten sind wieder im Stapel „Noch offen“.</div>';
