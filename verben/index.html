@@ -125,6 +125,7 @@ button.stk:disabled{opacity:.4;cursor:not-allowed;}
 #w-input{font-family:'Fredoka One',cursive;font-size:1.5rem;flex:1;min-width:0;max-width:300px;text-align:center;padding:10px 12px;border:3px solid #c7d2fe;border-radius:var(--radius-sm);background:#f8faff;color:var(--ink);outline:none;box-shadow:0 4px 0 #c7d2fe;transition:border-color .15s;}
 #w-input:focus{border-color:#818cf8;box-shadow:0 4px 0 #818cf8;}
 #w-input.correct{border-color:var(--green-dark);background:var(--green-light);box-shadow:0 4px 0 #16a34a;color:var(--green-dark);}
+#w-input.half{border-color:#d97706;background:#fef3c7;box-shadow:0 4px 0 #d97706;color:#92400e;}
 #w-input.wrong{border-color:var(--red-dark);background:var(--red-light);box-shadow:0 4px 0 #b91c1c;color:var(--red-dark);}
 .q-actions{display:flex;gap:10px;justify-content:center;margin-top:16px;}
 .pruef-btn,.weiter-btn{padding:12px 32px;font-family:'Fredoka One',cursive;font-size:1.15rem;border:none;border-radius:var(--radius-sm);color:#fff;cursor:pointer;transition:all .12s;min-width:150px;}
@@ -135,6 +136,7 @@ button.stk:disabled{opacity:.4;cursor:not-allowed;}
 .feedback{font-family:'Fredoka One',cursive;font-size:1.1rem;min-height:1.7rem;margin-top:.8rem;text-align:center;}
 .feedback.ok{color:var(--green-dark);}
 .feedback.err{color:var(--red-dark);}
+.feedback.half{color:var(--yellow-dark);}
 
 /* result */
 .result-screen{text-align:center;}
@@ -161,6 +163,7 @@ button.stk:disabled{opacity:.4;cursor:not-allowed;}
 .wrong-list{text-align:left;margin-top:.8rem;}
 .wrong-list .wl-title{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#b91c1c;margin-bottom:.4rem;}
 .wl-item{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:8px;background:#fff5f5;border:1.5px solid #fecaca;font-size:.88rem;font-weight:800;margin-bottom:5px;}
+.wl-item .htag{display:inline-block;margin-left:6px;font-size:.68rem;color:#92400e;background:#fef3c7;border:1.5px solid #fbbf24;border-radius:99px;padding:0 7px;font-weight:900;}
 .wl-item .typed{display:block;font-size:.72rem;color:#b91c1c;text-decoration:line-through;font-weight:700;}
 .wl-item .sol{color:var(--green-dark);text-align:right;}
 .btn-row{display:flex;gap:10px;margin-top:.9rem;flex-wrap:wrap;}
@@ -236,7 +239,7 @@ button.stk:disabled{opacity:.4;cursor:not-allowed;}
     </div>
 
     <div class="chips-row">
-      <div class="pt-chip ok"><div class="pt-label">✅ Gewusst</div><div class="pt-val" id="cur-ok">0</div></div>
+      <div class="pt-chip ok"><div class="pt-label">✅ Punkte</div><div class="pt-val" id="cur-ok">0</div></div>
       <div class="pt-chip bad"><div class="pt-label">❌ Falsch</div><div class="pt-val" id="cur-bad">0</div></div>
       <div class="pt-chip streak"><div class="pt-label">🔥 Serie</div><div class="pt-val" id="cur-streak">0</div></div>
     </div>
@@ -292,7 +295,7 @@ button.stk:disabled{opacity:.4;cursor:not-allowed;}
       <div id="r-grade"></div>
       <div id="r-info"></div>
       <div class="res-grid">
-        <div class="res-chip rc-good"><div class="rc-label">✅ Gewusst</div><div class="rc-val" id="r-ok">0</div></div>
+        <div class="res-chip rc-good"><div class="rc-label">✅ Punkte</div><div class="rc-val" id="r-ok">0</div></div>
         <div class="res-chip rc-bad"><div class="rc-label">❌ Falsch</div><div class="rc-val" id="r-bad">0</div></div>
         <div class="res-chip rc-streak"><div class="rc-label">🔥 Beste Serie</div><div class="rc-val" id="r-streak">0</div></div>
       </div>
@@ -323,7 +326,7 @@ const LS_OLD   = 'dv_wrong_';   // älteres Format (nur falsche Karten) – wird
 
 // ─── State ────────────────────────────────────────────
 let S = { form:'praet', input:'card', stack:'open', len:20,
-  deck:[], i:0, ok:0, bad:0, streak:0, best:0, wrong:[], typed:{},
+  deck:[], i:0, pts:0, bad:0, streak:0, best:0, wrong:[], half:new Set(), typed:{},
   flipped:false, answered:false, playing:false, recycled:false };
 
 // ─── Stapel-Speicher (robust gegen gesperrten localStorage) ───
@@ -361,6 +364,7 @@ const $ = id => document.getElementById(id);
 const formDef = () => FORMS.find(f=>f.id===S.form);
 function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function showScreen(n){ ['start','game','result'].forEach(s=>$('screen-'+s).classList.toggle('hidden',s!==n)); }
+function fmt(n){ return Number.isInteger(n)?String(n):n.toFixed(1); }
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function barHTML(st){
   const k=st.known.size, w=st.wrong.size, o=N-k-w, p=n=>(n/N*100).toFixed(2);
@@ -475,7 +479,7 @@ function buildDeck(){
 function startRound(){
   const ids=buildDeck();
   if(!ids.length) return;
-  S.deck=ids; S.i=0; S.ok=0; S.bad=0; S.streak=0; S.best=0; S.wrong=[]; S.typed={}; S.playing=true;
+  S.deck=ids; S.i=0; S.pts=0; S.bad=0; S.streak=0; S.best=0; S.wrong=[]; S.half=new Set(); S.typed={}; S.playing=true;
   $('card-area').classList.toggle('hidden', S.input!=='card');
   $('write-area').classList.toggle('hidden', S.input!=='write');
   showScreen('game'); renderCard();
@@ -503,7 +507,7 @@ function renderCard(){
   $('prog-text').textContent=`Karte ${S.i+1} von ${S.deck.length}`;
   $('prog-pct').textContent=pct+' %';
   $('prog-fill').style.width=pct+'%';
-  $('cur-ok').textContent=S.ok; $('cur-bad').textContent=S.bad; $('cur-streak').textContent=S.streak;
+  $('cur-ok').textContent=fmt(S.pts); $('cur-bad').textContent=S.bad; $('cur-streak').textContent=S.streak;
 
   if(S.input==='card'){
     const fc=$('flip-card');
@@ -539,7 +543,7 @@ function flip(){
 function judge(correct){
   if(!S.flipped||S.answered) return;
   S.answered=true;
-  record(correct);
+  record(correct?'full':'wrong');
   nextCard();
 }
 
@@ -553,13 +557,17 @@ function checkWrite(){
   const id=S.deck[S.i], full=VERBEN[id][formDef().idx], {pron,rest}=splitForm(full);
   // Pronomen am Anfang tolerieren, falls es mitgeschrieben wurde
   if(val.startsWith(norm(pron)+' ')) val=val.slice(pron.length+1).trim();
-  const correct=accepted(full).includes(val);
+  const result=judgeWrite(id, val);
   inp.readOnly=true;
-  inp.classList.add(correct?'correct':'wrong');
+  inp.classList.add(result==='full'?'correct':result==='half'?'half':'wrong');
   const fb=$('w-fb');
-  if(correct){
+  if(result==='full'){
     fb.className='feedback ok';
     fb.textContent=S.streak+1>=3 ? `⭐ ${S.streak+1} in Folge!` : '✓ Richtig!';
+  } else if(result==='half'){
+    fb.className='feedback half';
+    fb.textContent=`✍️ Fast richtig – ½ Punkt. Schreibe: ${pron} ${rest}`;
+    S.typed[id]=inp.value.trim();
   } else {
     fb.className='feedback err';
     fb.textContent=`✗ Richtig: ${pron} ${rest}`;
@@ -567,17 +575,57 @@ function checkWrite(){
   }
   $('pruef-btn').classList.add('hidden');
   $('weiter-btn').classList.remove('hidden');
-  record(correct);
+  record(result);
+}
+
+// ── Schreibfehler-Toleranz (halber Punkt) ──────────────
+// Erlaubt wird genau EIN Fehler dieser Arten:  ie ↔ i  und  einfacher ↔ doppelter Konsonant (f l m n p r s t).
+// Kein halber Punkt, wenn die Eingabe eine richtige Form eines ANDEREN Verbs ist (dann ist es eine Verwechslung).
+const DOPPEL='flmnprst';
+function typoVariants(s){
+  const out=new Set();
+  for(let i=0;i<s.length;i++){
+    if(s[i]==='i'){
+      if(s[i+1]==='e') out.add(s.slice(0,i)+'i'+s.slice(i+2));   // ie → i
+      else out.add(s.slice(0,i)+'ie'+s.slice(i+1));              // i → ie
+    }
+    const c=s[i];
+    if(DOPPEL.indexOf(c)>=0){
+      if(s[i+1]===c) out.add(s.slice(0,i)+s.slice(i+1));         // doppelt → einfach
+      else if(s[i-1]!==c) out.add(s.slice(0,i+1)+c+s.slice(i+1)); // einfach → doppelt
+    }
+  }
+  out.delete(s);
+  return out;
+}
+const formIndex={};   // idx → Map(normalisierte Form → Set(Verb-Ids))
+function formsOf(idx){
+  if(!formIndex[idx]){
+    const m=new Map();
+    VERBEN.forEach((v,j)=>accepted(v[idx]).forEach(a=>{ if(!m.has(a)) m.set(a,new Set()); m.get(a).add(j); }));
+    formIndex[idx]=m;
+  }
+  return formIndex[idx];
+}
+function judgeWrite(id, val){
+  const idx=formDef().idx, acc=accepted(VERBEN[id][idx]);
+  if(acc.includes(val)) return 'full';
+  const owners=formsOf(idx).get(val);
+  if(owners && [...owners].some(j=>j!==id)) return 'wrong';     // richtige Form eines anderen Verbs
+  for(const a of acc){ if(typoVariants(a).has(val)) return 'half'; }
+  return 'wrong';
 }
 
 // gemeinsam
-function record(correct){
+// result: 'full' (1 Punkt, Karte → Gewusst) | 'half' (½ Punkt, Karte → Nicht gewusst) | 'wrong' (0 Punkte, Karte → Nicht gewusst)
+function record(result){
   const id=S.deck[S.i];
-  if(correct){ S.ok++; S.streak++; if(S.streak>S.best) S.best=S.streak; if(S.streak%5===0) spawnConfetti(18); }
+  if(result==='full'){ S.pts+=1; S.streak++; if(S.streak>S.best) S.best=S.streak; if(S.streak%5===0) spawnConfetti(18); }
+  else if(result==='half'){ S.pts+=.5; S.streak=0; S.half.add(id); S.wrong.push(id); }
   else { S.bad++; S.streak=0; S.wrong.push(id); }
-  setCard(id, correct);
-  LernLog.answer('verben', formDef().label, correct);
-  $('cur-ok').textContent=S.ok; $('cur-bad').textContent=S.bad; $('cur-streak').textContent=S.streak;
+  setCard(id, result==='full');
+  LernLog.answer('verben', formDef().label, result==='full'?1:result==='half'?.5:0);
+  $('cur-ok').textContent=fmt(S.pts); $('cur-bad').textContent=S.bad; $('cur-streak').textContent=S.streak;
 }
 function nextCard(){
   if(S.input==='write' && !S.answered) return;
@@ -599,29 +647,30 @@ function gradeLabel(g){
 function finishRound(){
   S.playing=false;
   const f=formDef(), st=loadState(S.form);
-  const total=S.deck.length, pct=Math.round(S.ok/total*100);
+  const total=S.deck.length, pct=Math.round(S.pts/total*100);
   const [trophy,title] =
     pct===100?['🏆','Perfekt! Alle gewusst!']:
     pct>=80  ?['🥇','Super gemacht!']:
     pct>=60  ?['🥈','Gut gemacht!']:
               ['💪','Weiter üben — du schaffst das!'];
   $('r-trophy').textContent=trophy; $('r-title').textContent=title;
-  $('r-ok').textContent=S.ok; $('r-bad').textContent=S.bad; $('r-streak').textContent=S.best;
+  $('r-ok').textContent=fmt(S.pts); $('r-bad').textContent=S.bad; $('r-streak').textContent=S.best;
   $('r-stacks').innerHTML=stackTilesHTML(st);
-  const grade=calcGrade(S.ok,total);
-  LernLog.round('verben', f.label, S.ok, total, grade);
+  const grade=calcGrade(S.pts,total);
+  LernLog.round('verben', f.label, S.pts, total, grade);
   $('r-grade').innerHTML=`<span class="grade-badge ${gradeCSS(grade)}">${gradeLabel(grade)}</span>`;
 
   let info='';
   if(S.recycled) info+='<div class="info-box info-yellow">🔄 Alle Karten waren einmal dran – die gewussten Karten sind wieder im Stapel „Noch offen“.</div>';
   if(st.wrong.size===0 && st.known.size===N) info+='<div class="info-box info-green">🎉 Du kannst alle '+N+' Verben ('+esc(f.label)+')!</div>';
+  if(S.half.size) info+=`<div class="info-box info-yellow">✍️ ${S.half.size}× fast richtig (Schreibfehler) – je ½ Punkt. Diese Karten sind im Stapel „Nicht gewusst“.</div>`;
   $('r-info').innerHTML=info;
 
   const wl=$('r-wrong');
   if(S.wrong.length){
     wl.classList.remove('hidden');
-    wl.innerHTML='<div class="wl-title">❌ Diese Karten waren falsch</div>'+
-      S.wrong.map(id=>`<div class="wl-item"><span>${esc(VERBEN[id][0])}${S.typed[id]?`<span class="typed">${esc(S.typed[id])}</span>`:''}</span><span class="sol">${esc(VERBEN[id][f.idx])}</span></div>`).join('');
+    wl.innerHTML='<div class="wl-title">❌ Diese Karten waren falsch oder nur fast richtig</div>'+
+      S.wrong.map(id=>`<div class="wl-item"><span>${esc(VERBEN[id][0])}${S.half.has(id)?'<span class="htag">½</span>':''}${S.typed[id]?`<span class="typed">${esc(S.typed[id])}</span>`:''}</span><span class="sol">${esc(VERBEN[id][f.idx])}</span></div>`).join('');
   } else { wl.classList.add('hidden'); wl.innerHTML=''; }
 
   const row=$('r-btns'); row.innerHTML='';

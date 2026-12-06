@@ -155,6 +155,7 @@ function modTotals(d,mod){
   let a=0,ok=0; Object.values((d&&d.ans&&d.ans[mod])||{}).forEach(([n,o])=>{a+=n;ok+=o;}); return {a,ok};
 }
 const pct=(ok,a)=>a?Math.round(ok/a*100):0;
+const fmt=n=>Number.isInteger(n)?String(n):(Math.round(n*10)/10).toFixed(1);
 
 function render(){
   const log=LernLog.load(), d=log.days[selected]||{ans:{},rounds:[]};
@@ -172,7 +173,7 @@ function render(){
   } else {
     $('day-stats').innerHTML=`<div class="stat-grid">
       <div class="stat"><div class="s-label">Aufgaben / Karten</div><div class="s-val">${t.a}</div></div>
-      <div class="stat good"><div class="s-label">Richtig</div><div class="s-val">${t.ok} <span style="font-size:1rem">(${pct(t.ok,t.a)} %)</span></div></div>
+      <div class="stat good"><div class="s-label">Richtig</div><div class="s-val">${fmt(t.ok)} <span style="font-size:1rem">(${pct(t.ok,t.a)} %)</span></div></div>
       <div class="stat"><div class="s-label">Runden gespielt</div><div class="s-val">${rounds.length}</div></div>
       <div class="stat grade"><div class="s-label">Ø Note</div><div class="s-val">${avg===null?'–':avg.toFixed(1)}</div></div>
     </div>`;
@@ -185,7 +186,7 @@ function render(){
     const mt=modTotals(d,m), info=modInfo(m,i);
     const subs=Object.entries(d.ans[m]).sort((a,b)=>b[1][0]-a[1][0]).map(([s,[n,o]])=>`
       <div class="sub-row">
-        <div class="sub-top"><span>${esc(s)}</span><span>${n} beantwortet · ${o} richtig (${pct(o,n)} %)</span></div>
+        <div class="sub-top"><span>${esc(s)}</span><span>${n} beantwortet · ${fmt(o)} richtig (${pct(o,n)} %)</span></div>
         <div class="meter"><div style="width:${pct(o,n)}%"></div></div>
       </div>`).join('');
     return `<div class="mod"><div class="mod-head"><span class="mname"><span class="dot" style="background:${info.color}"></span>${esc(info.name)}</span><span class="msum">${mt.a} total</span></div>${subs}</div>`;
@@ -198,7 +199,7 @@ function render(){
     const info=modInfo(r.m);
     return `<div class="round"><span class="r-time">${esc(tm)}</span>
       <span class="r-what">${esc(info.name)}<small>${esc(r.s)}</small></span>
-      <span class="r-score">${r.ok}/${r.n}</span>
+      <span class="r-score">${fmt(r.ok)}/${r.n}</span>
       <span class="gbadge ${gradeCSS(r.g)}">${typeof r.g==='number'?r.g.toFixed(1):'–'}</span></div>`;
   }).join('');
 

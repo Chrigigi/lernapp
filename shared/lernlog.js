@@ -20,7 +20,8 @@
   window.LernLog={
     dayKey, load,
     // ans: {modul:{unterart:[beantwortet, richtig]}}
-    answer(mod,sub,ok){ try{ const o=load(), d=today(o); const m=d.ans[mod]||(d.ans[mod]={}); const s=m[sub]||(m[sub]=[0,0]); s[0]++; if(ok) s[1]++; save(o); }catch(e){} },
+    // ok: true/false oder Punkte (1 / 0.5 / 0)
+    answer(mod,sub,ok){ try{ const o=load(), d=today(o); const m=d.ans[mod]||(d.ans[mod]={}); const s=m[sub]||(m[sub]=[0,0]); s[0]++; s[1]+= ok===true?1 : ok===false?0 : (Number(ok)||0); save(o); }catch(e){} },
     // rounds: [{t:Zeitstempel, m:modul, s:unterart, ok, n, g:note}]
     round(mod,sub,ok,n,grade){ try{ const o=load(), d=today(o); d.rounds.push({t:Date.now(),m:mod,s:sub,ok:ok,n:n,g:grade}); save(o); }catch(e){} },
     clear(){ try{ localStorage.removeItem(KEY); }catch(e){} },
