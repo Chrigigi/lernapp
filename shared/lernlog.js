@@ -60,8 +60,10 @@
   function parse(code){
     const bad={error:'Das ist keine gültige Sicherung. Bitte den ganzen Text einfügen.'};
     try{
-      const c=String(code||'').replace(/\s+/g,'');
-      if(c.indexOf(MAGIC)!==0) return bad;
+      let c=String(code||'').replace(/\s+/g,'');
+      const i=c.indexOf(MAGIC); if(i<0) return bad;
+      // Text vor dem Code ignorieren; wurde der Code mehrfach eingefügt, zählt nur der erste
+      c=c.slice(i); const j=c.indexOf(MAGIC,MAGIC.length); if(j>0) c=c.slice(0,j);
       const o=JSON.parse(fromB64(c.slice(MAGIC.length)));
       if(!o||o.v!==1||!o.data||typeof o.data!=='object') return bad;
       const data={};
