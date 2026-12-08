@@ -135,7 +135,8 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
 // Neue Module: hier optional Name und Farbe ergänzen (sonst wird der interne Name grau angezeigt).
 const MODULES = {
   einmaleins: {name:'✖️ 1×1',                  color:'#6366f1'},
-  verben:     {name:'📚 Unregelmässige Verben', color:'#22c55e'}
+  verben:     {name:'📚 Unregelmässige Verben', color:'#22c55e'},
+  'formen-koerper': {name:'🔷 Formen & Körper',   color:'#f97316'}
 };
 const FALLBACK_COLORS = ['#f59e0b','#ec4899','#0ea5e9','#a855f7'];
 const modInfo = (k,i=0) => MODULES[k] || {name:k, color:FALLBACK_COLORS[i%FALLBACK_COLORS.length]};

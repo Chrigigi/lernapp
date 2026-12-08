@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔷 Formen &amp; Körper</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow-dark:#d97706;--yellow-light:#fef3c7;
+  --green-dark:#15803d;--green-light:#dcfce7;
+  --red-dark:#b91c1c;--red-light:#fee2e2;
+  --ink:#1e1b4b;--ink-mid:#4338ca;--card-bg:#fff;--page-bg:#f0f9ff;
+  --shadow:0 4px 0 rgba(0,0,0,.12);--shadow-lg:0 6px 0 rgba(0,0,0,.15);
+  --radius:18px;--radius-sm:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--page-bg);
+  background-image:radial-gradient(circle at 15% 20%,#fde68a44 0%,transparent 40%),
+    radial-gradient(circle at 85% 80%,#c7d2fe44 0%,transparent 40%),
+    radial-gradient(circle at 50% 50%,#bbf7d044 0%,transparent 60%);
+  min-height:100vh;color:var(--ink);}
+.deco{position:fixed;font-size:2.5rem;opacity:.1;pointer-events:none;user-select:none;animation:float 6s ease-in-out infinite;}
+.deco:nth-child(1){top:5%;left:3%}.deco:nth-child(2){top:12%;right:5%;animation-delay:1s;font-size:2rem}
+.deco:nth-child(3){bottom:18%;left:6%;animation-delay:2s;font-size:1.8rem}.deco:nth-child(4){bottom:10%;right:4%;animation-delay:.5s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-12px) rotate(8deg)}}
+#app{max-width:560px;margin:0 auto;padding:1.5rem 1rem 3rem;position:relative;z-index:1;}
+.header{text-align:center;margin-bottom:1rem;position:relative;}
+.header h1{padding-top:1.9rem;font-family:'Fredoka One',cursive;font-size:2.2rem;color:var(--ink-mid);text-shadow:3px 3px 0 #c7d2fe;line-height:1;margin-bottom:.2rem;}
+.header .tagline{font-size:.88rem;color:#6366f1;font-weight:700;}
+.home-link{position:absolute;top:0;left:0;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;color:#6366f1;background:#fff;border:2px solid #e0e7ff;border-radius:10px;padding:5px 10px;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08);}
+.home-link:hover{background:#eef2ff;border-color:#818cf8;}
+.card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem;margin-bottom:.9rem;}
+.card-label{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#818cf8;margin-bottom:.55rem;}
+
+.mode-row{display:flex;gap:8px;}
+.mode-btn{flex:1;padding:10px 8px;font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:800;border:2.5px solid #e0e7ff;border-radius:12px;background:#f8faff;color:#6366f1;cursor:pointer;transition:all .12s;display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;}
+.mode-btn.active{background:#6366f1;border-color:#4338ca;color:#fff;box-shadow:0 3px 0 #4338ca;}
+.mode-btn:hover:not(.active):not(:disabled){border-color:#818cf8;background:#eef2ff;}
+
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.theme-btn{position:relative;padding:10px 8px;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:800;border:2.5px solid #e0e7ff;border-radius:12px;background:#f8faff;color:#6366f1;cursor:pointer;transition:all .12s;text-align:center;line-height:1.2;}
+.theme-btn .ti{display:block;font-size:1.4rem;margin-bottom:2px;}
+.theme-btn.on{background:#eef2ff;border-color:#6366f1;color:#4338ca;box-shadow:0 3px 0 #a5b4fc;}
+.theme-btn.on::after{content:'✓';position:absolute;top:-6px;right:-6px;background:#22c55e;color:#fff;font-size:.6rem;width:16px;height:16px;border-radius:50%;line-height:16px;text-align:center;}
+.theme-btn.off-write{opacity:.35;}
+.theme-tools{display:flex;gap:10px;justify-content:center;margin-top:.7rem;}
+.link-btn{background:none;border:none;color:#6366f1;font-family:'Nunito',sans-serif;font-size:.75rem;font-weight:800;cursor:pointer;text-decoration:underline;}
+.hint{font-size:.75rem;font-weight:700;color:#94a3b8;text-align:center;margin-top:.55rem;}
+.hint.warn{color:#d97706;}
+
+.start-btn{width:100%;padding:16px;font-family:'Fredoka One',cursive;font-size:1.4rem;border:none;border-radius:var(--radius);background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;cursor:pointer;box-shadow:0 5px 0 #15803d;transition:all .12s;}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #15803d;}
+.start-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #15803d;}
+.start-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:0 3px 0 #15803d;}
+
+.game-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem;}
+.abort-btn{background:#fee2e2;border:2px solid #fca5a5;border-radius:10px;color:#b91c1c;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;padding:6px 12px;cursor:pointer;flex-shrink:0;}
+.abort-btn:hover{background:#fecaca;}
+.progress-wrap{flex:1;margin:0 10px;}
+.progress-info{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;color:#6366f1;margin-bottom:3px;}
+.progress-bar{height:12px;background:#e0e7ff;border-radius:99px;overflow:hidden;box-shadow:inset 0 2px 3px rgba(0,0,0,.07);}
+.progress-fill{height:100%;background:linear-gradient(90deg,#818cf8,#6366f1);border-radius:99px;transition:width .4s cubic-bezier(.34,1.56,.64,1);}
+.chips-row{display:flex;gap:8px;margin-bottom:.9rem;}
+.pt-chip{flex:1;background:var(--card-bg);border-radius:var(--radius-sm);box-shadow:var(--shadow);padding:8px 6px;text-align:center;}
+.pt-chip .pt-label{font-size:.62rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;}
+.pt-chip .pt-val{font-family:'Fredoka One',cursive;font-size:1.45rem;line-height:1.15;}
+.pt-chip.ok .pt-val{color:var(--green-dark);}.pt-chip.bad .pt-val{color:var(--red-dark);}.pt-chip.streak .pt-val{color:var(--yellow-dark);}
+
+/* question card */
+.q-card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:1.5rem 1.1rem 1.2rem;text-align:center;margin-bottom:.9rem;position:relative;overflow:hidden;}
+.q-card::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#818cf8,#c084fc,#f9a8d4);}
+.q-theme{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#818cf8;margin-bottom:.5rem;}
+.q-text{font-family:'Fredoka One',cursive;font-size:1.45rem;color:var(--ink);line-height:1.25;margin-bottom:.9rem;}
+.q-emoji{font-size:3rem;line-height:1;margin-bottom:.4rem;}
+.q-img{display:flex;justify-content:center;margin-bottom:.8rem;}
+.q-img svg{width:190px;height:158px;}
+
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.mc-grid.one{grid-template-columns:1fr;}
+.mc-btn{padding:13px 8px;font-family:'Fredoka One',cursive;font-size:1.2rem;border:3px solid #e0e7ff;border-radius:var(--radius-sm);background:#f8faff;color:var(--ink);cursor:pointer;transition:all .12s;box-shadow:0 4px 0 #c7d2fe;line-height:1.2;word-break:break-word;}
+.mc-btn.long{font-family:'Nunito',sans-serif;font-weight:800;font-size:.95rem;text-align:left;padding:12px 14px;}
+.mc-btn:hover:not(:disabled){border-color:#818cf8;background:#eef2ff;transform:translateY(-2px);box-shadow:0 6px 0 #a5b4fc;}
+.mc-btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #c7d2fe;}
+.mc-btn.correct{background:var(--green-light);border-color:var(--green-dark);color:var(--green-dark);box-shadow:0 4px 0 #16a34a;}
+.mc-btn.wrong{background:var(--red-light);border-color:var(--red-dark);color:var(--red-dark);box-shadow:0 4px 0 #b91c1c;}
+.mc-btn:disabled{cursor:default;}
+.tf-grid .mc-btn{font-size:1.3rem;}
+
+.w-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;}
+#w-input{font-family:'Fredoka One',cursive;font-size:1.5rem;width:100%;max-width:320px;text-align:center;padding:10px 12px;border:3px solid #c7d2fe;border-radius:var(--radius-sm);background:#f8faff;color:var(--ink);outline:none;box-shadow:0 4px 0 #c7d2fe;}
+#w-input:focus{border-color:#818cf8;box-shadow:0 4px 0 #818cf8;}
+#w-input.correct{border-color:var(--green-dark);background:var(--green-light);box-shadow:0 4px 0 #16a34a;color:var(--green-dark);}
+#w-input.half{border-color:#d97706;background:#fef3c7;box-shadow:0 4px 0 #d97706;color:#92400e;}
+#w-input.wrong{border-color:var(--red-dark);background:var(--red-light);box-shadow:0 4px 0 #b91c1c;color:var(--red-dark);}
+.q-actions{display:flex;gap:10px;justify-content:center;margin-top:14px;}
+.pruef-btn,.weiter-btn{padding:12px 32px;font-family:'Fredoka One',cursive;font-size:1.15rem;border:none;border-radius:var(--radius-sm);color:#fff;cursor:pointer;transition:all .12s;min-width:150px;}
+.pruef-btn{background:#6366f1;box-shadow:0 4px 0 #4338ca;}
+.weiter-btn{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 4px 0 #15803d;}
+.pruef-btn:hover,.weiter-btn:hover{transform:translateY(-2px);}
+.pruef-btn:active,.weiter-btn:active{transform:translateY(2px);}
+.feedback{font-family:'Fredoka One',cursive;font-size:1.05rem;min-height:1.6rem;margin-top:.7rem;text-align:center;line-height:1.3;}
+.feedback.ok{color:var(--green-dark);}.feedback.err{color:var(--red-dark);}.feedback.half{color:var(--yellow-dark);}
+.expl{font-family:'Nunito',sans-serif;font-weight:700;font-size:.85rem;color:#64748b;margin-top:.3rem;}
+
+/* result */
+.result-screen{text-align:center;}
+.result-trophy{font-size:4rem;margin-bottom:.3rem;display:block;animation:pop .5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.result-screen h2{font-family:'Fredoka One',cursive;font-size:2rem;color:var(--ink-mid);margin-bottom:.6rem;}
+.grade-badge{display:inline-block;font-family:'Fredoka One',cursive;font-size:1.1rem;padding:.35rem 1.4rem;border-radius:99px;margin-bottom:.7rem;border:2.5px solid;}
+.g6{background:#dcfce7;border-color:#16a34a;color:#15803d;}.g5{background:#dbeafe;border-color:#2563eb;color:#1d4ed8;}
+.g4{background:#fef3c7;border-color:#d97706;color:#92400e;}.g3{background:#fee2e2;border-color:#dc2626;color:#991b1b;}
+.res-grid{display:grid;gap:8px;margin:.55rem 0;grid-template-columns:repeat(3,1fr);}
+.res-chip{background:#f8faff;border:2px solid #e0e7ff;border-radius:var(--radius-sm);padding:9px 5px;text-align:center;}
+.res-chip .rc-label{font-size:.63rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;margin-bottom:2px;}
+.res-chip .rc-val{font-family:'Fredoka One',cursive;font-size:1.45rem;}
+.rc-good .rc-val{color:var(--green-dark);}.rc-bad .rc-val{color:var(--red-dark);}.rc-streak .rc-val{color:var(--yellow-dark);}
+.info-box{border-radius:var(--radius-sm);padding:.5rem .9rem;font-size:.82rem;font-weight:800;text-align:center;margin-bottom:.55rem;}
+.info-blue{background:#dbeafe;border:2px solid #93c5fd;color:#1d4ed8;}
+.info-yellow{background:var(--yellow-light);border:2px solid #fbbf24;color:var(--yellow-dark);}
+.wrong-list{text-align:left;margin-top:.8rem;}
+.wl-title{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#b91c1c;margin-bottom:.4rem;}
+.wl-item{padding:7px 10px;border-radius:8px;background:#fff5f5;border:1.5px solid #fecaca;font-size:.85rem;font-weight:800;margin-bottom:5px;}
+.wl-item .wq{display:block;}
+.wl-item .wa{display:block;color:var(--green-dark);font-size:.8rem;}
+.wl-item .typed{color:#b91c1c;text-decoration:line-through;font-weight:700;font-size:.75rem;}
+.htag{display:inline-block;margin-left:6px;font-size:.68rem;color:#92400e;background:#fef3c7;border:1.5px solid #fbbf24;border-radius:99px;padding:0 7px;font-weight:900;}
+.btn-row{display:flex;gap:10px;margin-top:.9rem;flex-wrap:wrap;}
+.action-btn{flex:1;min-width:130px;padding:13px 8px;font-family:'Fredoka One',cursive;font-size:.95rem;border:none;border-radius:var(--radius-sm);cursor:pointer;transition:all .12s;}
+.ab-primary{background:linear-gradient(135deg,#6366f1,#4338ca);color:#fff;box-shadow:0 4px 0 #3730a3;}
+.ab-secondary{background:#fee2e2;color:#b91c1c;border:2px solid #fca5a5;box-shadow:0 3px 0 #fca5a5;}
+.action-btn:hover{transform:translateY(-2px);}.action-btn:active{transform:translateY(2px);}
+.confetti{position:fixed;pointer-events:none;animation:confettiFall linear forwards;}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.hidden{display:none !important;}
+</style>
+</head>
+<body>
+<div class="deco">🔷</div><div class="deco">🧊</div><div class="deco">⭐</div><div class="deco">🔺</div>
+
+<div id="app">
+  <div class="header">
+    <a class="home-link" href="../">🏠 Start</a>
+    <h1>Formen &amp; Körper</h1>
+    <div class="tagline">Erkennen, benennen, zählen ⭐</div>
+  </div>
+
+  <!-- START -->
+  <div id="screen-start">
+    <div class="card">
+      <div class="card-label">🎯 Themen (mehrere möglich)</div>
+      <div class="theme-grid" id="theme-grid"></div>
+      <div class="theme-tools"><button class="link-btn" onclick="allThemes(true)">Alle</button><button class="link-btn" onclick="allThemes(false)">Keine</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">✍️ Wie üben?</div>
+      <div class="mode-row">
+        <button class="mode-btn active" id="inp-mc"    onclick="selectInput('mc')">🔲 Auswählen</button>
+        <button class="mode-btn"        id="inp-write" onclick="selectInput('write')">⌨️ Schreiben</button>
+      </div>
+      <div class="hint" id="write-hint"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">🔢 Anzahl Fragen pro Runde</div>
+      <div class="mode-row" id="len-row"></div>
+    </div>
+
+    <button class="start-btn" id="start-btn" onclick="startRound()">🚀 Los geht's!</button>
+  </div>
+
+  <!-- GAME -->
+  <div id="screen-game" class="hidden">
+    <div class="game-topbar">
+      <button class="abort-btn" onclick="abortRound()">✕ Abbrechen</button>
+      <div class="progress-wrap">
+        <div class="progress-info"><span id="prog-text">Frage 1 von 10</span><span id="prog-pct">0 %</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="chips-row">
+      <div class="pt-chip ok"><div class="pt-label">✅ Punkte</div><div class="pt-val" id="cur-ok">0</div></div>
+      <div class="pt-chip bad"><div class="pt-label">❌ Falsch</div><div class="pt-val" id="cur-bad">0</div></div>
+      <div class="pt-chip streak"><div class="pt-label">🔥 Serie</div><div class="pt-val" id="cur-streak">0</div></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-theme" id="q-theme"></div>
+      <div class="q-emoji hidden" id="q-emoji"></div>
+      <div class="q-img hidden" id="q-img"></div>
+      <div class="q-text" id="q-text"></div>
+
+      <div id="mc-area" class="mc-grid"></div>
+
+      <div id="write-area" class="w-wrap hidden">
+        <input type="text" id="w-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="…">
+        <div class="q-actions">
+          <button class="pruef-btn" id="pruef-btn" onclick="checkWrite()">✓ Prüfen</button>
+        </div>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+      <div class="expl" id="expl"></div>
+      <div class="q-actions"><button class="weiter-btn hidden" id="weiter-btn" onclick="nextQ()">Weiter →</button></div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="screen-result" class="hidden">
+    <div class="result-screen">
+      <span class="result-trophy" id="r-trophy">🏆</span>
+      <h2 id="r-title">Super gemacht!</h2>
+      <div id="r-grade"></div>
+      <div id="r-info"></div>
+      <div class="res-grid">
+        <div class="res-chip rc-good"><div class="rc-label">✅ Punkte</div><div class="rc-val" id="r-ok">0</div></div>
+        <div class="res-chip rc-bad"><div class="rc-label">❌ Falsch</div><div class="rc-val" id="r-bad">0</div></div>
+        <div class="res-chip rc-streak"><div class="rc-label">🔥 Beste Serie</div><div class="rc-val" id="r-streak">0</div></div>
+      </div>
+      <div class="wrong-list hidden" id="r-wrong"></div>
+      <div class="btn-row" id="r-btns"></div>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/lernlog.js"></script>
+<script>
+// ═══ Bilder (SVG) ═══════════════════════════════════════
+const STROKE='#334155';
+const svgWrap = inner => `<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" role="img" stroke-linejoin="round" stroke-linecap="round">${inner}</svg>`;
+const P = (pts,fill) => `<polygon points="${pts}" fill="${fill}" stroke="${STROKE}" stroke-width="2.5"/>`;
+function regular(n,r,cx,cy,start){ const a=[]; for(let i=0;i<n;i++){ const t=(start+i*360/n)*Math.PI/180; a.push((cx+r*Math.cos(t)).toFixed(1)+','+(cy+r*Math.sin(t)).toFixed(1)); } return a.join(' '); }
+const IMG2D = {
+  Kreis:     () => svgWrap(`<circle cx="60" cy="50" r="38" fill="#a5b4fc" stroke="${STROKE}" stroke-width="3"/>`),
+  Dreieck:   () => svgWrap(P('60,12 108,88 12,88','#fcd34d')),
+  Quadrat:   () => svgWrap(`<rect x="25" y="15" width="70" height="70" fill="#7dd3fc" stroke="${STROKE}" stroke-width="3"/>`),
+  Rechteck:  () => svgWrap(`<rect x="8" y="25" width="104" height="50" fill="#c4b5fd" stroke="${STROKE}" stroke-width="3"/>`),
+  Fünfeck:   () => svgWrap(P(regular(5,42,60,53,-90),'#fca5a5')),
+  Sechseck:  () => svgWrap(P(regular(6,42,60,50,0),'#86efac')),
+  Halbkreis: () => svgWrap(`<path d="M14,72 A46,46 0 0 1 106,72 Z" fill="#93c5fd" stroke="${STROKE}" stroke-width="3"/>`),
+  Vieleck:   () => svgWrap(P('14,62 28,26 54,42 76,14 106,34 98,72 62,62 44,88','#fdba74'))
+};
+let gid=0;
+const IMG3D = {
+  Würfel: () => svgWrap(P('20,35 70,35 70,85 20,85','#ef4444')+P('20,35 45,15 95,15 70,35','#fca5a5')+P('70,35 95,15 95,65 70,85','#b91c1c')),
+  Quader: () => svgWrap(P('10,45 80,45 80,85 10,85','#22c55e')+P('10,45 35,25 105,25 80,45','#86efac')+P('80,45 105,25 105,65 80,85','#15803d')),
+  Zylinder: () => svgWrap(`<path d="M30,25 v55 a30,10 0 0 0 60,0 v-55 z" fill="#3b82f6" stroke="${STROKE}" stroke-width="2.5"/><ellipse cx="60" cy="25" rx="30" ry="10" fill="#93c5fd" stroke="${STROKE}" stroke-width="2.5"/>`),
+  Kugel: () => { const id='kg'+(gid++); return svgWrap(`<defs><radialGradient id="${id}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fef9c3"/><stop offset="1" stop-color="#f59e0b"/></radialGradient></defs><circle cx="60" cy="50" r="40" fill="url(#${id})" stroke="${STROKE}" stroke-width="2.5"/>`); },
+  Pyramide: () => svgWrap(`<g stroke="${STROKE}" stroke-width="2" stroke-dasharray="4 4" fill="none"><line x1="50" y1="58" x2="20" y2="75"/><line x1="50" y1="58" x2="105" y2="70"/><line x1="50" y1="58" x2="60" y2="10"/></g>`+P('60,10 20,75 75,90','#f97316')+P('60,10 75,90 105,70','#c2410c')),
+  Kegel: () => svgWrap(`<path d="M25,80 L60,8 L95,80 A35,11 0 0 1 25,80 Z" fill="#facc15" stroke="${STROKE}" stroke-width="2.5"/>`),
+  Prisma: () => svgWrap(P('42,34 74,80 110,66 78,20','#6d28d9')+P('10,80 42,34 74,80','#a78bfa')+`<g stroke="${STROKE}" stroke-width="2" stroke-dasharray="4 4" fill="none"><line x1="10" y1="80" x2="46" y2="66"/><line x1="46" y1="66" x2="78" y2="20"/><line x1="46" y1="66" x2="110" y2="66"/></g>`)
+};
+const imgFor = name => (IMG2D[name]||IMG3D[name])();
+
+// ═══ Wissen ═════════════════════════════════════════════
+const FORMEN = ['Kreis','Dreieck','Quadrat','Rechteck','Fünfeck','Sechseck','Halbkreis','Vieleck'];
+const KOERPER = ['Würfel','Quader','Zylinder','Kugel','Pyramide','Kegel','Prisma'];
+const ART = {Kreis:'der',Dreieck:'das',Quadrat:'das',Rechteck:'das',Fünfeck:'das',Sechseck:'das',Halbkreis:'der',Vieleck:'das',Würfel:'der',Quader:'der',Zylinder:'der',Kugel:'die',Pyramide:'die',Kegel:'der',Prisma:'das'};
+const ALT = {Vieleck:['Neuneck','Neuneck / Vieleck','Vieleck / Neuneck']};   // weitere erlaubte Schreibweisen
+const ALLNAMES = [...FORMEN,...KOERPER,'Viereck','Neuneck'];
+// Ecken, Kanten, Flächen (Pyramide: viereckige Grundfläche, Prisma: dreieckige Grundfläche)
+const EKF = {
+  Würfel:  {e:8,k:12,f:6, txt:'Ein Würfel hat 8 Ecken, 12 Kanten und 6 Flächen.'},
+  Quader:  {e:8,k:12,f:6, txt:'Ein Quader hat 8 Ecken, 12 Kanten und 6 Flächen.'},
+  Zylinder:{e:0,k:2, f:3, txt:'Ein Zylinder hat 0 Ecken, 2 Kanten (die beiden Kreislinien) und 3 Flächen (2 Kreise und die gebogene Seite).'},
+  Kugel:   {e:0,k:0, f:1, txt:'Eine Kugel hat 0 Ecken, 0 Kanten und 1 Fläche (die gebogene Aussenseite).'},
+  Pyramide:{e:5,k:8, f:5, txt:'Eine Pyramide mit viereckiger Grundfläche hat 5 Ecken, 8 Kanten und 5 Flächen.'},
+  Kegel:   {e:1,k:1, f:2, txt:'Ein Kegel hat 1 Ecke (die Spitze), 1 Kante (die Kreislinie) und 2 Flächen (Kreis und gebogene Seite).'},
+  Prisma:  {e:6,k:9, f:5, txt:'Ein Prisma mit dreieckiger Grundfläche hat 6 Ecken, 9 Kanten und 5 Flächen.'}
+};
+const EKF_LABEL = {e:'Ecken',k:'Kanten',f:'Flächen'};
+const EKF_ONE = {e:'Ecke',k:'Kante',f:'Fläche'};
+const EKF_NAMEQ = {Pyramide:'eine Pyramide (mit viereckiger Grundfläche)', Prisma:'ein Prisma (mit dreieckiger Grundfläche)'};
+const indef = n => (ART[n]==='die'?'eine ':'ein ')+n;
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+
+const THEMES = [
+  {id:'formen',   label:'Formen erkennen',        icon:'🔷', write:true},
+  {id:'koerper',  label:'Körper erkennen',        icon:'🧊', write:true},
+  {id:'beschr',   label:'Welche Form wird beschrieben?', icon:'📝', write:true},
+  {id:'alltag',   label:'Alltags-gegenstände',    icon:'🏠', write:true},
+  {id:'zaehlen',  label:'Ecken, Kanten, Flächen', icon:'🔢', write:true},
+  {id:'eigensch', label:'Welcher Körper?',        icon:'🔍', write:true},
+  {id:'rf',       label:'Richtig oder falsch',    icon:'✅', write:false},
+  {id:'begriffe', label:'Begriffe',               icon:'📖', write:false}
+];
+
+// ── Fragen aufbauen ───────────────────────────────────────
+// Frage: {theme, type:'mc'|'tf', text, emoji?, img?(Name), answer, pool?, num?:true, write?:[erlaubte Antworten], expl?}
+const Q = [];
+FORMEN.forEach(n => Q.push({theme:'formen', type:'mc', text:'Wie heisst diese Form?', img:n, answer:n, pool:FORMEN, write:[n,...(ALT[n]||[])], expl:cap(ART[n])+' '+n+' ist eine Form (2D).'}));
+KOERPER.forEach(n => Q.push({theme:'koerper', type:'mc', text:'Wie heisst dieser Körper?', img:n, answer:n, pool:KOERPER, write:[n], expl:cap(ART[n])+' '+n+' ist ein Körper (3D).'}));
+
+[ ['Die Form hat eine gerade und eine gebogene Linie.','Halbkreis',['Halbkreis','Kreis','Dreieck','Rechteck']],
+  ['Die Form hat drei Ecken.','Dreieck',['Dreieck','Viereck','Fünfeck','Kreis']],
+  ['Die Form hat vier Ecken. Alle Seiten sind gleich lang.','Quadrat',['Quadrat','Rechteck','Dreieck','Kreis']],
+  ['Die Form hat vier Ecken. Zwei Seiten sind länger als die anderen zwei.','Rechteck',['Rechteck','Quadrat','Sechseck','Halbkreis']],
+  ['Die Form hat vier Ecken. Alle Seiten sind ähnlich, aber nicht genau gleich lang.','Viereck',['Viereck','Kreis','Dreieck','Halbkreis']],
+  ['Die Form hat fünf Ecken.','Fünfeck',['Fünfeck','Sechseck','Viereck','Dreieck']],
+  ['Die Form hat sechs Ecken.','Sechseck',['Sechseck','Fünfeck','Viereck','Halbkreis']],
+  ['Die Form ist rund und hat keine Ecken.','Kreis',['Kreis','Halbkreis','Dreieck','Quadrat']]
+].forEach(([t,a,pool]) => Q.push({theme:'beschr', type:'mc', text:t, answer:a, pool, write:[a], expl:'Gesucht ist: '+a+'.'}));
+
+[ ['Fussball','⚽','Kugel'],['Basketball','🏀','Kugel'],['Murmel','','Kugel'],
+  ['Spielwürfel','🎲','Würfel'],['Eiswürfel','🧊','Würfel'],['Zauberwürfel','','Würfel'],['Zuckerwürfel','','Würfel'],
+  ['Konservendose','🥫','Zylinder'],['Stiftebecher','','Zylinder'],['Toilettenpapier-Rolle','','Zylinder'],
+  ['Verkehrshütchen','','Kegel'],['Eistüte','🍦','Kegel'],['Partyhut','','Kegel'],
+  ['Buch','📖','Quader'],['Schuhschachtel','','Quader'],['Ziegelstein','🧱','Quader'],['Paket','📦','Quader'],
+  ['Dreieckige Schokoladen-Schachtel','','Prisma'],['Giebeldach eines Hauses','','Prisma'],['Campingzelt','⛺','Prisma'],
+  ['Pyramide von Gizeh','','Pyramide'],['Glaspyramide beim Louvre','','Pyramide']
+].forEach(([n,e,k]) => Q.push({theme:'alltag', type:'mc', text:'Welche Körperform hat: '+n+'?', emoji:e, answer:k, pool:KOERPER, write:[k], expl:n+': die Form ist '+(ART[k]==='die'?'eine ':'ein ')+k+'.'}));
+
+Object.keys(EKF).forEach(n => ['e','k','f'].forEach(w => {
+  const subj = EKF_NAMEQ[n] || indef(n);
+  Q.push({theme:'zaehlen', type:'mc', num:true, text:'Wie viele '+EKF_LABEL[w]+' hat '+subj+'?', img:n, answer:String(EKF[n][w]), write:[String(EKF[n][w])], numeric:true, expl:EKF[n].txt});
+}));
+
+[ ['Dieser Körper hat keine Ecken und keine Kanten.','Kugel'],
+  ['Dieser Körper hat genau eine Ecke (die Spitze) und zwei Flächen.','Kegel'],
+  ['Dieser Körper hat 5 Ecken und 5 Flächen.','Pyramide'],
+  ['Dieser Körper hat zwei Flächen in Form eines Kreises.','Zylinder'],
+  ['Dieser Körper hat 6 gleich grosse, quadratische Flächen.','Würfel'],
+  ['Dieser Körper hat 6 rechteckige Flächen. Nicht alle sind gleich gross.','Quader'],
+  ['Dieser Körper hat 2 dreieckige und 3 rechteckige Flächen.','Prisma']
+].forEach(([t,a]) => Q.push({theme:'eigensch', type:'mc', text:t, answer:a, pool:KOERPER, write:[a], expl:EKF[a].txt}));
+
+[ ['Ein Würfel hat 9 Kanten.',false,'Ein Würfel hat 12 Kanten.'],
+  ['Eine Kugel hat keine Ecken und keine Kanten.',true,'Eine Kugel hat 0 Ecken und 0 Kanten.'],
+  ['Ein Zylinder kann rollen.',true,'Ein Zylinder kann auf seiner gebogenen Seite rollen.'],
+  ['Ein Würfel hat 16 Flächen.',false,'Ein Würfel hat 6 Flächen.'],
+  ['Ein Zylinder hat zwei Flächen in Form eines Kreises.',true,'Oben und unten hat ein Zylinder je eine Kreisfläche.'],
+  ['Ein Quader kann drei verschiedene Flächen haben.',true,'Bei einem Quader sind je zwei gegenüberliegende Flächen gleich, aber es kann drei verschiedene Sorten geben.'],
+  ['Ein Würfel hat 12 Kanten.',true,'Ein Würfel hat 12 Kanten.'],
+  ['Alle Flächen eines Würfels sind gleich gross.',true,'Alle 6 Flächen eines Würfels sind gleich grosse Quadrate.'],
+  ['Eine Kugel hat 6 Flächen.',false,'Eine Kugel hat nur 1 (gebogene) Fläche.'],
+  ['Ein Quader hat 8 Ecken.',true,'Ein Quader hat 8 Ecken, 12 Kanten und 6 Flächen.'],
+  ['Ein Kegel hat eine Spitze.',true,'Die Spitze ist die Ecke des Kegels.'],
+  ['Ein Kreis ist ein Körper (3D).',false,'Ein Kreis ist flach. Er ist eine Form (2D).'],
+  ['Ein Rechteck hat fünf Ecken.',false,'Ein Rechteck hat vier Ecken.'],
+  ['Ein Sechseck hat sechs Ecken.',true,'Sechs Ecken, sechs Seiten.'],
+  ['Eine Kugel kann in jede Richtung rollen.',true,'Eine Kugel ist überall rund und rollt deshalb in jede Richtung.'],
+  ['Ein Dreieck hat vier Seiten.',false,'Ein Dreieck hat drei Seiten und drei Ecken.']
+].forEach(([t,a,e]) => Q.push({theme:'rf', type:'tf', text:t, answer:a?'Richtig':'Falsch', expl:e}));
+
+Q.push({theme:'begriffe', type:'mc', long:true, text:'Was ist der Unterschied zwischen Formen und Körpern?',
+  answer:'Formen (2D) sind flach, Körper (3D) sind räumlich.',
+  pool:['Formen (2D) sind flach, Körper (3D) sind räumlich.','Formen (2D) sind räumlich, Körper (3D) sind flach.','Formen haben Ecken, Körper haben keine.','Es gibt keinen Unterschied.'],
+  expl:'Formen kann man nur zeichnen (flach), Körper kann man anfassen (sie haben Tiefe).'});
+[...FORMEN,...KOERPER].forEach(n => Q.push({theme:'begriffe', type:'mc', text:'Ist '+ART[n]+' '+n+' eine Form (2D) oder ein Körper (3D)?', answer:FORMEN.includes(n)?'Form (2D)':'Körper (3D)', pool:['Form (2D)','Körper (3D)'], expl:cap(ART[n])+' '+n+' ist '+(FORMEN.includes(n)?'eine Form (2D).':'ein Körper (3D).')}));
+Q.push({theme:'begriffe', type:'mc', long:true, text:'Was ist eine Diagonale?', answer:'Eine Linie, die zwei Ecken verbindet, die nicht nebeneinanderliegen.',
+  pool:['Eine Linie, die zwei Ecken verbindet, die nicht nebeneinanderliegen.','Eine Linie, die zwei Ecken verbindet, die nebeneinanderliegen.','Eine gebogene Linie in der Mitte der Form.','Die längste Seite einer Form.'],
+  expl:'Verbindet man zwei Ecken, die nicht nebeneinanderliegen, nennt man diese Linie «Diagonale».'});
+[['Rechteck',2],['Quadrat',2],['Dreieck',0],['Fünfeck',5],['Sechseck',9]].forEach(([n,a]) => Q.push({theme:'begriffe', type:'mc', num:true, text:'Wie viele Diagonalen hat ein '+n+'?', img:n, answer:String(a), expl:cap(ART[n])+' '+n+' hat '+a+' Diagonalen.'}));
+[ ['Wo mehrere Kanten zusammentreffen, spricht man von einer …','Ecke'],
+  ['Die Linie, an der zwei Flächen eines Körpers zusammenstossen, heisst …','Kante'],
+  ['Eine ebene Seite eines Körpers (zum Beispiel die Oberseite eines Würfels) heisst …','Fläche']
+].forEach(([t,a]) => Q.push({theme:'begriffe', type:'mc', text:t, answer:a, pool:['Ecke','Kante','Fläche','Diagonale'], expl:'Richtig ist: '+a+'.'}));
+
+// ═══ Zustand ════════════════════════════════════════════
+const LENGTHS=[10,20,0];
+let S={ themes:new Set(THEMES.map(t=>t.id)), input:'mc', len:10, deck:[], i:0, pts:0, bad:0, streak:0, best:0, wrong:[], half:new Set(), typed:{}, answered:false, playing:false, retry:false, total:0 };
+const $=id=>document.getElementById(id);
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function showScreen(n){['start','game','result'].forEach(s=>$('screen-'+s).classList.toggle('hidden',s!==n));}
+const themeDef=id=>THEMES.find(t=>t.id===id);
+
+// ═══ Startseite ═════════════════════════════════════════
+window.onload=()=>{
+  const g=$('theme-grid');
+  THEMES.forEach(t=>{ const b=document.createElement('button'); b.className='theme-btn on'; b.id='th-'+t.id; b.innerHTML=`<span class="ti">${t.icon}</span>${esc(t.label)}`; b.onclick=()=>toggleTheme(t.id); g.appendChild(b); });
+  const lr=$('len-row');
+  LENGTHS.forEach(n=>{ const b=document.createElement('button'); b.className='mode-btn'+(n===S.len?' active':''); b.id='len-'+n; b.textContent=n===0?'Alle':n; b.onclick=()=>{S.len=n;LENGTHS.forEach(x=>$('len-'+x).classList.toggle('active',x===n));refreshStart();}; lr.appendChild(b); });
+  $('w-input').addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault(); if(S.answered) nextQ(); else checkWrite();} });
+  refreshStart();
+};
+function toggleTheme(id){ if(S.themes.has(id)) S.themes.delete(id); else S.themes.add(id); refreshStart(); }
+function allThemes(on){ S.themes=on?new Set(THEMES.map(t=>t.id)):new Set(); refreshStart(); }
+function selectInput(m){ S.input=m; $('inp-mc').classList.toggle('active',m==='mc'); $('inp-write').classList.toggle('active',m==='write'); refreshStart(); }
+function pool(){ const r=[]; Q.forEach((q,i)=>{ if(S.themes.has(q.theme) && (S.input==='mc' || q.write)) r.push(i); }); return r; }   // Indizes in Q
+function refreshStart(){
+  THEMES.forEach(t=>{ const b=$('th-'+t.id); b.classList.toggle('on',S.themes.has(t.id)); b.classList.toggle('off-write',S.input==='write'&&!t.write); });
+  const p=pool(), n=S.len===0?p.length:Math.min(S.len,p.length);
+  const hint=$('write-hint');
+  if(S.input==='write'){
+    hint.textContent='Beim Schreiben sind nur die Themen mit Namen oder Zahlen als Antwort dabei (die grau markierten fallen weg). Ein Schreibfehler gibt einen halben Punkt.';
+    hint.className='hint';
+  } else { hint.textContent=''; }
+  const b=$('start-btn'); b.disabled=n===0;
+  b.textContent=n===0?(S.themes.size===0?'Bitte ein Thema wählen':'Keine Fragen für diese Auswahl'):`🚀 Los geht's! (${n} Fragen)`;
+}
+
+// ═══ Runde ══════════════════════════════════════════════
+function startRound(list){
+  const retry=Array.isArray(list);
+  const ids = retry ? list : shuffle(pool()).slice(0, S.len===0?undefined:S.len);
+  if(!ids.length) return;
+  S.retry=retry; S.deck=ids; S.total=ids.length; S.i=0; S.pts=0; S.bad=0; S.streak=0; S.best=0; S.wrong=[]; S.half=new Set(); S.typed={}; S.playing=true;
+  showScreen('game'); renderQ();
+}
+function abortRound(){ if(!confirm('Runde abbrechen und zurück zum Start?')) return; S.playing=false; refreshStart(); showScreen('start'); }
+function optionsFor(q){
+  if(q.type==='tf') return ['Richtig','Falsch'];
+  if(q.num){ const a=Number(q.answer); const c=[]; for(let d=-4;d<=4;d++){ const v=a+d; if(v>=0&&v!==a) c.push(v);} return shuffle([q.answer,...shuffle(c).slice(0,3).map(String)]); }
+  const others=q.pool.filter(x=>x!==q.answer);
+  return shuffle([q.answer,...(others.length<=3?others:shuffle(others).slice(0,3))]);
+}
+function renderQ(){
+  const q=Q[S.deck[S.i]];
+  S.answered=false;
+  const pct=Math.round(S.i/S.total*100);
+  $('prog-text').textContent=`Frage ${S.i+1} von ${S.total}`; $('prog-pct').textContent=pct+' %'; $('prog-fill').style.width=pct+'%';
+  $('cur-ok').textContent=fmt(S.pts); $('cur-bad').textContent=S.bad; $('cur-streak').textContent=S.streak;
+  $('q-theme').textContent=themeDef(q.theme).icon+' '+themeDef(q.theme).label.replace('-','');
+  $('q-text').textContent=q.text;
+  const em=$('q-emoji'); em.textContent=q.emoji||''; em.classList.toggle('hidden',!q.emoji);
+  const im=$('q-img'); if(q.img){ im.innerHTML=imgFor(q.img); im.classList.remove('hidden'); } else { im.innerHTML=''; im.classList.add('hidden'); }
+  $('feedback').textContent=''; $('feedback').className='feedback'; $('expl').textContent='';
+  $('weiter-btn').classList.add('hidden');
+  if(S.input==='mc'){
+    $('write-area').classList.add('hidden');
+    const area=$('mc-area'); area.classList.remove('hidden'); area.innerHTML='';
+    const opts=optionsFor(q);
+    area.className='mc-grid'+(q.type==='tf'?' tf-grid':'')+(q.long?' one':'');
+    opts.forEach(o=>{ const b=document.createElement('button'); b.className='mc-btn'+(q.long?' long':''); b.textContent=o; b.onclick=()=>answerMC(b,o,q); area.appendChild(b); });
+  } else {
+    $('mc-area').classList.add('hidden'); $('write-area').classList.remove('hidden');
+    const inp=$('w-input'); inp.value=''; inp.className=''; inp.readOnly=false;
+    inp.placeholder=q.numeric?'Zahl':'Name'; inp.setAttribute('inputmode',q.numeric?'numeric':'text');
+    $('pruef-btn').classList.remove('hidden');
+    inp.focus();
+  }
+}
+function answerMC(btn,val,q){
+  if(S.answered) return; S.answered=true;
+  document.querySelectorAll('.mc-btn').forEach(b=>{ b.disabled=true; if(b.textContent===q.answer) b.classList.add('correct'); });
+  const ok=val===q.answer;
+  if(!ok) btn.classList.add('wrong');
+  feedback(ok?'full':'wrong',q);
+  record(ok?'full':'wrong',q);
+}
+// ── Schreib-Modus ─────────────────────────────────────────
+function normW(s){ return s.toLowerCase().replace(/ß/g,'ss').replace(/\s+/g,' ').trim().replace(/^(der|die|das|ein|eine)\s+/,''); }
+const DOPPEL='flmnprst', UML={ä:['a','ae'],ö:['o','oe'],ü:['u','ue']};
+function typoVariants(s){
+  const out=new Set();
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    if(c==='i'){ if(s[i+1]==='e') out.add(s.slice(0,i)+'i'+s.slice(i+2)); else out.add(s.slice(0,i)+'ie'+s.slice(i+1)); out.add(s.slice(0,i)+'y'+s.slice(i+1)); }
+    if(c==='y') out.add(s.slice(0,i)+'i'+s.slice(i+1));
+    if(DOPPEL.indexOf(c)>=0){ if(s[i+1]===c) out.add(s.slice(0,i)+s.slice(i+1)); else if(s[i-1]!==c) out.add(s.slice(0,i+1)+c+s.slice(i+1)); }
+    if(UML[c]) UML[c].forEach(r=>out.add(s.slice(0,i)+r+s.slice(i+1)));
+    if(c==='c'&&s[i+1]==='k') out.add(s.slice(0,i)+s.slice(i+1));
+  }
+  out.delete(s); return out;
+}
+const allNamesNorm=new Set(ALLNAMES.map(normW));
+function judgeWrite(q,val){
+  const acc=q.write.map(normW);
+  if(acc.includes(val)) return 'full';
+  if(q.numeric) return 'wrong';
+  if(allNamesNorm.has(val)) return 'wrong';                   // ein anderer richtiger Name = Verwechslung, kein Schreibfehler
+  for(const a of acc){ if(typoVariants(a).has(val)) return 'half'; }
+  return 'wrong';
+}
+function checkWrite(){
+  if(S.answered) return;
+  const inp=$('w-input'), q=Q[S.deck[S.i]];
+  const val=normW(inp.value); if(!val){ inp.focus(); return; }
+  S.answered=true;
+  const r=judgeWrite(q,val);
+  inp.readOnly=true; inp.classList.add(r==='full'?'correct':r==='half'?'half':'wrong');
+  if(r!=='full') S.typed[S.deck[S.i]]=inp.value.trim();
+  $('pruef-btn').classList.add('hidden');
+  feedback(r,q);
+  record(r,q);
+}
+function feedback(r,q){
+  const fb=$('feedback');
+  if(r==='full'){ fb.className='feedback ok'; fb.textContent=S.streak+1>=3?`⭐ ${S.streak+1} in Folge!`:'✓ Richtig!'; }
+  else if(r==='half'){ fb.className='feedback half'; fb.textContent=`✍️ Fast richtig – ½ Punkt. Schreibe: ${q.write[0]}`; }
+  else { fb.className='feedback err'; fb.textContent=`✗ Richtig: ${q.answer}`; }
+  if(q.expl) $('expl').textContent=q.expl;
+  $('weiter-btn').classList.remove('hidden');
+}
+function record(r,q){
+  const id=S.deck[S.i];
+  if(r==='full'){ S.pts+=1; S.streak++; if(S.streak>S.best) S.best=S.streak; if(S.streak%5===0) spawnConfetti(18); }
+  else if(r==='half'){ S.pts+=.5; S.streak=0; S.half.add(id); S.wrong.push(id); }
+  else { S.bad++; S.streak=0; S.wrong.push(id); }
+  LernLog.answer('formen-koerper', themeDef(q.theme).label.replace('-',''), r==='full'?1:r==='half'?.5:0);
+  $('cur-ok').textContent=fmt(S.pts); $('cur-bad').textContent=S.bad; $('cur-streak').textContent=S.streak;
+}
+function nextQ(){ if(!S.answered) return; S.i++; if(S.i>=S.total) finishRound(); else renderQ(); }
+
+// ═══ Ergebnis ═══════════════════════════════════════════
+function calcGrade(ok,tot){ return Math.round((ok*5/tot+1)*10)/10; }
+function gradeCSS(g){ return g>=5.5?'g6':g>=4.5?'g5':g>=3.5?'g4':'g3'; }
+function gradeLabel(g){ if(g>=5.5) return '🏆 Note '+g.toFixed(1)+' — Ausgezeichnet!'; if(g>=4.5) return '🥇 Note '+g.toFixed(1)+' — Sehr gut!'; if(g>=3.5) return '🥈 Note '+g.toFixed(1)+' — Genügend'; return '💪 Note '+g.toFixed(1)+' — Weiter üben!'; }
+function finishRound(){
+  S.playing=false;
+  const pct=Math.round(S.pts/S.total*100);
+  const [trophy,title]= pct===100?['🏆','Perfekt! Alles richtig!']: pct>=80?['🥇','Super gemacht!']: pct>=60?['🥈','Gut gemacht!']:['💪','Weiter üben — du schaffst das!'];
+  $('r-trophy').textContent=trophy; $('r-title').textContent=title;
+  $('r-ok').textContent=fmt(S.pts); $('r-bad').textContent=S.bad; $('r-streak').textContent=S.best;
+  if(S.retry){
+    $('r-grade').innerHTML='';
+    $('r-info').innerHTML=`<div class="info-box info-blue">🔁 ${fmt(S.pts)} von ${S.total} Punkten bei den wiederholten Fragen</div>`;
+  } else {
+    const g=calcGrade(S.pts,S.total);
+    $('r-grade').innerHTML=`<span class="grade-badge ${gradeCSS(g)}">${gradeLabel(g)}</span>`;
+    LernLog.round('formen-koerper','Formen & Körper',S.pts,S.total,g);
+    $('r-info').innerHTML=S.half.size?`<div class="info-box info-yellow">✍️ ${S.half.size}× fast richtig (Schreibfehler) – je ½ Punkt.</div>`:'';
+  }
+  const wl=$('r-wrong');
+  if(S.wrong.length){
+    wl.classList.remove('hidden');
+    wl.innerHTML='<div class="wl-title">❌ Diese Fragen waren falsch oder nur fast richtig</div>'+S.wrong.map(id=>{
+      const q=Q[id];
+      return `<div class="wl-item"><span class="wq">${esc(q.text)}${S.half.has(id)?'<span class="htag">½</span>':''}</span><span class="wa">${S.typed[id]?`<span class="typed">${esc(S.typed[id])}</span> → `:''}${esc(q.answer)}</span></div>`;
+    }).join('');
+  } else { wl.classList.add('hidden'); wl.innerHTML=''; }
+  const row=$('r-btns'); row.innerHTML='';
+  const bn=document.createElement('button'); bn.className='action-btn ab-primary'; bn.textContent='🚀 Neue Runde'; bn.onclick=()=>{ refreshStart(); showScreen('start'); }; row.appendChild(bn);
+  if(S.wrong.length){ const b=document.createElement('button'); b.className='action-btn ab-secondary'; b.textContent=`📈 Falsche nochmal (${S.wrong.length})`; const ids=[...S.wrong]; b.onclick=()=>startRound(ids); row.appendChild(b); }
+  showScreen('result');
+  if(pct===100&&!S.retry) spawnConfetti(60);
+}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function spawnConfetti(n){
+  const cols=['#6366f1','#f9a8d4','#fbbf24','#22c55e','#f87171','#c084fc','#38bdf8','#fb923c'];
+  for(let i=0;i<n;i++){ const el=document.createElement('div'); el.className='confetti';
+    el.style.cssText=['left:'+rand(5,95)+'vw','top:-20px','background:'+cols[rand(0,cols.length-1)],'width:'+rand(6,14)+'px','height:'+rand(6,14)+'px','border-radius:'+(rand(0,1)?'50%':'3px'),'animation-duration:'+(rand(12,24)/10).toFixed(1)+'s','animation-delay:'+(rand(0,12)/10).toFixed(1)+'s'].join(';');
+    document.body.appendChild(el); el.addEventListener('animationend',()=>el.remove()); }
+}
+</script>
+</body>
+</html>

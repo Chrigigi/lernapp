@@ -26,6 +26,7 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
 .tile::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;}
 .tile.t1::before{background:linear-gradient(90deg,#818cf8,#c084fc,#f9a8d4);}
 .tile.t2::before{background:linear-gradient(90deg,#22c55e,#38bdf8,#818cf8);}
+.tile.t4::before{background:linear-gradient(90deg,#f97316,#fbbf24,#a78bfa);}
 .tile.t3::before{background:linear-gradient(90deg,#fbbf24,#fb923c,#f9a8d4);}
 .tile.wide{grid-column:span 2;min-height:130px;}
 .tile:hover{transform:translateY(-3px);box-shadow:0 9px 0 rgba(0,0,0,.15);}
@@ -33,7 +34,12 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
 .tile .icon{font-size:3rem;line-height:1;}
 .tile .name{font-family:'Fredoka One',cursive;font-size:1.35rem;color:var(--ink-mid);line-height:1.1;}
 .tile .sub{font-size:.8rem;font-weight:700;color:#94a3b8;}
-@media (max-width:380px){.tiles{grid-template-columns:1fr;}.tile,.tile.wide{grid-column:auto;min-height:140px;}}
+.klasse-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:1.1rem;font-size:.85rem;font-weight:800;color:#6366f1;}
+.klasse-row select{font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;color:#4338ca;background:#fff;border:2.5px solid #c7d2fe;border-radius:12px;padding:7px 12px;box-shadow:0 3px 0 #c7d2fe;}
+.empty{grid-column:span 2;text-align:center;background:#fff;border-radius:var(--radius);padding:1.4rem 1rem;font-weight:800;color:#94a3b8;box-shadow:0 4px 0 rgba(0,0,0,.12);}
+.footer-links{text-align:center;margin-top:1.4rem;font-size:.78rem;font-weight:800;}
+.footer-links a{color:#6366f1;text-decoration:underline;}
+@media (max-width:380px){.tiles{grid-template-columns:1fr;}.tile,.tile.wide,.empty{grid-column:auto;min-height:140px;}}
 </style>
 </head>
 <body>
@@ -43,23 +49,29 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
     <h1>🌟 Lern-Trainer</h1>
     <div class="tagline">Was möchtest du heute üben?</div>
   </div>
-  <div class="tiles">
-    <a class="tile t1" href="einmaleins/">
-      <span class="icon">✖️</span>
-      <span class="name">1×1</span>
-      <span class="sub">Mal &amp; Geteilt rechnen</span>
-    </a>
-    <a class="tile t2" href="verben/">
-      <span class="icon">📚</span>
-      <span class="name">Unregelmässige Verben</span>
-      <span class="sub">Karteikarten</span>
-    </a>
-    <a class="tile t3 wide" href="lernuebersicht/">
-      <span class="icon">📊</span>
-      <span class="name">Lernübersicht</span>
-      <span class="sub">Was wurde heute geübt?</span>
-    </a>
+  <div class="klasse-row">🎓 <label for="klasse">Klasse:</label>
+    <select id="klasse" onchange="LernTiles.setKlasse(this.value);render()"></select>
   </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="footer-links"><a href="einstellungen/">⚙️ Klassen &amp; Kacheln einstellen</a></div>
 </div>
+<script src="shared/tiles.js"></script>
+<script>
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(){
+  const cfg=LernTiles.load();
+  const sel=document.getElementById('klasse');
+  if(!sel.options.length){
+    sel.innerHTML='<option value="alle">Alle Klassen</option>'+LernTiles.KLASSEN.map(k=>`<option value="${k}">${k}. Klasse</option>`).join('');
+  }
+  sel.value=String(cfg.klasse);
+  const tiles=LernTiles.visibleTiles(cfg);
+  let html=tiles.map(t=>`<a class="tile ${esc(t.grad)}" href="${esc(t.href)}"><span class="icon">${t.icon}</span><span class="name">${esc(t.name)}</span><span class="sub">${esc(t.sub)}</span></a>`).join('');
+  if(!tiles.length) html='<div class="empty">Für diese Klasse ist keine Kachel eingeschaltet.<br><a href="einstellungen/" style="color:#6366f1">Einstellungen öffnen</a></div>';
+  html+=`<a class="tile t3 wide" href="lernuebersicht/"><span class="icon">📊</span><span class="name">Lernübersicht</span><span class="sub">Was wurde heute geübt?</span></a>`;
+  document.getElementById('tiles').innerHTML=html;
+}
+render();
+</script>
 </body>
 </html>

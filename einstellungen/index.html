@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚙️ Klassen &amp; Kacheln</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1e1b4b;--ink-mid:#4338ca;--card-bg:#fff;--page-bg:#f0f9ff;--shadow:0 4px 0 rgba(0,0,0,.12);--radius:18px;--radius-sm:12px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--page-bg);
+  background-image:radial-gradient(circle at 15% 20%,#fde68a44 0%,transparent 40%),radial-gradient(circle at 85% 80%,#c7d2fe44 0%,transparent 40%),radial-gradient(circle at 50% 50%,#bbf7d044 0%,transparent 60%);
+  min-height:100vh;color:var(--ink);}
+#app{max-width:560px;margin:0 auto;padding:1.5rem 1rem 3rem;}
+.header{text-align:center;margin-bottom:1rem;position:relative;}
+.header h1{font-family:'Fredoka One',cursive;font-size:2rem;color:var(--ink-mid);text-shadow:3px 3px 0 #c7d2fe;line-height:1.05;margin-bottom:.2rem;padding-top:1.9rem;}
+.header .tagline{font-size:.88rem;color:#6366f1;font-weight:700;}
+.home-link{position:absolute;top:0;left:0;font-size:.78rem;font-weight:800;color:#6366f1;background:#fff;border:2px solid #e0e7ff;border-radius:10px;padding:5px 10px;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08);}
+.card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1rem;margin-bottom:.9rem;}
+.card-label{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#818cf8;margin-bottom:.55rem;}
+.help{font-size:.8rem;font-weight:700;color:#64748b;line-height:1.45;margin-bottom:.7rem;}
+select{width:100%;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;color:#4338ca;background:#f8faff;border:2.5px solid #c7d2fe;border-radius:12px;padding:10px 12px;}
+.preview{margin-top:.6rem;font-size:.8rem;font-weight:800;color:#15803d;background:#dcfce7;border:2px solid #86efac;border-radius:10px;padding:.5rem .7rem;}
+.tile-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:.6rem;}
+.tile-name{font-weight:900;font-size:1rem;display:flex;align-items:center;gap:8px;}
+.tile-name .ic{font-size:1.5rem;}
+.mini{display:flex;gap:6px;}
+.mini button{font-family:'Nunito',sans-serif;font-size:.72rem;font-weight:800;color:#6366f1;background:#f8faff;border:2px solid #e0e7ff;border-radius:8px;padding:4px 9px;cursor:pointer;}
+.chips{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;}
+.chip{font-family:'Fredoka One',cursive;font-size:1rem;padding:9px 0;border-radius:10px;border:2.5px solid #fca5a5;background:#fff5f5;color:#b91c1c;cursor:pointer;text-align:center;transition:all .1s;}
+.chip.on{border-color:#4338ca;background:#6366f1;color:#fff;box-shadow:0 3px 0 #4338ca;}
+.chips-label{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;font-size:.6rem;font-weight:900;color:#94a3b8;text-align:center;margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em;}
+.note{font-size:.74rem;font-weight:700;color:#94a3b8;text-align:center;line-height:1.4;margin-top:.5rem;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="header">
+    <a class="home-link" href="../">🏠 Start</a>
+    <h1>Klassen &amp; Kacheln</h1>
+    <div class="tagline">Wer sieht was?</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">🎓 Aktive Klasse</div>
+    <div class="help">Diese Klasse ist auf der Startseite ausgewählt. Dort sieht man nur die Kacheln, die für diese Klasse eingeschaltet sind. «Alle Klassen» zeigt immer alles.</div>
+    <select id="klasse" onchange="LernTiles.setKlasse(this.value);render()"></select>
+    <div class="preview" id="preview"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">🧩 Kacheln den Klassen zuordnen</div>
+    <div class="help">Blau = Kachel gehört zu dieser Klasse und wird angezeigt. Rot = ausgeblendet. Antippen schaltet um.</div>
+    <div id="tiles"></div>
+  </div>
+
+  <div class="note">Die Einstellungen gelten nur für diesen Browser auf diesem Gerät. Sie sind in der Sicherung (Lernübersicht) enthalten.<br>Die Lernübersicht ist immer sichtbar.</div>
+</div>
+
+<script src="../shared/tiles.js"></script>
+<script>
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(){
+  const cfg=LernTiles.load();
+  const sel=document.getElementById('klasse');
+  if(!sel.options.length) sel.innerHTML='<option value="alle">Alle Klassen</option>'+LernTiles.KLASSEN.map(k=>`<option value="${k}">${k}. Klasse</option>`).join('');
+  sel.value=String(cfg.klasse);
+  const vis=LernTiles.visibleTiles(cfg).map(t=>t.name);
+  document.getElementById('preview').textContent=(cfg.klasse==='alle'?'Alle Klassen':cfg.klasse+'. Klasse')+' sieht: '+(vis.length?vis.join(', '):'keine Kachel')+' (+ Lernübersicht)';
+  const lbl='<div class="chips-label">'+LernTiles.KLASSEN.map(k=>`<span>${k}.</span>`).join('')+'</div>';
+  document.getElementById('tiles').innerHTML=LernTiles.TILES.map((t,i)=>`
+    <div style="${i?'margin-top:1rem;padding-top:1rem;border-top:2px dashed #e0e7ff':''}">
+      <div class="tile-head"><span class="tile-name"><span class="ic">${t.icon}</span>${esc(t.name)}</span>
+        <span class="mini"><button onclick="setAll('${t.id}',true)">Alle</button><button onclick="setAll('${t.id}',false)">Keine</button></span></div>
+      ${lbl}
+      <div class="chips">${LernTiles.KLASSEN.map(k=>`<button class="chip${LernTiles.visible(cfg,t.id,k)?' on':''}" onclick="tog('${t.id}',${k})" aria-pressed="${LernTiles.visible(cfg,t.id,k)}" aria-label="${esc(t.name)} ${k}. Klasse">${LernTiles.visible(cfg,t.id,k)?'✓':'–'}</button>`).join('')}</div>
+    </div>`).join('');
+}
+function tog(id,k){ LernTiles.toggle(id,k); render(); }
+function setAll(id,on){ LernTiles.setAll(id,on); render(); }
+render();
+</script>
+</body>
+</html>

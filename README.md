@@ -1,9 +1,12 @@
 # Lern-Trainer
 
-Startseite mit drei Kacheln:
+Startseite mit Kacheln (je nach gewählter Klasse):
 
 - `einmaleins/` – 1×1 üben (Mal, Geteilt, Beides; Reihen 1–11)
 - `verben/` – Unregelmässige Verben als Karteikarten (Präteritum, Perfekt, du-Form)
+- `formen-koerper/` – Geometrie: Formen und Körper, Ecken/Kanten/Flächen, richtig/falsch, Schreibmodus mit halben Punkten, Note nach der Runde
+- `einstellungen/` – Kacheln pro Klasse (1–9) ein-/ausblenden
+- `shared/tiles.js` – Kachel-Register und Klassen-Konfiguration (`lern_cfg_v1`). Neues Modul = ein Eintrag in `TILES`
 - `lernuebersicht/` – zeigt über alle Module, wie viel heute (und in den letzten 7 Tagen) geübt wurde
 - `shared/lernlog.js` – gemeinsames Lernprotokoll (localStorage); jedes Modul meldet Antworten und Runden dorthin
 
