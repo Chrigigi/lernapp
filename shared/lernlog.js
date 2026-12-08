@@ -64,7 +64,9 @@
       const i=c.indexOf(MAGIC); if(i<0) return bad;
       // Text vor dem Code ignorieren; wurde der Code mehrfach eingefügt, zählt nur der erste
       c=c.slice(i); const j=c.indexOf(MAGIC,MAGIC.length); if(j>0) c=c.slice(0,j);
-      const o=JSON.parse(fromB64(c.slice(MAGIC.length)));
+      // unsichtbare/fremde Zeichen (z.B. vom iPad-Einfügen) entfernen, nur Base64-Zeichen behalten
+      const b64=c.slice(MAGIC.length).replace(/[^A-Za-z0-9+\/=]/g,'');
+      const o=JSON.parse(fromB64(b64));
       if(!o||o.v!==1||!o.data||typeof o.data!=='object') return bad;
       const data={};
       Object.keys(o.data).forEach(k=>{ if(allowed(k)&&typeof o.data[k]==='string'&&o.data[k].length<2e6) data[k]=o.data[k]; });
