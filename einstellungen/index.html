@@ -50,7 +50,7 @@ select{width:100%;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800
 
   <div class="card">
     <div class="card-label">🧩 Kacheln den Klassen zuordnen</div>
-    <div class="help">Blau = Kachel gehört zu dieser Klasse und wird angezeigt. Rot = ausgeblendet. Antippen schaltet um.</div>
+    <div class="help">Blau = Kachel gehört zu dieser Klasse und wird angezeigt. Rot = ausgeblendet. Antippen schaltet um. Die Startwerte sind nur ein Vorschlag (kein geprüfter Lehrplan) – bitte anpassen. «Vorschlag» setzt eine Kachel zurück.</div>
     <div id="tiles"></div>
   </div>
 
@@ -71,13 +71,14 @@ function render(){
   document.getElementById('tiles').innerHTML=LernTiles.TILES.map((t,i)=>`
     <div style="${i?'margin-top:1rem;padding-top:1rem;border-top:2px dashed #e0e7ff':''}">
       <div class="tile-head"><span class="tile-name"><span class="ic">${t.icon}</span>${esc(t.name)}</span>
-        <span class="mini"><button onclick="setAll('${t.id}',true)">Alle</button><button onclick="setAll('${t.id}',false)">Keine</button></span></div>
+        <span class="mini"><button onclick="setAll('${t.id}',true)">Alle</button><button onclick="setAll('${t.id}',false)">Keine</button><button onclick="resetT('${t.id}')">Vorschlag</button></span></div>
       ${lbl}
       <div class="chips">${LernTiles.KLASSEN.map(k=>`<button class="chip${LernTiles.visible(cfg,t.id,k)?' on':''}" onclick="tog('${t.id}',${k})" aria-pressed="${LernTiles.visible(cfg,t.id,k)}" aria-label="${esc(t.name)} ${k}. Klasse">${LernTiles.visible(cfg,t.id,k)?'✓':'–'}</button>`).join('')}</div>
     </div>`).join('');
 }
 function tog(id,k){ LernTiles.toggle(id,k); render(); }
 function setAll(id,on){ LernTiles.setAll(id,on); render(); }
+function resetT(id){ LernTiles.reset(id); render(); }
 render();
 </script>
 </body>

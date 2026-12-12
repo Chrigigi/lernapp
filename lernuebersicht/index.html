@@ -136,7 +136,8 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
 const MODULES = {
   einmaleins: {name:'✖️ 1×1',                  color:'#6366f1'},
   verben:     {name:'📚 Unregelmässige Verben', color:'#22c55e'},
-  'formen-koerper': {name:'🔷 Formen & Körper',   color:'#f97316'}
+  'formen-koerper': {name:'🔷 Formen & Körper',   color:'#f97316'},
+  'konjugation': {name:'✍️ Verben konjugieren', color:'#ec4899'}
 };
 const FALLBACK_COLORS = ['#f59e0b','#ec4899','#0ea5e9','#a855f7'];
 const modInfo = (k,i=0) => MODULES[k] || {name:k, color:FALLBACK_COLORS[i%FALLBACK_COLORS.length]};

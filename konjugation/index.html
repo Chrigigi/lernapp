@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✍️ Verben konjugieren</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow-dark:#d97706;--yellow-light:#fef3c7;
+  --green-dark:#15803d;--green-light:#dcfce7;
+  --red-dark:#b91c1c;--red-light:#fee2e2;
+  --ink:#1e1b4b;--ink-mid:#4338ca;--card-bg:#fff;--page-bg:#f0f9ff;
+  --shadow:0 4px 0 rgba(0,0,0,.12);--shadow-lg:0 6px 0 rgba(0,0,0,.15);
+  --radius:18px;--radius-sm:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--page-bg);
+  background-image:radial-gradient(circle at 15% 20%,#fde68a44 0%,transparent 40%),
+    radial-gradient(circle at 85% 80%,#c7d2fe44 0%,transparent 40%),
+    radial-gradient(circle at 50% 50%,#bbf7d044 0%,transparent 60%);
+  min-height:100vh;color:var(--ink);}
+.deco{position:fixed;font-size:2.5rem;opacity:.1;pointer-events:none;user-select:none;animation:float 6s ease-in-out infinite;}
+.deco:nth-child(1){top:5%;left:3%}.deco:nth-child(2){top:12%;right:5%;animation-delay:1s;font-size:2rem}
+.deco:nth-child(3){bottom:18%;left:6%;animation-delay:2s;font-size:1.8rem}.deco:nth-child(4){bottom:10%;right:4%;animation-delay:.5s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-12px) rotate(8deg)}}
+#app{max-width:560px;margin:0 auto;padding:1.5rem 1rem 3rem;position:relative;z-index:1;}
+.header{text-align:center;margin-bottom:1rem;position:relative;}
+.header h1{padding-top:1.9rem;font-family:'Fredoka One',cursive;font-size:2.2rem;color:var(--ink-mid);text-shadow:3px 3px 0 #c7d2fe;line-height:1;margin-bottom:.2rem;}
+.header .tagline{font-size:.88rem;color:#6366f1;font-weight:700;}
+.home-link{position:absolute;top:0;left:0;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;color:#6366f1;background:#fff;border:2px solid #e0e7ff;border-radius:10px;padding:5px 10px;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08);}
+.home-link:hover{background:#eef2ff;border-color:#818cf8;}
+.card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem;margin-bottom:.9rem;}
+.card-label{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#818cf8;margin-bottom:.55rem;}
+
+.mode-row{display:flex;gap:8px;}
+.mode-btn{flex:1;padding:10px 8px;font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:800;border:2.5px solid #e0e7ff;border-radius:12px;background:#f8faff;color:#6366f1;cursor:pointer;transition:all .12s;display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;}
+.mode-btn.active{background:#6366f1;border-color:#4338ca;color:#fff;box-shadow:0 3px 0 #4338ca;}
+.mode-btn:hover:not(.active):not(:disabled){border-color:#818cf8;background:#eef2ff;}
+
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.theme-btn{position:relative;padding:10px 8px;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:800;border:2.5px solid #e0e7ff;border-radius:12px;background:#f8faff;color:#6366f1;cursor:pointer;transition:all .12s;text-align:center;line-height:1.2;}
+.theme-btn .ti{display:block;font-size:1.4rem;margin-bottom:2px;}
+.theme-btn.on{background:#eef2ff;border-color:#6366f1;color:#4338ca;box-shadow:0 3px 0 #a5b4fc;}
+.theme-btn.on::after{content:'✓';position:absolute;top:-6px;right:-6px;background:#22c55e;color:#fff;font-size:.6rem;width:16px;height:16px;border-radius:50%;line-height:16px;text-align:center;}
+.theme-btn.off-write{opacity:.35;}
+.theme-tools{display:flex;gap:10px;justify-content:center;margin-top:.7rem;}
+.link-btn{background:none;border:none;color:#6366f1;font-family:'Nunito',sans-serif;font-size:.75rem;font-weight:800;cursor:pointer;text-decoration:underline;}
+.hint{font-size:.75rem;font-weight:700;color:#94a3b8;text-align:center;margin-top:.55rem;}
+.hint.warn{color:#d97706;}
+
+.start-btn{width:100%;padding:16px;font-family:'Fredoka One',cursive;font-size:1.4rem;border:none;border-radius:var(--radius);background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;cursor:pointer;box-shadow:0 5px 0 #15803d;transition:all .12s;}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #15803d;}
+.start-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #15803d;}
+.start-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:0 3px 0 #15803d;}
+
+.game-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem;}
+.abort-btn{background:#fee2e2;border:2px solid #fca5a5;border-radius:10px;color:#b91c1c;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;padding:6px 12px;cursor:pointer;flex-shrink:0;}
+.abort-btn:hover{background:#fecaca;}
+.progress-wrap{flex:1;margin:0 10px;}
+.progress-info{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;color:#6366f1;margin-bottom:3px;}
+.progress-bar{height:12px;background:#e0e7ff;border-radius:99px;overflow:hidden;box-shadow:inset 0 2px 3px rgba(0,0,0,.07);}
+.progress-fill{height:100%;background:linear-gradient(90deg,#818cf8,#6366f1);border-radius:99px;transition:width .4s cubic-bezier(.34,1.56,.64,1);}
+.chips-row{display:flex;gap:8px;margin-bottom:.9rem;}
+.pt-chip{flex:1;background:var(--card-bg);border-radius:var(--radius-sm);box-shadow:var(--shadow);padding:8px 6px;text-align:center;}
+.pt-chip .pt-label{font-size:.62rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;}
+.pt-chip .pt-val{font-family:'Fredoka One',cursive;font-size:1.45rem;line-height:1.15;}
+.pt-chip.ok .pt-val{color:var(--green-dark);}.pt-chip.bad .pt-val{color:var(--red-dark);}.pt-chip.streak .pt-val{color:var(--yellow-dark);}
+
+/* question card */
+.q-card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:1.5rem 1.1rem 1.2rem;text-align:center;margin-bottom:.9rem;position:relative;overflow:hidden;}
+.q-card::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#818cf8,#c084fc,#f9a8d4);}
+.q-theme{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#818cf8;margin-bottom:.5rem;}
+.q-text{font-family:'Fredoka One',cursive;font-size:1.45rem;color:var(--ink);line-height:1.25;margin-bottom:.9rem;}
+.q-emoji{font-size:3rem;line-height:1;margin-bottom:.4rem;}
+.q-img{display:flex;justify-content:center;margin-bottom:.8rem;}
+.q-img svg{width:190px;height:158px;}
+
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.mc-grid.one{grid-template-columns:1fr;}
+.mc-btn{padding:13px 8px;font-family:'Fredoka One',cursive;font-size:1.2rem;border:3px solid #e0e7ff;border-radius:var(--radius-sm);background:#f8faff;color:var(--ink);cursor:pointer;transition:all .12s;box-shadow:0 4px 0 #c7d2fe;line-height:1.2;word-break:break-word;}
+.mc-btn.long{font-family:'Nunito',sans-serif;font-weight:800;font-size:.95rem;text-align:left;padding:12px 14px;}
+.mc-btn:hover:not(:disabled){border-color:#818cf8;background:#eef2ff;transform:translateY(-2px);box-shadow:0 6px 0 #a5b4fc;}
+.mc-btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #c7d2fe;}
+.mc-btn.correct{background:var(--green-light);border-color:var(--green-dark);color:var(--green-dark);box-shadow:0 4px 0 #16a34a;}
+.mc-btn.wrong{background:var(--red-light);border-color:var(--red-dark);color:var(--red-dark);box-shadow:0 4px 0 #b91c1c;}
+.mc-btn:disabled{cursor:default;}
+.tf-grid .mc-btn{font-size:1.3rem;}
+
+.w-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;}
+#w-input{font-family:'Fredoka One',cursive;font-size:1.5rem;width:100%;max-width:320px;text-align:center;padding:10px 12px;border:3px solid #c7d2fe;border-radius:var(--radius-sm);background:#f8faff;color:var(--ink);outline:none;box-shadow:0 4px 0 #c7d2fe;}
+#w-input:focus{border-color:#818cf8;box-shadow:0 4px 0 #818cf8;}
+#w-input.correct{border-color:var(--green-dark);background:var(--green-light);box-shadow:0 4px 0 #16a34a;color:var(--green-dark);}
+#w-input.half{border-color:#d97706;background:#fef3c7;box-shadow:0 4px 0 #d97706;color:#92400e;}
+#w-input.wrong{border-color:var(--red-dark);background:var(--red-light);box-shadow:0 4px 0 #b91c1c;color:var(--red-dark);}
+.q-actions{display:flex;gap:10px;justify-content:center;margin-top:14px;}
+.pruef-btn,.weiter-btn{padding:12px 32px;font-family:'Fredoka One',cursive;font-size:1.15rem;border:none;border-radius:var(--radius-sm);color:#fff;cursor:pointer;transition:all .12s;min-width:150px;}
+.pruef-btn{background:#6366f1;box-shadow:0 4px 0 #4338ca;}
+.weiter-btn{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 4px 0 #15803d;}
+.pruef-btn:hover,.weiter-btn:hover{transform:translateY(-2px);}
+.pruef-btn:active,.weiter-btn:active{transform:translateY(2px);}
+.feedback{font-family:'Fredoka One',cursive;font-size:1.05rem;min-height:1.6rem;margin-top:.7rem;text-align:center;line-height:1.3;}
+.feedback.ok{color:var(--green-dark);}.feedback.err{color:var(--red-dark);}.feedback.half{color:var(--yellow-dark);}
+.expl{font-family:'Nunito',sans-serif;font-weight:700;font-size:.85rem;color:#64748b;margin-top:.3rem;}
+
+/* result */
+.result-screen{text-align:center;}
+.result-trophy{font-size:4rem;margin-bottom:.3rem;display:block;animation:pop .5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.result-screen h2{font-family:'Fredoka One',cursive;font-size:2rem;color:var(--ink-mid);margin-bottom:.6rem;}
+.grade-badge{display:inline-block;font-family:'Fredoka One',cursive;font-size:1.1rem;padding:.35rem 1.4rem;border-radius:99px;margin-bottom:.7rem;border:2.5px solid;}
+.g6{background:#dcfce7;border-color:#16a34a;color:#15803d;}.g5{background:#dbeafe;border-color:#2563eb;color:#1d4ed8;}
+.g4{background:#fef3c7;border-color:#d97706;color:#92400e;}.g3{background:#fee2e2;border-color:#dc2626;color:#991b1b;}
+.res-grid{display:grid;gap:8px;margin:.55rem 0;grid-template-columns:repeat(3,1fr);}
+.res-chip{background:#f8faff;border:2px solid #e0e7ff;border-radius:var(--radius-sm);padding:9px 5px;text-align:center;}
+.res-chip .rc-label{font-size:.63rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;margin-bottom:2px;}
+.res-chip .rc-val{font-family:'Fredoka One',cursive;font-size:1.45rem;}
+.rc-good .rc-val{color:var(--green-dark);}.rc-bad .rc-val{color:var(--red-dark);}.rc-streak .rc-val{color:var(--yellow-dark);}
+.info-box{border-radius:var(--radius-sm);padding:.5rem .9rem;font-size:.82rem;font-weight:800;text-align:center;margin-bottom:.55rem;}
+.info-blue{background:#dbeafe;border:2px solid #93c5fd;color:#1d4ed8;}
+.info-yellow{background:var(--yellow-light);border:2px solid #fbbf24;color:var(--yellow-dark);}
+.wrong-list{text-align:left;margin-top:.8rem;}
+.wl-title{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#b91c1c;margin-bottom:.4rem;}
+.wl-item{padding:7px 10px;border-radius:8px;background:#fff5f5;border:1.5px solid #fecaca;font-size:.85rem;font-weight:800;margin-bottom:5px;}
+.wl-item .wq{display:block;}
+.wl-item .wa{display:block;color:var(--green-dark);font-size:.8rem;}
+.wl-item .typed{color:#b91c1c;text-decoration:line-through;font-weight:700;font-size:.75rem;}
+.htag{display:inline-block;margin-left:6px;font-size:.68rem;color:#92400e;background:#fef3c7;border:1.5px solid #fbbf24;border-radius:99px;padding:0 7px;font-weight:900;}
+.btn-row{display:flex;gap:10px;margin-top:.9rem;flex-wrap:wrap;}
+.action-btn{flex:1;min-width:130px;padding:13px 8px;font-family:'Fredoka One',cursive;font-size:.95rem;border:none;border-radius:var(--radius-sm);cursor:pointer;transition:all .12s;}
+.ab-primary{background:linear-gradient(135deg,#6366f1,#4338ca);color:#fff;box-shadow:0 4px 0 #3730a3;}
+.ab-secondary{background:#fee2e2;color:#b91c1c;border:2px solid #fca5a5;box-shadow:0 3px 0 #fca5a5;}
+.action-btn:hover{transform:translateY(-2px);}.action-btn:active{transform:translateY(2px);}
+.confetti{position:fixed;pointer-events:none;animation:confettiFall linear forwards;}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.hidden{display:none !important;}
+
+.opt-note{font-size:.75rem;font-weight:700;color:#94a3b8;text-align:center;margin-top:.5rem;}
+.kq-head{text-align:center;margin-bottom:.7rem;}
+.kq-tense{display:inline-block;font-family:'Fredoka One',cursive;font-size:1.05rem;padding:.2rem 1rem;border-radius:99px;margin-bottom:.4rem;}
+.kq-tense.praes{background:#dcfce7;color:#15803d;border:2px solid #86efac;}
+.kq-tense.prae{background:#fef3c7;color:#92400e;border:2px solid #fbbf24;}
+.kq-verb{font-size:.78rem;font-weight:800;color:#94a3b8;}
+.kform{display:grid;grid-template-columns:92px 1fr;gap:6px 8px;align-items:center;text-align:left;}
+.kform .pn{font-size:.9rem;font-weight:900;color:#6366f1;text-align:right;}
+.kform .given{font-family:'Fredoka One',cursive;font-size:1.25rem;color:var(--ink);background:#eef2ff;border:3px dashed #a5b4fc;border-radius:var(--radius-sm);padding:7px 10px;}
+.kform .given small{display:block;font-family:'Nunito',sans-serif;font-size:.62rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#818cf8;}
+.kform input{font-family:'Fredoka One',cursive;font-size:1.2rem;width:100%;padding:7px 10px;border:3px solid #c7d2fe;border-radius:var(--radius-sm);background:#f8faff;color:var(--ink);outline:none;box-shadow:0 3px 0 #c7d2fe;}
+.kform input:focus{border-color:#818cf8;box-shadow:0 3px 0 #818cf8;}
+.kform input.correct{border-color:var(--green-dark);background:var(--green-light);box-shadow:0 3px 0 #16a34a;color:var(--green-dark);}
+.kform input.half{border-color:#d97706;background:#fef3c7;box-shadow:0 3px 0 #d97706;color:#92400e;}
+.kform input.wrong{border-color:var(--red-dark);background:var(--red-light);box-shadow:0 3px 0 #b91c1c;color:var(--red-dark);}
+.kform .sol{grid-column:2;font-size:.8rem;font-weight:800;color:var(--green-dark);margin-top:-3px;}
+.kform .sol.hf{color:#92400e;}
+.kscore{font-family:'Fredoka One',cursive;font-size:1.1rem;margin-top:.6rem;text-align:center;}
+.wl-item .wf{display:block;font-size:.8rem;color:#475569;font-weight:700;}
+</style>
+</head>
+<body>
+<div class="deco">✍️</div><div class="deco">📖</div><div class="deco">⭐</div><div class="deco">🔤</div>
+<div id="app">
+  <div class="header">
+    <a class="home-link" href="../">🏠 Start</a>
+    <h1>Verben konjugieren</h1>
+    <div class="tagline">Präsens &amp; Präteritum ✍️</div>
+  </div>
+
+  <div id="screen-start">
+    <div class="card">
+      <div class="card-label">⏱️ Zeitform</div>
+      <div class="mode-row" id="tense-row"></div>
+    </div>
+    <div class="card">
+      <div class="card-label">🧩 Verbart</div>
+      <div class="mode-row" id="kind-row" style="flex-wrap:wrap"></div>
+      <div class="hint" id="kind-hint"></div>
+    </div>
+    <div class="card">
+      <div class="card-label">📋 So geht's</div>
+      <div class="opt-note" style="text-align:left;font-size:.82rem;color:#64748b;line-height:1.5">Eine Form ist vorgegeben (mal die Grundform, mal eine Person). Schreibe die anderen 6 Formen. Pro Verb gibt es bis zu 6 Punkte, pro Runde kommen 4 Verben dran. Bei einem kleinen Schreibfehler gibt es einen halben Punkt.</div>
+    </div>
+    <button class="start-btn" id="start-btn" onclick="startRound()">🚀 Los geht's!</button>
+  </div>
+
+  <div id="screen-game" class="hidden">
+    <div class="game-topbar">
+      <button class="abort-btn" onclick="abortRound()">✕ Abbrechen</button>
+      <div class="progress-wrap">
+        <div class="progress-info"><span id="prog-text">Verb 1 von 4</span><span id="prog-pct">0 %</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="chips-row">
+      <div class="pt-chip ok"><div class="pt-label">✅ Punkte</div><div class="pt-val" id="cur-ok">0</div></div>
+      <div class="pt-chip bad"><div class="pt-label">❌ Falsch</div><div class="pt-val" id="cur-bad">0</div></div>
+      <div class="pt-chip streak"><div class="pt-label">🔥 Serie</div><div class="pt-val" id="cur-streak">0</div></div>
+    </div>
+    <div class="q-card">
+      <div class="kq-head"><span class="kq-tense" id="kq-tense"></span><div class="kq-verb" id="kq-verb"></div></div>
+      <div class="kform" id="kform"></div>
+      <div class="kscore" id="kscore"></div>
+      <div class="q-actions">
+        <button class="pruef-btn" id="pruef-btn" onclick="checkAll()">✓ Prüfen</button>
+        <button class="weiter-btn hidden" id="weiter-btn" onclick="nextQ()">Weiter →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-result" class="hidden">
+    <div class="result-screen">
+      <span class="result-trophy" id="r-trophy">🏆</span>
+      <h2 id="r-title">Super gemacht!</h2>
+      <div id="r-grade"></div>
+      <div id="r-info"></div>
+      <div class="res-grid">
+        <div class="res-chip rc-good"><div class="rc-label">✅ Punkte</div><div class="rc-val" id="r-ok">0</div></div>
+        <div class="res-chip rc-bad"><div class="rc-label">❌ Falsch</div><div class="rc-val" id="r-bad">0</div></div>
+        <div class="res-chip rc-streak"><div class="rc-label">🔥 Beste Serie</div><div class="rc-val" id="r-streak">0</div></div>
+      </div>
+      <div class="wrong-list hidden" id="r-wrong"></div>
+      <div class="btn-row" id="r-btns"></div>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/lernlog.js"></script>
+<script>
+// Formen je Zeit: ich | du | er/sie/es | wir | ihr | sie  (Alternativen mit «/» getrennt)
+// kind: r = regelmässig, u = unregelmässig (inkl. Mischformen), h = Hilfs- und Modalverben
+const V = [
+ ['spielen','r','spiele|spielst|spielt|spielen|spielt|spielen','spielte|spieltest|spielte|spielten|spieltet|spielten'],
+ ['machen','r','mache|machst|macht|machen|macht|machen','machte|machtest|machte|machten|machtet|machten'],
+ ['lernen','r','lerne|lernst|lernt|lernen|lernt|lernen','lernte|lerntest|lernte|lernten|lerntet|lernten'],
+ ['wohnen','r','wohne|wohnst|wohnt|wohnen|wohnt|wohnen','wohnte|wohntest|wohnte|wohnten|wohntet|wohnten'],
+ ['arbeiten','r','arbeite|arbeitest|arbeitet|arbeiten|arbeitet|arbeiten','arbeitete|arbeitetest|arbeitete|arbeiteten|arbeitetet|arbeiteten'],
+ ['kaufen','r','kaufe|kaufst|kauft|kaufen|kauft|kaufen','kaufte|kauftest|kaufte|kauften|kauftet|kauften'],
+ ['tanzen','r','tanze|tanzt|tanzt|tanzen|tanzt|tanzen','tanzte|tanztest|tanzte|tanzten|tanztet|tanzten'],
+ ['reisen','r','reise|reist|reist|reisen|reist|reisen','reiste|reistest|reiste|reisten|reistet|reisten'],
+ ['malen','r','male|malst|malt|malen|malt|malen','malte|maltest|malte|malten|maltet|malten'],
+ ['sagen','r','sage|sagst|sagt|sagen|sagt|sagen','sagte|sagtest|sagte|sagten|sagtet|sagten'],
+ ['warten','r','warte|wartest|wartet|warten|wartet|warten','wartete|wartetest|wartete|warteten|wartetet|warteten'],
+ ['lachen','r','lache|lachst|lacht|lachen|lacht|lachen','lachte|lachtest|lachte|lachten|lachtet|lachten'],
+ ['suchen','r','suche|suchst|sucht|suchen|sucht|suchen','suchte|suchtest|suchte|suchten|suchtet|suchten'],
+ ['hören','r','höre|hörst|hört|hören|hört|hören','hörte|hörtest|hörte|hörten|hörtet|hörten'],
+ ['öffnen','r','öffne|öffnest|öffnet|öffnen|öffnet|öffnen','öffnete|öffnetest|öffnete|öffneten|öffnetet|öffneten'],
+ ['gehen','u','gehe|gehst|geht|gehen|geht|gehen','ging|gingst|ging|gingen|gingt|gingen'],
+ ['kommen','u','komme|kommst|kommt|kommen|kommt|kommen','kam|kamst|kam|kamen|kamt|kamen'],
+ ['sehen','u','sehe|siehst|sieht|sehen|seht|sehen','sah|sahst|sah|sahen|saht|sahen'],
+ ['nehmen','u','nehme|nimmst|nimmt|nehmen|nehmt|nehmen','nahm|nahmst|nahm|nahmen|nahmt|nahmen'],
+ ['geben','u','gebe|gibst|gibt|geben|gebt|geben','gab|gabst|gab|gaben|gabt|gaben'],
+ ['fahren','u','fahre|fährst|fährt|fahren|fahrt|fahren','fuhr|fuhrst|fuhr|fuhren|fuhrt|fuhren'],
+ ['laufen','u','laufe|läufst|läuft|laufen|lauft|laufen','lief|liefst|lief|liefen|lieft|liefen'],
+ ['schlafen','u','schlafe|schläfst|schläft|schlafen|schlaft|schlafen','schlief|schliefst|schlief|schliefen|schlieft|schliefen'],
+ ['lesen','u','lese|liest|liest|lesen|lest|lesen','las|lasest/last|las|lasen|last|lasen'],
+ ['sprechen','u','spreche|sprichst|spricht|sprechen|sprecht|sprechen','sprach|sprachst|sprach|sprachen|spracht|sprachen'],
+ ['helfen','u','helfe|hilfst|hilft|helfen|helft|helfen','half|halfst|half|halfen|halft|halfen'],
+ ['trinken','u','trinke|trinkst|trinkt|trinken|trinkt|trinken','trank|trankst|trank|tranken|trankt|tranken'],
+ ['schreiben','u','schreibe|schreibst|schreibt|schreiben|schreibt|schreiben','schrieb|schriebst|schrieb|schrieben|schriebt|schrieben'],
+ ['finden','u','finde|findest|findet|finden|findet|finden','fand|fandest|fand|fanden|fandet|fanden'],
+ ['bleiben','u','bleibe|bleibst|bleibt|bleiben|bleibt|bleiben','blieb|bliebst|blieb|blieben|bliebt|blieben'],
+ ['schwimmen','u','schwimme|schwimmst|schwimmt|schwimmen|schwimmt|schwimmen','schwamm|schwammst|schwamm|schwammen|schwammt|schwammen'],
+ ['singen','u','singe|singst|singt|singen|singt|singen','sang|sangst|sang|sangen|sangt|sangen'],
+ ['fliegen','u','fliege|fliegst|fliegt|fliegen|fliegt|fliegen','flog|flogst|flog|flogen|flogt|flogen'],
+ ['treffen','u','treffe|triffst|trifft|treffen|trefft|treffen','traf|trafst|traf|trafen|traft|trafen'],
+ ['werfen','u','werfe|wirfst|wirft|werfen|werft|werfen','warf|warfst|warf|warfen|warft|warfen'],
+ ['rufen','u','rufe|rufst|ruft|rufen|ruft|rufen','rief|riefst|rief|riefen|rieft|riefen'],
+ ['schneiden','u','schneide|schneidest|schneidet|schneiden|schneidet|schneiden','schnitt|schnittst|schnitt|schnitten|schnittet|schnitten'],
+ ['ziehen','u','ziehe|ziehst|zieht|ziehen|zieht|ziehen','zog|zogst|zog|zogen|zogt|zogen'],
+ ['liegen','u','liege|liegst|liegt|liegen|liegt|liegen','lag|lagst|lag|lagen|lagt|lagen'],
+ ['stehen','u','stehe|stehst|steht|stehen|steht|stehen','stand|standest/standst|stand|standen|standet|standen'],
+ ['sitzen','u','sitze|sitzt|sitzt|sitzen|sitzt|sitzen','sass|sassest/sasst|sass|sassen|sasst|sassen'],
+ ['bringen','u','bringe|bringst|bringt|bringen|bringt|bringen','brachte|brachtest|brachte|brachten|brachtet|brachten'],
+ ['denken','u','denke|denkst|denkt|denken|denkt|denken','dachte|dachtest|dachte|dachten|dachtet|dachten'],
+ ['kennen','u','kenne|kennst|kennt|kennen|kennt|kennen','kannte|kanntest|kannte|kannten|kanntet|kannten'],
+ ['wissen','u','weiss|weisst|weiss|wissen|wisst|wissen','wusste|wusstest|wusste|wussten|wusstet|wussten'],
+ ['sein','h','bin|bist|ist|sind|seid|sind','war|warst|war|waren|wart|waren'],
+ ['haben','h','habe|hast|hat|haben|habt|haben','hatte|hattest|hatte|hatten|hattet|hatten'],
+ ['werden','h','werde|wirst|wird|werden|werdet|werden','wurde|wurdest|wurde|wurden|wurdet|wurden'],
+ ['können','h','kann|kannst|kann|können|könnt|können','konnte|konntest|konnte|konnten|konntet|konnten'],
+ ['müssen','h','muss|musst|muss|müssen|müsst|müssen','musste|musstest|musste|mussten|musstet|mussten'],
+ ['wollen','h','will|willst|will|wollen|wollt|wollen','wollte|wolltest|wollte|wollten|wolltet|wollten'],
+ ['dürfen','h','darf|darfst|darf|dürfen|dürft|dürfen','durfte|durftest|durfte|durften|durftet|durften'],
+ ['sollen','h','soll|sollst|soll|sollen|sollt|sollen','sollte|solltest|sollte|sollten|solltet|sollten'],
+ ['mögen','h','mag|magst|mag|mögen|mögt|mögen','mochte|mochtest|mochte|mochten|mochtet|mochten']
+].map(([inf,kind,p,t])=>({inf,kind,forms:{praes:p.split('|').map(x=>x.split('/')),prae:t.split('|').map(x=>x.split('/'))}}));
+const PRON=['ich','du','er / sie / es','wir','ihr','sie'];
+const PRON_STRIP=['ich','du','er','sie','es','wir','ihr'];
+const TENSES=[{id:'mix',label:'🔀 Gemischt'},{id:'praes',label:'Präsens'},{id:'prae',label:'Präteritum'}];
+const KINDS=[{id:'all',label:'Alle'},{id:'r',label:'Regelmässige'},{id:'u',label:'Unregelmässige'},{id:'h',label:'Hilfs- & Modalverben'}];
+const TENSE_NAME={praes:'Präsens',prae:'Präteritum'};
+const PER_ROUND=4;
+
+let S={tense:'mix',kind:'all',deck:[],i:0,pts:0,bad:0,streak:0,best:0,wrong:[],half:new Set(),total:0,max:0,answered:false,playing:false,retry:false,recent:[],detail:{}};
+const $=id=>document.getElementById(id);
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function showScreen(n){['start','game','result'].forEach(s=>$('screen-'+s).classList.toggle('hidden',s!==n));}
+
+// Formen einer Frage: Index 0 = Grundform, 1..6 = ich..sie
+function formsOf(v,t){ return [[v.inf]].concat(v.forms[t]); }
+function label(i){ return i===0?'Grundform':PRON[i-1]; }
+
+// ── Start ────────────────────────────────────────────────
+function pool(){ return V.filter(v=>S.kind==='all'||v.kind===S.kind); }
+function refreshStart(){
+  $('tense-row').innerHTML=TENSES.map(t=>`<button class="mode-btn${S.tense===t.id?' active':''}" onclick="S.tense='${t.id}';refreshStart()">${t.label}</button>`).join('');
+  $('kind-row').innerHTML=KINDS.map(k=>`<button class="mode-btn${S.kind===k.id?' active':''}" style="flex:1 1 40%" onclick="S.kind='${k.id}';refreshStart()">${k.label}</button>`).join('');
+  const n=pool().length; $('kind-hint').textContent=n+' Verben in dieser Auswahl';
+  $('start-btn').disabled=n<PER_ROUND;
+}
+// Eine Runde = 4 Verben. Gegeben wird abwechselnd die Grundform oder eine Person (mindestens 1× Grundform).
+function buildQuestions(){
+  let cand=shuffle(pool()); const fresh=cand.filter(v=>S.recent.indexOf(v.inf)<0);
+  cand=fresh.length>=PER_ROUND?fresh:cand;
+  const verbs=cand.slice(0,PER_ROUND);
+  S.recent=verbs.map(v=>v.inf);
+  const givens=shuffle([0,...shuffle([1,2,3,4,5,6]).slice(0,PER_ROUND-1)]);
+  const tenses=S.tense==='mix'?shuffle(['praes','praes','prae','prae']):Array(PER_ROUND).fill(S.tense);
+  return verbs.map((v,k)=>({v:v.inf,t:tenses[k],g:givens[k]}));
+}
+function startRound(list){
+  S.retry=Array.isArray(list);
+  S.deck=S.retry?list:buildQuestions();
+  S.i=0;S.pts=0;S.bad=0;S.streak=0;S.best=0;S.wrong=[];S.half=new Set();S.detail={};S.total=S.deck.length*6;S.max=S.total;S.playing=true;
+  showScreen('game'); renderQ();
+}
+function abortRound(){ if(!confirm('Runde abbrechen und zurück zum Start?')) return; S.playing=false; refreshStart(); showScreen('start'); }
+const verbOf=inf=>V.find(v=>v.inf===inf);
+
+function renderQ(){
+  const q=S.deck[S.i], v=verbOf(q.v), f=formsOf(v,q.t);
+  S.answered=false;
+  $('prog-text').textContent=`Verb ${S.i+1} von ${S.deck.length}`;
+  const pct=Math.round(S.i/S.deck.length*100); $('prog-pct').textContent=pct+' %'; $('prog-fill').style.width=pct+'%';
+  const tn=$('kq-tense'); tn.textContent=TENSE_NAME[q.t]; tn.className='kq-tense '+q.t;
+  $('kq-verb').textContent='Schreibe die anderen 6 Formen';
+  const rows=[];
+  for(let i=0;i<7;i++){
+    if(i===q.g){
+      rows.push(`<div class="pn">${i===0?'Grundform':'gegeben'}</div><div class="given"><small>gegeben</small>${esc(i===0?v.inf:f[i][0])}</div>`);
+    } else {
+      rows.push(`<div class="pn">${esc(label(i))}</div><input type="text" data-i="${i}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="${esc(label(i))}"><div class="sol hidden" id="sol-${i}"></div>`);
+    }
+  }
+  $('kform').innerHTML=rows.join('');
+  const ins=[...document.querySelectorAll('#kform input')];
+  ins.forEach((inp,k)=>inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); if(S.answered) return; if(k<ins.length-1) ins[k+1].focus(); else checkAll(); } }));
+  $('kscore').textContent=''; $('kscore').className='kscore';
+  $('pruef-btn').classList.remove('hidden'); $('weiter-btn').classList.add('hidden');
+  if(ins[0]) setTimeout(()=>ins[0].focus(),50);
+}
+
+// ── Bewerten ─────────────────────────────────────────────
+function norm(s){
+  s=s.toLowerCase().replace(/ß/g,'ss').replace(/\s+/g,' ').trim();
+  const w=s.split(' ');                                   // führendes Personalpronomen wegwerfen («ich gehe» → «gehe»)
+  while(w.length>1 && (PRON_STRIP.indexOf(w[0])>=0 || w[0]==='/')) w.shift();
+  return w.join(' ');
+}
+const DOPPEL='flmnprst';
+function typoVariants(s){
+  const out=new Set();
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    if(c==='i'){ if(s[i+1]==='e') out.add(s.slice(0,i)+'i'+s.slice(i+2)); else out.add(s.slice(0,i)+'ie'+s.slice(i+1)); out.add(s.slice(0,i)+'y'+s.slice(i+1)); }
+    if(c==='y') out.add(s.slice(0,i)+'i'+s.slice(i+1));
+    if(DOPPEL.indexOf(c)>=0){ if(s[i+1]===c) out.add(s.slice(0,i)+s.slice(i+1)); else if(s[i-1]!==c) out.add(s.slice(0,i+1)+c+s.slice(i+1)); }
+    if(c==='ä') out.add(s.slice(0,i)+'ae'+s.slice(i+1));       // ae statt ä = Tastatur, kein Fehler im Verb
+    if(c==='ö') out.add(s.slice(0,i)+'oe'+s.slice(i+1));
+    if(c==='ü') out.add(s.slice(0,i)+'ue'+s.slice(i+1));
+    if(c==='c'&&s[i+1]==='k') out.add(s.slice(0,i)+s.slice(i+1));
+  }
+  out.delete(s); return out;
+}
+// ä→a (z.B. «fahrst» statt «fährst») ist ein echter Fehler (Stammvokal), kein Tippfehler → falsch.
+function allForms(v){ const set=new Set(); [v.inf,...v.forms.praes.flat(),...v.forms.prae.flat()].forEach(x=>set.add(x)); return set; }
+function judge(v,acc,val){
+  if(acc.indexOf(val)>=0) return 'full';
+  if(allForms(v).has(val)) return 'wrong';                  // eine andere echte Form dieses Verbs = Verwechslung
+  for(const a of acc){ if(typoVariants(a).has(val)) return 'half'; }
+  return 'wrong';
+}
+function checkAll(){
+  if(S.answered) return;
+  const q=S.deck[S.i], v=verbOf(q.v), f=formsOf(v,q.t);
+  const ins=[...document.querySelectorAll('#kform input')];
+  const empty=ins.find(x=>!x.value.trim());
+  if(empty && !confirm('Es sind noch Felder leer. Trotzdem prüfen? Leere Felder zählen als falsch.')){ empty.focus(); return; }
+  S.answered=true;
+  let pts=0, bad=0; const det=[];
+  ins.forEach(inp=>{
+    const i=Number(inp.dataset.i), acc=f[i].map(x=>x.toLowerCase()), val=norm(inp.value);
+    const r=val?judge(v,acc,val):'wrong';
+    inp.readOnly=true; inp.classList.add(r==='full'?'correct':r==='half'?'half':'wrong');
+    const sc=r==='full'?1:r==='half'?.5:0; pts+=sc;
+    if(r==='full'){ S.streak++; if(S.streak>S.best) S.best=S.streak; } else { S.streak=0; if(r==='wrong') bad++; }
+    if(r!=='full'){ const sol=$('sol-'+i); sol.classList.remove('hidden'); sol.classList.toggle('hf',r==='half'); sol.textContent=(r==='half'?'½ – schreibe: ':'Richtig: ')+acc.join(' / '); det.push({i,typed:inp.value.trim(),ans:acc.join(' / '),r}); }
+    LernLog.answer('konjugation',TENSE_NAME[q.t],sc);
+  });
+  S.pts+=pts; S.bad+=bad;
+  if(pts<6){ S.wrong.push(S.i); S.detail[S.i]=det; }
+  if(det.some(d=>d.r==='half')) S.half.add(S.i);
+  const ks=$('kscore'); ks.textContent=`${fmt(pts)} von 6 Punkten`+(pts===6?' – perfekt! ⭐':''); ks.className='kscore '+(pts===6?'ok feedback':pts>=4?'half feedback':'err feedback');
+  $('cur-ok').textContent=fmt(S.pts); $('cur-bad').textContent=S.bad; $('cur-streak').textContent=S.streak;
+  $('pruef-btn').classList.add('hidden'); $('weiter-btn').classList.remove('hidden');
+  if(S.streak>0&&S.streak%6===0) spawnConfetti(18);
+}
+function nextQ(){ if(!S.answered) return; S.i++; if(S.i>=S.deck.length) finishRound(); else renderQ(); }
+
+// ── Ergebnis ─────────────────────────────────────────────
+function calcGrade(ok,tot){ return Math.round((ok*5/tot+1)*10)/10; }
+function gradeCSS(g){ return g>=5.5?'g6':g>=4.5?'g5':g>=3.5?'g4':'g3'; }
+function gradeLabel(g){ if(g>=5.5) return '🏆 Note '+g.toFixed(1)+' — Ausgezeichnet!'; if(g>=4.5) return '🥇 Note '+g.toFixed(1)+' — Sehr gut!'; if(g>=3.5) return '🥈 Note '+g.toFixed(1)+' — Genügend'; return '💪 Note '+g.toFixed(1)+' — Weiter üben!'; }
+function finishRound(){
+  S.playing=false;
+  const pct=Math.round(S.pts/S.total*100);
+  const [trophy,title]= pct===100?['🏆','Perfekt! Alles richtig!']: pct>=80?['🥇','Super gemacht!']: pct>=60?['🥈','Gut gemacht!']:['💪','Weiter üben — du schaffst das!'];
+  $('r-trophy').textContent=trophy; $('r-title').textContent=title;
+  $('r-ok').textContent=fmt(S.pts); $('r-bad').textContent=S.bad; $('r-streak').textContent=S.best;
+  if(S.retry){
+    $('r-grade').innerHTML='';
+    $('r-info').innerHTML=`<div class="info-box info-blue">🔁 ${fmt(S.pts)} von ${S.total} Punkten bei den wiederholten Verben</div>`;
+  } else {
+    const g=calcGrade(S.pts,S.total);
+    $('r-grade').innerHTML=`<span class="grade-badge ${gradeCSS(g)}">${gradeLabel(g)}</span>`;
+    LernLog.round('konjugation','Verben konjugieren',S.pts,S.total,g);
+    $('r-info').innerHTML=`<div class="info-box info-blue">${fmt(S.pts)} von ${S.total} Punkten</div>`+(S.half.size?`<div class="info-box info-yellow">✍️ Mit Schreibfehlern (½ Punkt) in ${S.half.size} Verb${S.half.size>1?'en':''}.</div>`:'');
+  }
+  const wl=$('r-wrong');
+  if(S.wrong.length){
+    wl.classList.remove('hidden');
+    wl.innerHTML='<div class="wl-title">❌ Diese Verben solltest du nochmal üben</div>'+S.wrong.map(id=>{
+      const q=S.deck[id], v=verbOf(q.v);
+      const lines=(S.detail[id]||[]).map(d=>`<span class="wf">${esc(label(d.i))}: ${d.typed?`<span class="typed">${esc(d.typed)}</span> → `:''}<b>${esc(d.ans)}</b>${d.r==='half'?'<span class="htag">½</span>':''}</span>`).join('');
+      return `<div class="wl-item"><span class="wq">${esc(v.inf)} · ${TENSE_NAME[q.t]}</span>${lines}</div>`;
+    }).join('');
+  } else { wl.classList.add('hidden'); wl.innerHTML=''; }
+  const row=$('r-btns'); row.innerHTML='';
+  const bn=document.createElement('button'); bn.className='action-btn ab-primary'; bn.textContent='🚀 Neue Runde'; bn.onclick=()=>{ refreshStart(); showScreen('start'); }; row.appendChild(bn);
+  if(S.wrong.length){ const b=document.createElement('button'); b.className='action-btn ab-secondary'; b.textContent=`📈 Falsche nochmal (${S.wrong.length})`; const list=S.wrong.map(i=>S.deck[i]); b.onclick=()=>startRound(list); row.appendChild(b); }
+  showScreen('result');
+  if(pct===100&&!S.retry) spawnConfetti(60);
+}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function spawnConfetti(n){
+  const cols=['#6366f1','#f9a8d4','#fbbf24','#22c55e','#f87171','#c084fc','#38bdf8','#fb923c'];
+  for(let i=0;i<n;i++){ const el=document.createElement('div'); el.className='confetti';
+    el.style.cssText=['left:'+rand(5,95)+'vw','top:-20px','background:'+cols[rand(0,cols.length-1)],'width:'+rand(6,14)+'px','height:'+rand(6,14)+'px','border-radius:'+(rand(0,1)?'50%':'3px'),'animation-duration:'+(rand(12,24)/10).toFixed(1)+'s','animation-delay:'+(rand(0,12)/10).toFixed(1)+'s'].join(';');
+    document.body.appendChild(el); el.addEventListener('animationend',()=>el.remove()); }
+}
+refreshStart();
+</script>
+</body>
+</html>
