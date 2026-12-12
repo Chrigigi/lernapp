@@ -28,6 +28,7 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
 .tile.t2::before{background:linear-gradient(90deg,#22c55e,#38bdf8,#818cf8);}
 .tile.t4::before{background:linear-gradient(90deg,#f97316,#fbbf24,#a78bfa);}
 .tile.t5::before{background:linear-gradient(90deg,#ec4899,#f97316,#fbbf24);}
+.tile.t6::before{background:linear-gradient(90deg,#0ea5e9,#22c55e,#fbbf24);}
 .tile.t3::before{background:linear-gradient(90deg,#fbbf24,#fb923c,#f9a8d4);}
 .tile.wide{grid-column:span 2;min-height:130px;}
 .tile:hover{transform:translateY(-3px);box-shadow:0 9px 0 rgba(0,0,0,.15);}
@@ -66,7 +67,7 @@ function render(){
     sel.innerHTML='<option value="alle">Alle Klassen</option>'+LernTiles.KLASSEN.map(k=>`<option value="${k}">${k}. Klasse</option>`).join('');
   }
   sel.value=String(cfg.klasse);
-  const tiles=LernTiles.visibleTiles(cfg);
+  const tiles=LernTiles.visibleTop(cfg);
   let html=tiles.map(t=>`<a class="tile ${esc(t.grad)}" href="${esc(t.href)}"><span class="icon">${t.icon}</span><span class="name">${esc(t.name)}</span><span class="sub">${esc(t.sub)}</span></a>`).join('');
   if(!tiles.length) html='<div class="empty">Für diese Klasse ist keine Kachel eingeschaltet.<br><a href="einstellungen/" style="color:#6366f1">Einstellungen öffnen</a></div>';
   html+=`<a class="tile t3 wide" href="lernuebersicht/"><span class="icon">📊</span><span class="name">Lernübersicht</span><span class="sub">Was wurde heute geübt?</span></a>`;

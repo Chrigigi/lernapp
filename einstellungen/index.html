@@ -70,7 +70,7 @@ function render(){
   const lbl='<div class="chips-label">'+LernTiles.KLASSEN.map(k=>`<span>${k}.</span>`).join('')+'</div>';
   document.getElementById('tiles').innerHTML=LernTiles.TILES.map((t,i)=>`
     <div style="${i?'margin-top:1rem;padding-top:1rem;border-top:2px dashed #e0e7ff':''}">
-      <div class="tile-head"><span class="tile-name"><span class="ic">${t.icon}</span>${esc(t.name)}</span>
+      <div class="tile-head"><span class="tile-name"><span class="ic">${t.icon}</span>${esc(t.name)}${t.group?` <small style="font-size:.7rem;color:#94a3b8;font-weight:800">· ${esc(LernTiles.groupOf(t.group).name)}</small>`:''}</span>
         <span class="mini"><button onclick="setAll('${t.id}',true)">Alle</button><button onclick="setAll('${t.id}',false)">Keine</button><button onclick="resetT('${t.id}')">Vorschlag</button></span></div>
       ${lbl}
       <div class="chips">${LernTiles.KLASSEN.map(k=>`<button class="chip${LernTiles.visible(cfg,t.id,k)?' on':''}" onclick="tog('${t.id}',${k})" aria-pressed="${LernTiles.visible(cfg,t.id,k)}" aria-label="${esc(t.name)} ${k}. Klasse">${LernTiles.visible(cfg,t.id,k)?'✓':'–'}</button>`).join('')}</div>

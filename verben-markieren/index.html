@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔍 Verben erkennen</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow-dark:#d97706;--yellow-light:#fef3c7;
+  --green-dark:#15803d;--green-light:#dcfce7;
+  --red-dark:#b91c1c;--red-light:#fee2e2;
+  --ink:#1e1b4b;--ink-mid:#4338ca;--card-bg:#fff;--page-bg:#f0f9ff;
+  --shadow:0 4px 0 rgba(0,0,0,.12);--shadow-lg:0 6px 0 rgba(0,0,0,.15);
+  --radius:18px;--radius-sm:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--page-bg);
+  background-image:radial-gradient(circle at 15% 20%,#fde68a44 0%,transparent 40%),
+    radial-gradient(circle at 85% 80%,#c7d2fe44 0%,transparent 40%),
+    radial-gradient(circle at 50% 50%,#bbf7d044 0%,transparent 60%);
+  min-height:100vh;color:var(--ink);}
+.deco{position:fixed;font-size:2.5rem;opacity:.1;pointer-events:none;user-select:none;animation:float 6s ease-in-out infinite;}
+.deco:nth-child(1){top:5%;left:3%}.deco:nth-child(2){top:12%;right:5%;animation-delay:1s;font-size:2rem}
+.deco:nth-child(3){bottom:18%;left:6%;animation-delay:2s;font-size:1.8rem}.deco:nth-child(4){bottom:10%;right:4%;animation-delay:.5s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-12px) rotate(8deg)}}
+#app{max-width:560px;margin:0 auto;padding:1.5rem 1rem 3rem;position:relative;z-index:1;}
+.header{text-align:center;margin-bottom:1rem;position:relative;}
+.header h1{padding-top:1.9rem;font-family:'Fredoka One',cursive;font-size:2.2rem;color:var(--ink-mid);text-shadow:3px 3px 0 #c7d2fe;line-height:1;margin-bottom:.2rem;}
+.header .tagline{font-size:.88rem;color:#6366f1;font-weight:700;}
+.home-link{position:absolute;top:0;left:0;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;color:#6366f1;background:#fff;border:2px solid #e0e7ff;border-radius:10px;padding:5px 10px;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08);}
+.home-link:hover{background:#eef2ff;border-color:#818cf8;}
+.card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem;margin-bottom:.9rem;}
+.card-label{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#818cf8;margin-bottom:.55rem;}
+
+.mode-row{display:flex;gap:8px;}
+.mode-btn{flex:1;padding:10px 8px;font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:800;border:2.5px solid #e0e7ff;border-radius:12px;background:#f8faff;color:#6366f1;cursor:pointer;transition:all .12s;display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;}
+.mode-btn.active{background:#6366f1;border-color:#4338ca;color:#fff;box-shadow:0 3px 0 #4338ca;}
+.mode-btn:hover:not(.active):not(:disabled){border-color:#818cf8;background:#eef2ff;}
+
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.theme-btn{position:relative;padding:10px 8px;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:800;border:2.5px solid #e0e7ff;border-radius:12px;background:#f8faff;color:#6366f1;cursor:pointer;transition:all .12s;text-align:center;line-height:1.2;}
+.theme-btn .ti{display:block;font-size:1.4rem;margin-bottom:2px;}
+.theme-btn.on{background:#eef2ff;border-color:#6366f1;color:#4338ca;box-shadow:0 3px 0 #a5b4fc;}
+.theme-btn.on::after{content:'✓';position:absolute;top:-6px;right:-6px;background:#22c55e;color:#fff;font-size:.6rem;width:16px;height:16px;border-radius:50%;line-height:16px;text-align:center;}
+.theme-btn.off-write{opacity:.35;}
+.theme-tools{display:flex;gap:10px;justify-content:center;margin-top:.7rem;}
+.link-btn{background:none;border:none;color:#6366f1;font-family:'Nunito',sans-serif;font-size:.75rem;font-weight:800;cursor:pointer;text-decoration:underline;}
+.hint{font-size:.75rem;font-weight:700;color:#94a3b8;text-align:center;margin-top:.55rem;}
+.hint.warn{color:#d97706;}
+
+.start-btn{width:100%;padding:16px;font-family:'Fredoka One',cursive;font-size:1.4rem;border:none;border-radius:var(--radius);background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;cursor:pointer;box-shadow:0 5px 0 #15803d;transition:all .12s;}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #15803d;}
+.start-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #15803d;}
+.start-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:0 3px 0 #15803d;}
+
+.game-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem;}
+.abort-btn{background:#fee2e2;border:2px solid #fca5a5;border-radius:10px;color:#b91c1c;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;padding:6px 12px;cursor:pointer;flex-shrink:0;}
+.abort-btn:hover{background:#fecaca;}
+.progress-wrap{flex:1;margin:0 10px;}
+.progress-info{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;color:#6366f1;margin-bottom:3px;}
+.progress-bar{height:12px;background:#e0e7ff;border-radius:99px;overflow:hidden;box-shadow:inset 0 2px 3px rgba(0,0,0,.07);}
+.progress-fill{height:100%;background:linear-gradient(90deg,#818cf8,#6366f1);border-radius:99px;transition:width .4s cubic-bezier(.34,1.56,.64,1);}
+.chips-row{display:flex;gap:8px;margin-bottom:.9rem;}
+.pt-chip{flex:1;background:var(--card-bg);border-radius:var(--radius-sm);box-shadow:var(--shadow);padding:8px 6px;text-align:center;}
+.pt-chip .pt-label{font-size:.62rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;}
+.pt-chip .pt-val{font-family:'Fredoka One',cursive;font-size:1.45rem;line-height:1.15;}
+.pt-chip.ok .pt-val{color:var(--green-dark);}.pt-chip.bad .pt-val{color:var(--red-dark);}.pt-chip.streak .pt-val{color:var(--yellow-dark);}
+
+/* question card */
+.q-card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:1.5rem 1.1rem 1.2rem;text-align:center;margin-bottom:.9rem;position:relative;overflow:hidden;}
+.q-card::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#818cf8,#c084fc,#f9a8d4);}
+.q-theme{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#818cf8;margin-bottom:.5rem;}
+.q-text{font-family:'Fredoka One',cursive;font-size:1.45rem;color:var(--ink);line-height:1.25;margin-bottom:.9rem;}
+.q-emoji{font-size:3rem;line-height:1;margin-bottom:.4rem;}
+.q-img{display:flex;justify-content:center;margin-bottom:.8rem;}
+.q-img svg{width:190px;height:158px;}
+
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.mc-grid.one{grid-template-columns:1fr;}
+.mc-btn{padding:13px 8px;font-family:'Fredoka One',cursive;font-size:1.2rem;border:3px solid #e0e7ff;border-radius:var(--radius-sm);background:#f8faff;color:var(--ink);cursor:pointer;transition:all .12s;box-shadow:0 4px 0 #c7d2fe;line-height:1.2;word-break:break-word;}
+.mc-btn.long{font-family:'Nunito',sans-serif;font-weight:800;font-size:.95rem;text-align:left;padding:12px 14px;}
+.mc-btn:hover:not(:disabled){border-color:#818cf8;background:#eef2ff;transform:translateY(-2px);box-shadow:0 6px 0 #a5b4fc;}
+.mc-btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #c7d2fe;}
+.mc-btn.correct{background:var(--green-light);border-color:var(--green-dark);color:var(--green-dark);box-shadow:0 4px 0 #16a34a;}
+.mc-btn.wrong{background:var(--red-light);border-color:var(--red-dark);color:var(--red-dark);box-shadow:0 4px 0 #b91c1c;}
+.mc-btn:disabled{cursor:default;}
+.tf-grid .mc-btn{font-size:1.3rem;}
+
+.w-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;}
+#w-input{font-family:'Fredoka One',cursive;font-size:1.5rem;width:100%;max-width:320px;text-align:center;padding:10px 12px;border:3px solid #c7d2fe;border-radius:var(--radius-sm);background:#f8faff;color:var(--ink);outline:none;box-shadow:0 4px 0 #c7d2fe;}
+#w-input:focus{border-color:#818cf8;box-shadow:0 4px 0 #818cf8;}
+#w-input.correct{border-color:var(--green-dark);background:var(--green-light);box-shadow:0 4px 0 #16a34a;color:var(--green-dark);}
+#w-input.half{border-color:#d97706;background:#fef3c7;box-shadow:0 4px 0 #d97706;color:#92400e;}
+#w-input.wrong{border-color:var(--red-dark);background:var(--red-light);box-shadow:0 4px 0 #b91c1c;color:var(--red-dark);}
+.q-actions{display:flex;gap:10px;justify-content:center;margin-top:14px;}
+.pruef-btn,.weiter-btn{padding:12px 32px;font-family:'Fredoka One',cursive;font-size:1.15rem;border:none;border-radius:var(--radius-sm);color:#fff;cursor:pointer;transition:all .12s;min-width:150px;}
+.pruef-btn{background:#6366f1;box-shadow:0 4px 0 #4338ca;}
+.weiter-btn{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 4px 0 #15803d;}
+.pruef-btn:hover,.weiter-btn:hover{transform:translateY(-2px);}
+.pruef-btn:active,.weiter-btn:active{transform:translateY(2px);}
+.feedback{font-family:'Fredoka One',cursive;font-size:1.05rem;min-height:1.6rem;margin-top:.7rem;text-align:center;line-height:1.3;}
+.feedback.ok{color:var(--green-dark);}.feedback.err{color:var(--red-dark);}.feedback.half{color:var(--yellow-dark);}
+.expl{font-family:'Nunito',sans-serif;font-weight:700;font-size:.85rem;color:#64748b;margin-top:.3rem;}
+
+/* result */
+.result-screen{text-align:center;}
+.result-trophy{font-size:4rem;margin-bottom:.3rem;display:block;animation:pop .5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.result-screen h2{font-family:'Fredoka One',cursive;font-size:2rem;color:var(--ink-mid);margin-bottom:.6rem;}
+.grade-badge{display:inline-block;font-family:'Fredoka One',cursive;font-size:1.1rem;padding:.35rem 1.4rem;border-radius:99px;margin-bottom:.7rem;border:2.5px solid;}
+.g6{background:#dcfce7;border-color:#16a34a;color:#15803d;}.g5{background:#dbeafe;border-color:#2563eb;color:#1d4ed8;}
+.g4{background:#fef3c7;border-color:#d97706;color:#92400e;}.g3{background:#fee2e2;border-color:#dc2626;color:#991b1b;}
+.res-grid{display:grid;gap:8px;margin:.55rem 0;grid-template-columns:repeat(3,1fr);}
+.res-chip{background:#f8faff;border:2px solid #e0e7ff;border-radius:var(--radius-sm);padding:9px 5px;text-align:center;}
+.res-chip .rc-label{font-size:.63rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;margin-bottom:2px;}
+.res-chip .rc-val{font-family:'Fredoka One',cursive;font-size:1.45rem;}
+.rc-good .rc-val{color:var(--green-dark);}.rc-bad .rc-val{color:var(--red-dark);}.rc-streak .rc-val{color:var(--yellow-dark);}
+.info-box{border-radius:var(--radius-sm);padding:.5rem .9rem;font-size:.82rem;font-weight:800;text-align:center;margin-bottom:.55rem;}
+.info-blue{background:#dbeafe;border:2px solid #93c5fd;color:#1d4ed8;}
+.info-yellow{background:var(--yellow-light);border:2px solid #fbbf24;color:var(--yellow-dark);}
+.wrong-list{text-align:left;margin-top:.8rem;}
+.wl-title{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#b91c1c;margin-bottom:.4rem;}
+.wl-item{padding:7px 10px;border-radius:8px;background:#fff5f5;border:1.5px solid #fecaca;font-size:.85rem;font-weight:800;margin-bottom:5px;}
+.wl-item .wq{display:block;}
+.wl-item .wa{display:block;color:var(--green-dark);font-size:.8rem;}
+.wl-item .typed{color:#b91c1c;text-decoration:line-through;font-weight:700;font-size:.75rem;}
+.htag{display:inline-block;margin-left:6px;font-size:.68rem;color:#92400e;background:#fef3c7;border:1.5px solid #fbbf24;border-radius:99px;padding:0 7px;font-weight:900;}
+.btn-row{display:flex;gap:10px;margin-top:.9rem;flex-wrap:wrap;}
+.action-btn{flex:1;min-width:130px;padding:13px 8px;font-family:'Fredoka One',cursive;font-size:.95rem;border:none;border-radius:var(--radius-sm);cursor:pointer;transition:all .12s;}
+.ab-primary{background:linear-gradient(135deg,#6366f1,#4338ca);color:#fff;box-shadow:0 4px 0 #3730a3;}
+.ab-secondary{background:#fee2e2;color:#b91c1c;border:2px solid #fca5a5;box-shadow:0 3px 0 #fca5a5;}
+.action-btn:hover{transform:translateY(-2px);}.action-btn:active{transform:translateY(2px);}
+.confetti{position:fixed;pointer-events:none;animation:confettiFall linear forwards;}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.hidden{display:none !important;}
+
+.txt{font-size:1.25rem;font-weight:700;line-height:2.25;text-align:left;color:var(--ink);padding:.2rem .1rem;}
+.w{display:inline-block;padding:0 5px;border-radius:9px;border:2.5px solid transparent;margin:0 1px;cursor:pointer;transition:background .1s;-webkit-tap-highlight-color:transparent;}
+.txt.live .w:hover{background:#eef2ff;}
+.w.sel{background:#fde68a;border-color:#d97706;color:#78350f;}
+.txt.done .w{cursor:default;}
+.w.ok{background:var(--green-light);border-color:var(--green-dark);color:var(--green-dark);}
+.w.tfalse{background:#fef3c7;border-color:#d97706;color:#92400e;}
+.w.miss{background:#fff;border:2.5px dashed var(--red-dark);color:var(--red-dark);}
+.w.bad{background:var(--red-light);border-color:var(--red-dark);color:var(--red-dark);text-decoration:line-through;}
+.w small{font-family:'Nunito',sans-serif;font-size:.62rem;font-weight:900;margin-left:4px;vertical-align:middle;text-decoration:none;display:inline-block;}
+.instr{font-size:.9rem;font-weight:800;color:#6366f1;text-align:center;margin-bottom:.6rem;}
+.trow{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;margin-bottom:8px;}
+.trow .tw{font-family:'Fredoka One',cursive;font-size:1.3rem;text-align:left;}
+.tbtn{font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:900;padding:10px 12px;border:2.5px solid #e0e7ff;border-radius:12px;background:#f8faff;color:#6366f1;cursor:pointer;}
+.tbtn.on{background:#6366f1;border-color:#4338ca;color:#fff;box-shadow:0 3px 0 #4338ca;}
+.back-link{display:block;margin:.3rem auto 0;}
+.kscore{font-family:'Fredoka One',cursive;font-size:1.1rem;margin-top:.7rem;text-align:center;}
+.legend{font-size:.72rem;font-weight:800;color:#64748b;text-align:center;line-height:1.7;margin-top:.5rem;}
+.legend .w{font-size:.72rem;padding:0 6px;cursor:default;}
+.wl-item .wt{display:block;font-size:.8rem;color:#475569;font-weight:700;margin-top:2px;}
+</style>
+</head>
+<body>
+<div class="deco">🔍</div><div class="deco">📖</div><div class="deco">⭐</div><div class="deco">✏️</div>
+<div id="app">
+  <div class="header">
+    <a class="home-link" href="../">🏠 Start</a>
+    <h1>Verben erkennen</h1>
+    <div class="tagline">Markieren &amp; Zeitform bestimmen 🔍</div>
+  </div>
+
+  <div id="screen-start">
+    <div class="card">
+      <div class="card-label">📋 So geht's</div>
+      <div style="font-size:.86rem;font-weight:700;color:#64748b;line-height:1.55">1. Lies den kurzen Text und tippe alle <b>Verben</b> an.<br>2. Entscheide bei jedem Verb: <b>Präsens</b> oder <b>Präteritum</b>?<br><br>Pro richtig markiertes Verb gibt es <b>1 Punkt</b>, pro richtige Zeitform <b>1 Punkt</b>. Für jedes Wort, das kein Verb ist, gibt es 1 Punkt Abzug (nie unter 0 pro Text). Eine Runde hat <b>10 Texte</b>.</div>
+    </div>
+    <button class="start-btn" onclick="startRound()">🚀 Los geht's!</button>
+  </div>
+
+  <div id="screen-game" class="hidden">
+    <div class="game-topbar">
+      <button class="abort-btn" onclick="abortRound()">✕ Abbrechen</button>
+      <div class="progress-wrap">
+        <div class="progress-info"><span id="prog-text">Text 1 von 10</span><span id="prog-pct">0 %</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="chips-row">
+      <div class="pt-chip ok"><div class="pt-label">✅ Punkte</div><div class="pt-val" id="cur-ok">0</div></div>
+      <div class="pt-chip bad"><div class="pt-label">❌ Fehler</div><div class="pt-val" id="cur-bad">0</div></div>
+      <div class="pt-chip streak"><div class="pt-label">🔥 Serie</div><div class="pt-val" id="cur-streak">0</div></div>
+    </div>
+    <div class="q-card"><div id="stage"></div></div>
+  </div>
+
+  <div id="screen-result" class="hidden">
+    <div class="result-screen">
+      <span class="result-trophy" id="r-trophy">🏆</span>
+      <h2 id="r-title">Super gemacht!</h2>
+      <div id="r-grade"></div>
+      <div id="r-info"></div>
+      <div class="res-grid">
+        <div class="res-chip rc-good"><div class="rc-label">✅ Punkte</div><div class="rc-val" id="r-ok">0</div></div>
+        <div class="res-chip rc-bad"><div class="rc-label">❌ Fehler</div><div class="rc-val" id="r-bad">0</div></div>
+        <div class="res-chip rc-streak"><div class="rc-label">🔥 Beste Serie</div><div class="rc-val" id="r-streak">0</div></div>
+      </div>
+      <div class="wrong-list hidden" id="r-wrong"></div>
+      <div class="btn-row" id="r-btns"></div>
+    </div>
+  </div>
+</div>
+<script src="../shared/lernlog.js"></script>
+<script>
+// Markierung: wort@p = Verb im Präsens, wort@t = Verb im Präteritum. Nur gebeugte Verben (keine Infinitive/Partizipien/trennbaren Verben).
+const TEXTS=[
+ "Lena geht@p in die Schule. Sie packt@p ihren Rucksack. Im Rucksack liegt@p ein Apfel. Um acht Uhr beginnt@p der Unterricht.",
+ "Der Hund rennt@p durch den Garten. Er bellt@p laut. Die Katze sitzt@p auf dem Baum. Sie beobachtet@p ihn.",
+ "Tim spielt@p Fussball. Sein Bruder steht@p im Tor. Der Ball fliegt@p ins Netz. Alle jubeln@p.",
+ "Mama kocht@p das Mittagessen. Es riecht@p sehr gut. Wir decken@p den Tisch. Dann essen@p wir zusammen.",
+ "Im Frühling blühen@p die Blumen. Die Vögel singen@p. Die Sonne scheint@p warm. Die Kinder spielen@p draussen.",
+ "Ich lese@p ein Buch. Mein Zimmer ist@p ruhig. Die Lampe leuchtet@p hell. Ich lache@p oft.",
+ "Der Bus kommt@p um sieben Uhr. Die Kinder warten@p an der Haltestelle. Der Fahrer öffnet@p die Tür. Alle steigen@p in den Bus.",
+ "Anna malt@p ein Bild. Sie nimmt@p einen roten Stift. Das Bild zeigt@p ein Haus. Ihre Lehrerin lobt@p sie.",
+ "Die Kuh frisst@p Gras. Der Bauer melkt@p sie. Die Hühner legen@p Eier. Das Schwein schläft@p im Stall.",
+ "Wir schwimmen@p im See. Das Wasser ist@p kalt. Papa taucht@p tief. Ich sehe@p kleine Fische.",
+ "Gestern ging@t Lena in den Wald. Sie sah@t ein Reh. Das Reh lief@t schnell weg. Lena lachte@t laut.",
+ "Der Hund rannte@t durch den Park. Er fand@t einen Stock. Dann brachte@t er ihn seinem Besitzer.",
+ "Tim spielte@t im Garten. Plötzlich fiel@t der Ball in den Teich. Tim holte@t einen Kescher. Er rettete@t den Ball.",
+ "Vor langer Zeit lebte@t ein König im Schloss. Er hatte@t viele Diener. Jeden Tag feierte@t er ein Fest. Alle tanzten@t.",
+ "Am Morgen regnete@t es. Wir blieben@t zu Hause. Mama backte@t einen Kuchen. Er schmeckte@t herrlich.",
+ "Der Zug fuhr@t durch den Tunnel. Die Kinder winkten@t. Ein Hund bellte@t. Dann schien@t wieder die Sonne.",
+ "Leo wollte@t ein Eis. Er ging@t zum Kiosk. Der Verkäufer fragte@t nach dem Geschmack. Leo wählte@t Schokolade.",
+ "Im Sommer waren@t wir am Meer. Wir bauten@t eine Sandburg. Die Wellen kamen@t und zerstörten@t sie. Wir lachten@t trotzdem.",
+ "Der Wolf schlich@t durch den Wald. Er roch@t ein Schaf. Das Schaf blökte@t laut. Der Hirte hörte@t es.",
+ "Mia schrieb@t einen Brief. Sie klebte@t eine Marke darauf. Dann lief@t sie zum Briefkasten. Der Brief fiel@t in den Kasten.",
+ "Heute scheint@p die Sonne. Gestern regnete@t es den ganzen Tag. Wir spielen@p draussen. Gestern blieben@t wir drinnen.",
+ "Jetzt sitzt@p Paul am Tisch. Vorhin spielte@t er noch draussen. Er isst@p sein Brot. Danach trank@t er Milch.",
+ "Früher wohnte@t Oma auf dem Land. Heute wohnt@p sie in der Stadt. Sie besucht@p uns oft. Letzte Woche backte@t sie einen Kuchen.",
+ "Der Frosch sitzt@p im Teich. Gestern sprang@t er auf einen Stein. Jetzt quakt@p er laut. Die Kinder hören@p ihn.",
+ "Ich bin@p müde. Gestern war@t ich lange wach. Ich hatte@t viele Hausaufgaben. Heute habe@p ich frei.",
+ "Nina fährt@p mit dem Velo. Sie trägt@p einen Helm. Gestern fiel@t sie nicht. Heute klingelt@p sie laut.",
+ "Es ist@p Winter. Der Schnee liegt@p hoch. Letzten Winter schneite@t es kaum. Die Kinder bauen@p einen Schneemann.",
+ "Der Lehrer erzählt@p eine Geschichte. Die Klasse hört@p still. Gestern erzählte@t er von Piraten. Alle staunten@t."
+];
+const ROUND=10;
+const TNAME={p:'Präsens',t:'Präteritum'}, TSHORT={p:'Präs.',t:'Prät.'};
+function parse(str){
+  return str.split(/\s+/).map((raw,i)=>{
+    const m=raw.match(/^(\W*)([A-Za-zÄÖÜäöü]+)(@[pt])?(\W*)$/);
+    return {i,pre:m[1],w:m[2],post:m[4],v:m[3]?m[3][1]:null};
+  });
+}
+const PARSED=TEXTS.map(parse);
+// Datenprüfung beim Laden: jedes Wort muss lesbar sein
+PARSED.forEach((t,k)=>{ if(t.some(x=>!x.w)) console.error('Textfehler',k); });
+
+let S={deck:[],i:0,pts:0,max:0,bad:0,streak:0,best:0,done:[],stage:1,marks:new Set(),ten:{},playing:false,retry:false,recent:[]};
+const $=id=>document.getElementById(id);
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function showScreen(n){['start','game','result'].forEach(s=>$('screen-'+s).classList.toggle('hidden',s!==n));}
+const verbCount=k=>PARSED[k].filter(x=>x.v).length;
+
+function startRound(list){
+  S.retry=Array.isArray(list);
+  if(S.retry) S.deck=list;
+  else {
+    let ids=shuffle(PARSED.map((_,k)=>k)); const fresh=ids.filter(k=>S.recent.indexOf(k)<0);
+    S.deck=(fresh.length>=ROUND?fresh:ids).slice(0,ROUND); S.recent=[...S.deck];
+  }
+  S.i=0;S.pts=0;S.bad=0;S.streak=0;S.best=0;S.done=[];
+  S.max=S.deck.reduce((a,k)=>a+2*verbCount(k),0);
+  S.playing=true; showScreen('game'); renderQ();
+}
+function abortRound(){ if(!confirm('Runde abbrechen und zurück zum Start?')) return; S.playing=false; showScreen('start'); }
+
+// ── Stufe 1: Verben markieren, Stufe 2: Zeitform wählen, Stufe 3: Auswertung ──
+function textHTML(k,mode){
+  return PARSED[k].map(x=>{
+    let cls='w', extra='';
+    if(mode==='mark') cls+=S.marks.has(x.i)?' sel':'';
+    else if(mode==='res'){
+      const m=S.marks.has(x.i);
+      if(m&&x.v){ if(S.ten[x.i]===x.v){ cls+=' ok'; extra=`<small>✓ ${TSHORT[x.v]}</small>`; } else { cls+=' tfalse'; extra=`<small>ist ${TSHORT[x.v]}</small>`; } }
+      else if(m&&!x.v){ cls+=' bad'; extra='<small>kein Verb</small>'; }
+      else if(!m&&x.v){ cls+=' miss'; extra=`<small>Verb · ${TSHORT[x.v]}</small>`; }
+    }
+    const oc=mode==='mark'?` onclick="toggleMark(${x.i})"`:'';
+    return `${esc(x.pre)}<span class="${cls}"${oc}>${esc(x.w)}${extra}</span>${esc(x.post)}`;
+  }).join(' ');
+}
+function renderQ(){
+  const k=S.deck[S.i];
+  S.stage=1; S.marks=new Set(); S.ten={};
+  $('prog-text').textContent=`Text ${S.i+1} von ${S.deck.length}`;
+  const pct=Math.round(S.i/S.deck.length*100); $('prog-pct').textContent=pct+' %'; $('prog-fill').style.width=pct+'%';
+  paint();
+}
+function paint(){
+  const k=S.deck[S.i], el=$('stage');
+  if(S.stage===1){
+    el.innerHTML=`<div class="instr">1️⃣ Tippe alle Verben im Text an.</div><div class="txt live" id="txt">${textHTML(k,'mark')}</div>
+      <div class="q-actions"><button class="pruef-btn" onclick="toStage2()">Weiter →</button></div>
+      <div class="hint">Markiert: <b id="mcount">${S.marks.size}</b> · Tippe nochmal auf ein Wort, um die Markierung zu löschen.</div>`;
+  } else if(S.stage===2){
+    const rows=[...S.marks].sort((a,b)=>a-b).map(i=>{const w=PARSED[k][i].w;const t=S.ten[i];
+      return `<div class="trow"><span class="tw">${esc(w)}</span><button class="tbtn${t==='p'?' on':''}" onclick="setTense(${i},'p')">Präsens</button><button class="tbtn${t==='t'?' on':''}" onclick="setTense(${i},'t')">Präteritum</button></div>`;}).join('');
+    const all=[...S.marks].every(i=>S.ten[i]);
+    el.innerHTML=`<div class="instr">2️⃣ Ist das Verb im Präsens oder im Präteritum?</div>${rows}
+      <div class="q-actions"><button class="pruef-btn" ${all?'':'disabled style="opacity:.4"'} onclick="check()">✓ Prüfen</button></div>
+      <button class="link-btn back-link" onclick="S.stage=1;paint()">← zurück zum Markieren</button>`;
+  } else {
+    const r=S.last;
+    el.innerHTML=`<div class="txt done">${textHTML(k,'res')}</div>
+      <div class="kscore feedback ${r.pts===r.max?'ok':r.pts>=r.max*.6?'half':'err'}">${fmt(r.pts)} von ${r.max} Punkten${r.pts===r.max?' ⭐':''}</div>
+      <div class="legend"><span class="w ok">richtig</span> <span class="w tfalse">Zeitform falsch</span> <span class="w miss">übersehen</span> <span class="w bad">kein Verb</span></div>
+      <div class="q-actions"><button class="weiter-btn" onclick="nextQ()">Weiter →</button></div>`;
+  }
+}
+function toggleMark(i){ if(S.stage!==1) return; if(S.marks.has(i)) S.marks.delete(i); else S.marks.add(i); const t=$('txt'); t.innerHTML=textHTML(S.deck[S.i],'mark'); $('mcount').textContent=S.marks.size; }
+function toStage2(){
+  if(!S.marks.size){ if(!confirm('Du hast kein Verb markiert. Wirklich weiter?')) return; check(); return; }
+  S.stage=2; Object.keys(S.ten).forEach(i=>{ if(!S.marks.has(Number(i))) delete S.ten[i]; }); paint();
+}
+function setTense(i,t){ S.ten[i]=t; paint(); }
+function check(){
+  const k=S.deck[S.i], toks=PARSED[k];
+  let correct=0, wrongMarks=0, tensePts=0, missed=0, tenseBad=0;
+  toks.forEach(x=>{
+    const m=S.marks.has(x.i);
+    if(x.v){
+      if(m){ correct++; const ok=S.ten[x.i]===x.v; if(ok) tensePts++; else tenseBad++; LernLog.answer('verben-markieren','Markieren',1); LernLog.answer('verben-markieren','Zeitform',ok?1:0); }
+      else { missed++; LernLog.answer('verben-markieren','Markieren',0); LernLog.answer('verben-markieren','Zeitform',0); }
+    } else if(m){ wrongMarks++; LernLog.answer('verben-markieren','Markieren',0); }
+  });
+  const markPts=Math.max(0,correct-wrongMarks), pts=markPts+tensePts, max=2*verbCount(k);
+  S.last={pts,max,correct,wrongMarks,tensePts,missed,tenseBad,marks:[...S.marks],ten:{...S.ten}};
+  S.pts+=pts; S.bad+=missed+wrongMarks+tenseBad;
+  if(pts===max){ S.streak++; if(S.streak>S.best) S.best=S.streak; if(S.streak%3===0) spawnConfetti(18); } else S.streak=0;
+  S.done.push({k,...S.last});
+  $('cur-ok').textContent=fmt(S.pts); $('cur-bad').textContent=S.bad; $('cur-streak').textContent=S.streak;
+  S.stage=3; paint();
+}
+function nextQ(){ S.i++; if(S.i>=S.deck.length) finishRound(); else renderQ(); }
+
+// ── Ergebnis ─────────────────────────────────────────────
+function calcGrade(ok,tot){ return Math.round((ok*5/tot+1)*10)/10; }
+function gradeCSS(g){ return g>=5.5?'g6':g>=4.5?'g5':g>=3.5?'g4':'g3'; }
+function gradeLabel(g){ if(g>=5.5) return '🏆 Note '+g.toFixed(1)+' — Ausgezeichnet!'; if(g>=4.5) return '🥇 Note '+g.toFixed(1)+' — Sehr gut!'; if(g>=3.5) return '🥈 Note '+g.toFixed(1)+' — Genügend'; return '💪 Note '+g.toFixed(1)+' — Weiter üben!'; }
+function finishRound(){
+  S.playing=false;
+  const pct=Math.round(S.pts/S.max*100);
+  const [trophy,title]= pct===100?['🏆','Perfekt! Alles richtig!']: pct>=80?['🥇','Super gemacht!']: pct>=60?['🥈','Gut gemacht!']:['💪','Weiter üben — du schaffst das!'];
+  $('r-trophy').textContent=trophy; $('r-title').textContent=title;
+  $('r-ok').textContent=fmt(S.pts); $('r-bad').textContent=S.bad; $('r-streak').textContent=S.best;
+  if(S.retry){ $('r-grade').innerHTML=''; $('r-info').innerHTML=`<div class="info-box info-blue">🔁 ${fmt(S.pts)} von ${S.max} Punkten bei den wiederholten Texten</div>`; }
+  else {
+    const g=calcGrade(S.pts,S.max);
+    $('r-grade').innerHTML=`<span class="grade-badge ${gradeCSS(g)}">${gradeLabel(g)}</span>`;
+    LernLog.round('verben-markieren','Verben erkennen',S.pts,S.max,g);
+    $('r-info').innerHTML=`<div class="info-box info-blue">${fmt(S.pts)} von ${S.max} Punkten</div>`;
+  }
+  const bad=S.done.filter(d=>d.pts<d.max), wl=$('r-wrong');
+  if(bad.length){
+    wl.classList.remove('hidden');
+    wl.innerHTML='<div class="wl-title">❌ Diese Texte waren nicht ganz richtig</div>'+bad.map(d=>{
+      const toks=PARSED[d.k], first=toks.slice(0,toks.findIndex(x=>/[.!?]$/.test(x.post))+1).map(x=>x.pre+x.w+x.post).join(' ');
+      const miss=toks.filter(x=>x.v&&d.marks.indexOf(x.i)<0).map(x=>x.w);
+      const tf=toks.filter(x=>x.v&&d.marks.indexOf(x.i)>=0&&d.ten[x.i]!==x.v).map(x=>`${x.w} (${TNAME[x.v]})`);
+      const wm=toks.filter(x=>!x.v&&d.marks.indexOf(x.i)>=0).map(x=>x.w);
+      return `<div class="wl-item"><span class="wq">${esc(first)} …</span>`+
+        (miss.length?`<span class="wt">Übersehen: <b>${esc(miss.join(', '))}</b></span>`:'')+
+        (tf.length?`<span class="wt">Zeitform falsch: <b>${esc(tf.join(', '))}</b></span>`:'')+
+        (wm.length?`<span class="wt">Kein Verb: <b>${esc(wm.join(', '))}</b></span>`:'')+`</div>`;
+    }).join('');
+  } else { wl.classList.add('hidden'); wl.innerHTML=''; }
+  const row=$('r-btns'); row.innerHTML='';
+  const bn=document.createElement('button'); bn.className='action-btn ab-primary'; bn.textContent='🚀 Neue Runde'; bn.onclick=()=>showScreen('start'); row.appendChild(bn);
+  if(bad.length){ const b=document.createElement('button'); b.className='action-btn ab-secondary'; b.textContent=`📈 Falsche nochmal (${bad.length})`; const list=bad.map(d=>d.k); b.onclick=()=>startRound(list); row.appendChild(b); }
+  showScreen('result');
+  if(pct===100&&!S.retry) spawnConfetti(60);
+}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function spawnConfetti(n){
+  const cols=['#6366f1','#f9a8d4','#fbbf24','#22c55e','#f87171','#c084fc','#38bdf8','#fb923c'];
+  for(let i=0;i<n;i++){ const el=document.createElement('div'); el.className='confetti';
+    el.style.cssText=['left:'+rand(5,95)+'vw','top:-20px','background:'+cols[rand(0,cols.length-1)],'width:'+rand(6,14)+'px','height:'+rand(6,14)+'px','border-radius:'+(rand(0,1)?'50%':'3px'),'animation-duration:'+(rand(12,24)/10).toFixed(1)+'s','animation-delay:'+(rand(0,12)/10).toFixed(1)+'s'].join(';');
+    document.body.appendChild(el); el.addEventListener('animationend',()=>el.remove()); }
+}
+</script>
+</body>
+</html>

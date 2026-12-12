@@ -4,6 +4,8 @@ Startseite mit Kacheln (je nach gewählter Klasse):
 
 - `einmaleins/` – 1×1 üben (Mal, Geteilt, Beides; Reihen 1–11)
 - `verben/` – Unregelmässige Verben als Karteikarten (Präteritum, Perfekt, du-Form)
+- `deutsch/` – Gruppenkachel «Deutsch» mit den Verb-Kacheln (Gruppen: `GROUPS` und `group` in `shared/tiles.js`)
+- `verben-markieren/` – Verben in kurzen Texten markieren und Präsens/Präteritum bestimmen (10 Texte pro Runde; Texte stehen als `wort@p` / `wort@t` im Code)
 - `konjugation/` – Verben konjugieren (Präsens/Präteritum, alle Verbarten): eine Form ist vorgegeben, die anderen 6 werden geschrieben (4 Verben pro Runde, max. 6 Punkte pro Verb, ½ Punkt bei kleinem Schreibfehler)
 - `formen-koerper/` – Geometrie: Formen und Körper, Ecken/Kanten/Flächen, richtig/falsch, Schreibmodus mit halben Punkten, Note nach der Runde
 - `einstellungen/` – Kacheln pro Klasse (1–9) ein-/ausblenden
