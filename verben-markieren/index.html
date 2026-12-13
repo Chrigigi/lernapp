@@ -146,9 +146,11 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
 .w.bad{background:var(--red-light);border-color:var(--red-dark);color:var(--red-dark);text-decoration:line-through;}
 .w small{font-family:'Nunito',sans-serif;font-size:.62rem;font-weight:900;margin-left:4px;vertical-align:middle;text-decoration:none;display:inline-block;}
 .instr{font-size:.9rem;font-weight:800;color:#6366f1;text-align:center;margin-bottom:.6rem;}
-.trow{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;margin-bottom:8px;}
+.trow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;align-items:center;margin-bottom:12px;}
+.trow .tw{grid-column:1/-1;}
+.tbtn.nov.on{background:#64748b;border-color:#475569;box-shadow:0 3px 0 #475569;}
 .trow .tw{font-family:'Fredoka One',cursive;font-size:1.3rem;text-align:left;}
-.tbtn{font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:900;padding:10px 12px;border:2.5px solid #e0e7ff;border-radius:12px;background:#f8faff;color:#6366f1;cursor:pointer;}
+.tbtn{font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:900;padding:10px 4px;border:2.5px solid #e0e7ff;border-radius:12px;background:#f8faff;color:#6366f1;cursor:pointer;}
 .tbtn.on{background:#6366f1;border-color:#4338ca;color:#fff;box-shadow:0 3px 0 #4338ca;}
 .back-link{display:block;margin:.3rem auto 0;}
 .kscore{font-family:'Fredoka One',cursive;font-size:1.1rem;margin-top:.7rem;text-align:center;}
@@ -169,7 +171,7 @@ body{font-family:'Nunito',sans-serif;background:var(--page-bg);
   <div id="screen-start">
     <div class="card">
       <div class="card-label">📋 So geht's</div>
-      <div style="font-size:.86rem;font-weight:700;color:#64748b;line-height:1.55">1. Lies den kurzen Text und tippe alle <b>Verben</b> an.<br>2. Entscheide bei jedem Verb: <b>Präsens</b> oder <b>Präteritum</b>?<br><br>Pro richtig markiertes Verb gibt es <b>1 Punkt</b>, pro richtige Zeitform <b>1 Punkt</b>. Für jedes Wort, das kein Verb ist, gibt es 1 Punkt Abzug (nie unter 0 pro Text). Eine Runde hat <b>10 Texte</b>.</div>
+      <div style="font-size:.86rem;font-weight:700;color:#64748b;line-height:1.55">1. Lies den kurzen Text und tippe alle <b>Verben</b> an.<br>2. Entscheide bei jedem Verb: <b>Präsens</b> oder <b>Präteritum</b>?<br><br>Pro richtig markiertes Verb gibt es <b>1 Punkt</b>, pro richtige Zeitform <b>1 Punkt</b>. Für jedes markierte Wort, das kein Verb ist, gibt es 1 Punkt Abzug (nie unter 0 pro Text) – ausser du nimmst die Markierung im 2. Schritt mit «Kein Verb» zurück. Manche Sätze haben zwei Verben! Eine Runde hat <b>10 Texte</b>.</div>
     </div>
     <button class="start-btn" onclick="startRound()">🚀 Los geht's!</button>
   </div>
@@ -305,7 +307,27 @@ const TEXTS=[
  "Der Direktor eilte@t in den Keller. Er öffnete@t den Tresor. Alles lag@t an seinem Platz. Er seufzte@t erleichtert.",
  "Die Kinder liefen@t zum Hafen. Dort lag@t ein altes Schiff. Mia kletterte@t an Bord. Finn und Ole folgten@t ihr.",
  "Der Kommissar sprach@t mit dem Bäcker. Der Bäcker erzählte@t von den Spuren. Der Kommissar hörte@t aufmerksam. Dann dankte@t er ihm.",
- "Mia presst@p ihr Ohr an die Wand. Sie hört@p ein leises Kratzen. Es kommt@p aus dem Keller. Mia winkt@p ihren Freunden."
+ "Mia presst@p ihr Ohr an die Wand. Sie hört@p ein leises Kratzen. Es kommt@p aus dem Keller. Mia winkt@p ihren Freunden.",
+ "Finn wartete@t, bis der Zug kam@t. Mia lachte@t, weil er so ungeduldig war@t. Als der Zug hielt@t, jubelten@t sie.",
+ "Der Dieb rannte@t, weil er die Polizei hörte@t. Ole rief@t, als er ihn sah@t. Der Kommissar eilte@t zu ihnen und rief@t laut.",
+ "Mia entdeckte@t die Spur und folgte@t ihr. Die Spur führte@t zum Fluss, wo ein Boot lag@t. Finn sprang@t ins Boot und ruderte@t schnell.",
+ "Ole sucht@p den Schlüssel und findet@p ihn nicht. Er fragt@p Mia, weil sie alles weiss@p. Mia lacht@p und zeigt@p auf seine Tasche.",
+ "Der Kommissar glaubt@p, dass der Direktor lügt@p. Er sagt@p nichts, bis er Beweise hat@p. Die Kinder helfen@p ihm und sammeln@p Spuren.",
+ "Es regnete@t, als die Kinder die Bank erreichten@t. Der Direktor wartete@t schon und winkte@t nervös. Er sprach@t leise, weil er Angst hatte@t.",
+ "Mia lief@t zur Tür und lauschte@t. Hinter der Tür flüsterte@t jemand, der den Code kannte@t. Mia schrieb@t alles in ihr Heft und lächelte@t.",
+ "Finn nimmt@p die Taschenlampe und leuchtet@p in den Keller. Er sieht@p eine Kiste, die offen steht@p. Er geht@p näher und erschrickt@p.",
+ "Gestern fand@t Ole eine Spur, die zum Hafen führte@t. Heute geht@p er dorthin und sucht@p weiter. Mia begleitet@p ihn und trägt@p die Lampe.",
+ "Der Wächter hörte@t ein Geräusch und schwenkte@t die Lampe. Er sah@t nichts, weil es dunkel war@t. Er rief@t, aber niemand antwortete@t.",
+ "Die Kommissarin fragt@p, wo der Schlüssel liegt@p. Herr Brandt antwortet@p, dass er ihn nicht kennt@p. Sie schaut@p ihn an und schweigt@p.",
+ "Mia zitterte@t, weil es kalt war@t. Finn gab@t ihr seine Jacke und sie dankte@t ihm. Dann gingen@t beide weiter.",
+ "Ole malt@p ein Bild, während Mia schreibt@p. Finn liest@p ein Buch, das spannend ist@p. Alle sind@p still und arbeiten@p.",
+ "Der Bäcker sah@t, dass die Tür offen stand@t. Er rief@t die Polizei und wartete@t im Laden. Zwei Minuten später kam@t die Kommissarin.",
+ "Die Kinder versteckten@t sich, als der Mann kam@t. Er blieb@t stehen und horchte@t. Dann ging@t er weiter, und die Kinder seufzten@t.",
+ "Mia glaubt@p, dass sie einen Hinweis hat@p. Sie ruft@p Finn, der im Garten sucht@p. Er kommt@p und staunt@p.",
+ "Früher lebte@t hier ein Wächter, der alles sah@t. Heute lebt@p hier eine Familie, die nichts bemerkt@p. Die Kinder wissen@p mehr.",
+ "Ole öffnete@t den Brief und las@t ihn leise. Darin stand@t, dass der Tresor leer war@t. Er erschrak@t und rief@t seine Freunde.",
+ "Der Dieb versteckt@p sich, weil er die Sirene hört@p. Er zittert@p und schweigt@p. Die Kinder finden@p ihn trotzdem.",
+ "Finn bückte@t sich und fand@t einen Handschuh. Er roch@t daran und runzelte@t die Stirn. Mia fragte@t, was er roch@t."
 ];
 const SEEN_KEY='lern_vm_seen_v1';
 function hashOf(k){ let h=5381; const t=TEXTS[k]; for(let i=0;i<t.length;i++) h=((h<<5)+h+t.charCodeAt(i))|0; return String(h); }
@@ -378,9 +400,9 @@ function paint(){
       <div class="hint">Markiert: <b id="mcount">${S.marks.size}</b> · Tippe nochmal auf ein Wort, um die Markierung zu löschen.</div>`;
   } else if(S.stage===2){
     const rows=[...S.marks].sort((a,b)=>a-b).map(i=>{const w=PARSED[k][i].w;const t=S.ten[i];
-      return `<div class="trow"><span class="tw">${esc(w)}</span><button class="tbtn${t==='p'?' on':''}" onclick="setTense(${i},'p')">Präsens</button><button class="tbtn${t==='t'?' on':''}" onclick="setTense(${i},'t')">Präteritum</button></div>`;}).join('');
+      return `<div class="trow"><span class="tw">${esc(w)}</span><button class="tbtn${t==='p'?' on':''}" onclick="setTense(${i},'p')">Präsens</button><button class="tbtn${t==='t'?' on':''}" onclick="setTense(${i},'t')">Präteritum</button><button class="tbtn nov${t==='n'?' on':''}" onclick="setTense(${i},'n')">Kein Verb</button></div>`;}).join('');
     const all=[...S.marks].every(i=>S.ten[i]);
-    el.innerHTML=`<div class="instr">2️⃣ Ist das Verb im Präsens oder im Präteritum?</div>${rows}
+    el.innerHTML=`<div class="instr">2️⃣ Präsens oder Präteritum?</div><div class="hint" style="margin:-.3rem 0 .7rem">Hast du dich geirrt und das Wort ist gar kein Verb? Dann tippe «Kein Verb».</div>${rows}
       <div class="q-actions"><button class="pruef-btn" ${all?'':'disabled style="opacity:.4"'} onclick="check()">✓ Prüfen</button></div>
       <button class="link-btn back-link" onclick="S.stage=1;paint()">← zurück zum Markieren</button>`;
   } else {
@@ -399,6 +421,7 @@ function toStage2(){
 function setTense(i,t){ S.ten[i]=t; paint(); }
 function check(){
   const k=S.deck[S.i], toks=PARSED[k];
+  S.marks=new Set([...S.marks].filter(i=>S.ten[i]!=='n'));   // «Kein Verb» = Markierung zurückgenommen (zählt wie nicht markiert)
   let correct=0, wrongMarks=0, tensePts=0, missed=0, tenseBad=0;
   toks.forEach(x=>{
     const m=S.marks.has(x.i);
